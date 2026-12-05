@@ -38,16 +38,35 @@ app.post('/upload-temp', upload.single('image'), (req, res) => {
   }
 });
 
-// AI接口代理
-app.post('/proxy-ark', async (req, res) => {
+// 健康检查端点（前端启动时会探测这个地址）
+app.get('/api/test', (req, res) => {
+  res.json({
+    success: true,
+    message: '服务器正常响应',
+    test_data: {
+      image: 'https://example.com/test.jpg',
+      description: '这是一个测试响应'
+    }
+  });
+});
+
+// AI 生图代理（与前端的 /api/generate 对齐）
+app.post('/api/generate', async (req, res) => {
   try {
-    // 从环境变量获取API密钥（实际部署时用process.env.ARK_API_KEY）
-    const arkApiKey = "YOUR_ARK_API_KEY";
-    
-    // 转发请求到ARK API
+    const arkApiKey = process.env.ARK_API_KEY || "YOUR_ARK_API_KEY";
+    const { image, prompt } = req.body || {};
+
+    if (!image || !prompt) {
+      return res.status(400).json({ error: '缺少必要参数' });
+    }
+
     const arkResponse = await axios.post(
       'https://ark.cn-beijing.volces.com/api/v3/images/generations',
-      req.body,
+      {
+        model: 'doubao-seededit-3-0-i2i-250628',
+        prompt: prompt,
+        image: image
+      },
       {
         headers: {
           'Content-Type': 'application/json',
@@ -55,13 +74,16 @@ app.post('/proxy-ark', async (req, res) => {
         }
       }
     );
-    
-    res.send(arkResponse.data);
+
+    res.json(arkResponse.data);
   } catch (error) {
-    console.error('ARK API调用失败:', error);
+    console.error('ARK API调用失败:', error.response ? error.response.data : error.message);
     res.status(500).json({ error: 'AI生成失败，请重试' });
   }
 });
+
+// 静态资源：ai.html 及 css / js / images
+app.use(express.static(__dirname, { index: 'ai.html' }));
 
 // 启动服务器
 const PORT = 3000;

@@ -34,18 +34,20 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // 根路径返回AI页面
-  if (pathname === '/' && req.method === 'GET') {
-    // 读取AI页面文件内容
-    fs.readFile(path.join(__dirname, 'ai.html'), 'utf8', (err, data) => {
-      if (err) {
-        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('服务器错误');
-        return;
-      }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(data);
-    });
+  // 根路径与 html 页面
+  if ((pathname === '/' || pathname === '/ai.html') && req.method === 'GET') {
+    serveFile(res, path.join(__dirname, 'ai.html'), 'text/html; charset=utf-8');
+  }
+
+  // 静态资源：css / js / images / fonts 等
+  else if (req.method === 'GET' && isStaticAsset(pathname)) {
+    const filePath = path.join(__dirname, pathname);
+    if (!filePath.startsWith(__dirname)) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('禁止访问');
+      return;
+    }
+    serveFile(res, filePath, MIME_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream');
   }
 
   // API端点：生成掐丝珐琅
@@ -118,6 +120,44 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({ error: '路径不存在' }));
   }
 });
+
+// 静态资源类型表
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.ttf': 'font/ttf',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4'
+};
+
+// 判断是否为可放行的静态资源
+function isStaticAsset(pathname) {
+  const ext = path.extname(pathname).toLowerCase();
+  return Object.prototype.hasOwnProperty.call(MIME_TYPES, ext);
+}
+
+// 读取文件并返回，失败给 404
+function serveFile(res, filePath, contentType) {
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('文件不存在');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': contentType });
+    res.end(data);
+  });
+}
 
 // 调用豆包AI API函数
 function callDoubaoAPI(image, prompt) {

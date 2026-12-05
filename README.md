@@ -78,7 +78,7 @@ cd mui-cloisonne
 git lfs pull     # 克隆时跳过 LFS 则必须补这一步
 ```
 
-没装 LFS 会拿到一百多字节的指针文本，能编译但跑不起来。
+没装 LFS 会拿到一百多字节的指针文本，**构建会在 `checkDebugDuplicateClasses` 阶段直接失败**，报 `zip END header not found`（`build.gradle` 把 `libs/` 下的 aar 作为依赖，指针文件不是有效 zip）。务必先 `git lfs pull` 再构建。
 
 ### 浏览器预览
 
@@ -115,15 +115,27 @@ Android Studio 打开根目录，直接 `Run 'simpleDemo'`。首次同步拉 30 
 | `doubao-api.js` | 8 | `API_KEY` |
 | `proxy-server.js` | 45 | `arkApiKey` |
 
-密钥在[火山引擎方舟控制台](https://console.volcengine.com/ark)创建。`ai.html` 直连方舟会被 CORS 拦，仓库带两个 Node 服务任选：
+密钥在[火山引擎方舟控制台](https://console.volcengine.com/ark)创建。`ai.html` 直连方舟会被 CORS 拦，需要本地起一个服务。两个服务任选其一，端点均已与前端对齐：
 
 ```bash
-node doubao-api.js      # 零依赖，只用内置模块，同时托管 ai.html
-# 或
-npm i express cors axios multer && node proxy-server.js
+# 方案 A：零依赖，只用 Node 内置模块
+node doubao-api.js      # 监听 3000，托管 ai.html 及其 css/js/images
+
+# 方案 B：Express 版，额外支持 multipart 上传
+npm i express cors axios multer
+node proxy-server.js    # 监听 3000，静态资源由 express.static 托管
 ```
 
-起来后多地址探测会自动找到它。真机调试时手机与电脑需同局域网。
+两者都提供前端需要的 `/api/test`（健康检查）与 `/api/generate`（生图）。起来后 `ai.html` 的多地址探测会自动找到它；真机调试时手机与电脑需在同一局域网。
+
+服务与前端契约（已实测）：
+
+| 端点 | 方法 | 用途 |
+|---|---|---|
+| `/api/test` | GET | 健康检查，前端据此判断该地址可用再发正式请求 |
+| `/api/generate` | POST | 接收 `{image, prompt}`，返回方舟 `images/generations` 原始响应 |
+
+密钥请在服务端配置（`proxy-server.js` 支持 `ARK_API_KEY` 环境变量），不要提交进仓库。
 
 ## 签名
 
