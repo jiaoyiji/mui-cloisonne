@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="css/allPage.css" />
+		<style type="text/css">
+			.mui-bar-tab .mui-tab-item.mui-active {
+				color: #748b76;
+				font-weight: bold;
+			}
+			.mui-bar-tab .mui-tab-item .mui-tab-label {
+				margin-top: -5px;
+			}
+			/* 隐藏未使用的图片类（保持原有） */
+			.first_img, .trees_img, .tribes_img, .mines_img {
+				display: none;
+			}
+			/* 确保子页面容器占满空间 */
+			.mui-content {
+				position: absolute;
+				top: 0;
+				bottom: 50px; /* 留出底部导航栏高度 */
+				width: 100%;
+				overflow: hidden;
+			}
+		</style>
+	</head>
+	<body>
+		<!-- 子页面容器：所有子页面都加载到这里 -->
+		<div class="mui-content" id="contentContainer"></div>
+
+		<!-- 底部导航栏（固定在页面底部，不会被替换） -->
+		<footer>
+			<nav class="mui-bar mui-bar-tab">
+				<a class="mui-tab-item mui-active" id="first">
+					<img src="images/index/firsts.png" class="firsts_img">
+					<div class="mui-tab-label">首页</div>
+				</a>
+				<a class="mui-tab-item" id="tree">
+					<img src="images/index/tree.png" class="tree_img">
+					<div class="mui-tab-label">种树</div>
+				</a>
+				<a class="mui-tab-item" id="tribe">
+					<img src="images/index/tribe.png" class="tribe_img">
+					<div class="mui-tab-label">社区</div>
+				</a>
+				<a class="mui-tab-item" id="mine">
+					<img src="images/index/mine.png" class="mine_img">
+					<div class="mui-tab-label">我的</div>
+				</a>
+			</nav>
+		</footer>
+
+		<script src="js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+		<script type="text/javascript">
+			// 初始化：加载默认子页面（首页）
+			let currentPage = null; // 记录当前显示的子页面
+
+			// 加载子页面的通用函数
+			function loadSubPage(url, id) {
+				// 如果当前页面已存在，先隐藏
+				if (currentPage) {
+					currentPage.hide();
+				}
+				// 检查子页面是否已创建
+				let page = plus.webview.getWebviewById(id);
+				if (!page) {
+					// 首次加载：创建子页面并嵌入到 contentContainer 中
+					page = plus.webview.create(url, id, {
+						top: '0px',
+						bottom: '50px',
+						scalable: false
+					});
+					// 将子页面添加到容器
+					document.getElementById('contentContainer').appendChild(page);
+				}
+				// 显示子页面
+				page.show('fade-in', 300);
+				currentPage = page;
+			}
+
+			// 更新导航栏图片状态
+			function updateNavImg(activeId) {
+				// 重置所有图片
+				document.querySelectorAll('.firsts_img').forEach(img => {
+					img.setAttribute('src', 'images/index/first.png');
+				});
+				document.querySelectorAll('.tree_img').forEach(img => {
+					img.setAttribute('src', 'images/index/tree.png');
+				});
+				document.querySelectorAll('.tribe_img').forEach(img => {
+					img.setAttribute('src', 'images/index/tribe.png');
+				});
+				document.querySelectorAll('.mine_img').forEach(img => {
+					img.setAttribute('src', 'images/index/mine.png');
+				});
+				// 设置当前激活图片
+				if (activeId === 'first') {
+					document.querySelectorAll('.firsts_img').forEach(img => {
+						img.setAttribute('src', 'images/index/firsts.png');
+					});
+				} else if (activeId === 'tree') {
+					document.querySelectorAll('.tree_img').forEach(img => {
+						img.setAttribute('src', 'images/index/trees.png');
+					});
+				} else if (activeId === 'tribe') {
+					document.querySelectorAll('.tribe_img').forEach(img => {
+						img.setAttribute('src', 'images/index/tribes.png');
+					});
+				} else if (activeId === 'mine') {
+					document.querySelectorAll('.mine_img').forEach(img => {
+						img.setAttribute('src', 'images/index/mines.png');
+					});
+				}
+			}
+
+			// 处理导航点击事件（兼容浏览器和 App 环境）
+			function bindNavEvents() {
+				// 获取导航元素
+				const firstBtn = document.getElementById('first');
+				const treeBtn = document.getElementById('tree');
+				const tribeBtn = document.getElementById('tribe');
+				const mineBtn = document.getElementById('mine');
+
+				// 添加点击事件监听器
+				firstBtn.addEventListener('tap', function() {
+					loadSubPage('sonPage/first.html', 'first');
+					updateNavImg('first');
+				});
+				treeBtn.addEventListener('tap', function() {
+					loadSubPage('sonPage/tree.html', 'tree');
+					updateNavImg('tree');
+				});
+				tribeBtn.addEventListener('tap', function() {
+					loadSubPage('sonPage/tribe.html', 'tribe');
+					updateNavImg('tribe');
+				});
+				mineBtn.addEventListener('tap', function() {
+					loadSubPage('sonPage/mine.html', 'mine');
+					updateNavImg('mine');
+				});
+
+				// 同时添加 click 事件以兼容桌面浏览器
+				firstBtn.addEventListener('click', function() {
+					loadSubPage('sonPage/first.html', 'first');
+					updateNavImg('first');
+				});
+				treeBtn.addEventListener('click', function() {
+					loadSubPage('sonPage/tree.html', 'tree');
+					updateNavImg('tree');
+				});
+				tribeBtn.addEventListener('click', function() {
+					loadSubPage('sonPage/tribe.html', 'tribe');
+					updateNavImg('tribe');
+				});
+				mineBtn.addEventListener('click', function() {
+					loadSubPage('sonPage/mine.html', 'mine');
+					updateNavImg('mine');
+				});
+			}
+
+			// 兼容处理：如果是 App 环境，等待 plus 就绪；否则直接执行
+			if (window.plus) {
+				// App 环境：使用 plusReady
+				mui.plusReady(function() {
+					bindNavEvents();
+					// 默认加载首页
+					loadSubPage('sonPage/first.html', 'first');
+				});
+			} else {
+				// 浏览器环境：直接执行（模拟子页面加载）
+				document.addEventListener('DOMContentLoaded', function() {
+					bindNavEvents();
+					// 浏览器中简易加载子页面（用 iframe 模拟）
+					function loadBrowserSubPage(url) {
+						document.getElementById('contentContainer').innerHTML = `<iframe src="${url}" frameborder="0" width="100%" height="100%"></iframe>`;
+					}
+					// 重写 loadSubPage 适配浏览器
+					loadSubPage = function(url) {
+						loadBrowserSubPage(url);
+					};
+					// 默认加载首页
+					loadBrowserSubPage('sonPage/first.html');
+				});
+			}
+			// 在 index.html 的脚本中添加以下代码
+document.addEventListener('DOMContentLoaded', function() {
+    // 监听子页面的跳转请求
+    window.addEventListener('openPage', function(event) {
+        var pageUrl = event.detail.url;
+        var pageId = event.detail.id;
+        
+        if (window.plus) {
+            // App 环境使用 mui.openWindow
+            mui.openWindow({
+                id: pageId,
+                url: pageUrl,
+                styles: {
+                    top: '0px',
+                    bottom: '0px'
+                }
+            });
+        } else {
+            // 浏览器环境直接跳转
+            window.location.href = pageUrl;
+        }
+    });
+});
+		</script>
+	</body>
+</html>

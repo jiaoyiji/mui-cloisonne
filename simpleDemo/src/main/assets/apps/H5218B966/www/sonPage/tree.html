@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="../css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="../css/allPage.css" />
+	</head>
+	<style type="text/css">
+		body,
+		html {
+			margin: 0;
+			padding: 0;
+			width: 100%;
+			height: 100%;
+			/* overflow: hidden; */
+		}
+
+		/* 侧边栏图片 */
+		.aside_img .aside-img {
+			position: fixed;
+		}
+
+		.aside_img .aside-img:nth-child(1) {
+			left: -6%;
+			width: 50%;
+		}
+
+		.aside_img .aside-img:nth-child(2) {
+			left: 10%;
+			top: 18%;
+			width: 82%;
+		}
+
+
+		/* 匠心值 */
+		.aside_round {
+			position: fixed;
+			top: 8%;
+			right: 5%;
+		}
+
+		.aside_round ul {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			background-color: #fff;
+			width: 20vw;
+			height: 20vw;
+			border-radius: 50%;
+			border: 2px solid rgb(116 139 118);
+		}
+
+		.aside_round ul li {
+			text-align: center;
+
+		}
+
+		.aside_round ul li p {
+			color: rgb(116 139 118);
+		}
+
+		.aside_round ul li p:nth-child(1) {
+			font-size: 14px;
+			font-weight: 14px;
+			font-weight: 600;
+		}
+
+		.aside_round ul li p:nth-child(2) {
+			font-size: 14px;
+			font-weight: bold;
+		}
+
+		/* 侧边栏宝箱列 */
+
+		.aside_icon {
+			position: absolute;
+			right: 0;
+			top: 25vw;
+		}
+
+		.aside_iconBox {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			color: #fff;
+			font-size: 12px;
+		}
+
+		.aside_iconBox span {
+			text-align: center;
+			background-color: #964d32;
+			opacity: .9;
+			border-radius: 8px;
+			width: 14vw;
+			margin: 0.4vw 0;
+		}
+
+		/* 储物地 */
+		.aside_icon2 {
+			position: absolute;
+			right: 0;
+			top: 100vw;
+			/* width: 20vw; */
+			/* height: 25vw; */
+			padding: 1vw;
+			background-color: #a5c5a8;
+			/* opacity: .8; */
+			border-radius: 10px 0 0 10px;
+
+		}
+
+		.aside_icon2 div {
+			display: flex;
+			align-items: center;
+			color: #fff;
+		}
+
+		/* 水池 */
+		.aside_icon .pool {
+			position: fixed;
+			bottom: 5vw;
+			right: 5vw;
+			width: 30vw;
+			/* animation: blowUp 2s linear infinite; */
+		}
+
+		.aside_icon .pool img {
+			width: 100%;
+			height: 100%;
+		}
+
+		.aside_icon .pool p {
+			text-align: center;
+			color: #fff;
+			font-size: 16px;
+			background-color: #6199ab;
+			border-radius: 5vw;
+			padding: 0.8vw;
+		}
+
+		/* 种树地 */
+		.plants .sapling {
+			position: fixed;
+			left: 50%;
+			top: 70%;
+			transform: translate(-50%, -50%);
+			transform-origin: bottom center;
+		}
+
+		.plants .sapling:nth-child(1) {
+			width: 20%;
+		}
+
+		.plants .sapling:nth-child(2) {
+			width: 50%;
+			top: 65%;
+		}
+
+		.plants .sapling:nth-child(3) {
+			width: 50%;
+			top: 65%;
+		}
+
+		.plants .sapling:nth-child(4) {
+			width: 61%;
+			top: 65%;
+		}
+
+		footer .tool {
+			position: fixed;
+			background-color: #c16b1f;
+			opacity: .9;
+			width: 60%;
+			height: 25vw;
+			bottom: 0;
+			left: 0;
+			border-radius: 15px 15px 0 0;
+		}
+
+		footer .tool ul li img {
+			width: 15vw;
+		}
+
+		footer .tool ul li span {
+			color: #fff;
+			letter-spacing: 2px;
+		}
+
+		#full_animate {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+		}
+
+		.full_animateImg {
+			position: absolute;
+			left: 45%;
+			top: 20%;
+			width: 50vw;
+			display: none;
+		}
+
+		.full_animateImg:nth-child(2) {
+			left: 50%;
+			top: 50%;
+			width: 10vw;
+			transform: translate(-50%, -50%);
+			animation: full_scale 1s linear alternate infinite;
+		}
+
+		/* mask遮罩 */
+		.mui-custom-backdrop {
+			position: fixed;
+			top: 0;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			z-index: 99;
+			background-color: transparent;
+			opacity: .1;
+		}
+
+		.container {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: #333;
+			opacity: .1;
+
+		}
+
+		.container_titles {
+			z-index: 999;
+			font-size: 5vw;
+			color: red;
+			position: absolute;
+			top: 20%;
+			left: 50%;
+			transform: translateX(-50%);
+			animation: blowUp2 1s linear infinite;
+		}
+
+		.ball {
+			position: absolute;
+			border-radius: 50%;
+			background: radial-gradient(circle, #d7ff25, #ffbf00, #ff8c00, #ff8c19);
+			box-shadow:
+				0 0 10px rgba(255, 234, 0, 0.7),
+				0 0 20px rgba(255, 234, 0, 0.5),
+				0 0 30px rgba(255, 234, 0, 0.3);
+			animation: pulse 2s infinite;
+		}
+
+		.popUp {
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: 50vw;
+			background-color: #0062CC;
+		}
+
+		/* 放大缩小动画 */
+		@keyframes blowUp {
+
+			0%,
+			100% {
+				transform: scale(1);
+				/* 初始和最终状态为原大小 */
+			}
+
+			50% {
+				transform: scale(1.2);
+				/* 中间状态放大1.5倍 */
+			}
+		}
+
+		@keyframes blowUp2 {
+
+			0%,
+			100% {
+				transform: translateX(-50%) scale(1);
+				/* 初始和最终状态为原大小 */
+			}
+
+			50% {
+				transform: translateX(-50%) scale(1.2);
+				/* 中间状态放大1.5倍 */
+			}
+		}
+
+		/* Y轴旋转动画 */
+		@keyframes rotaY {
+			100% {
+				transform: rotateY(-360deg);
+			}
+		}
+
+		@keyframes pulse {
+			0% {
+				box-shadow:
+					0 0 10px rgba(255, 153, 0, 0.8),
+					0 0 20px rgba(255, 153, 0, 0.6),
+					0 0 30px rgba(255, 153, 0, 0.4),
+					0 0 40px rgba(255, 153, 0, 0.2);
+			}
+
+			50% {
+				box-shadow:
+					0 0 20px rgba(255, 153, 0, 0.8),
+					0 0 50px rgba(255, 153, 0, 0.6),
+					0 0 40px rgba(255, 153, 0, 0.4),
+					0 0 50px rgba(255, 153, 0, 0.2);
+			}
+
+			100% {
+				box-shadow:
+					0 0 10px rgba(255, 153, 0, 0.8),
+					0 0 20px rgba(255, 153, 0, 0.6),
+					0 0 30px rgba(255, 153, 0, 0.4),
+					0 0 40px rgba(255, 153, 0, 0.2);
+			}
+		}
+
+		#bottom_box {
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: 75vw;
+
+		}
+
+		.bottom_boxs {
+			width: 100%;
+			height: 100%;
+			border-radius: 15vw 15vw 0 0;
+			background-color: #ffffff;
+			border-radius: 15vw 15vw 0 0;
+			/* box-shadow: inset 0 0 12px 5px #ffad39; */
+			opacity: .9;
+		}
+
+		#bottom_box h4 {
+			text-align: center;
+			color: #c17238;
+			letter-spacing: 1vw;
+			padding-top: 5vw;
+		}
+
+		.cards {
+			width: 40%;
+			height: 50vw;
+			border-radius: 5px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			background-color: #f8b62dc4;
+			/* animation: 0.8s rotaY linear infinite alternate; */
+		}
+
+		.cards_animation {
+			animation: 0.8s rotaY linear infinite alternate;
+		}
+
+		.cards_changeColor {
+			animation: 0.8s changeColor linear infinite alternate;
+		}
+
+		#success {
+			position: fixed;
+			top: 0;
+			left: 50%;
+			width: 80%;
+			/* height: 15%; */
+			background-color: #fff;
+			z-index: 999;
+			opacity: .9;
+			transform: translateX(-50%);
+			border-radius: 0 0 10vw 10vw;
+			box-shadow: 1px 8px 9px #59725b;
+			padding: 1vw;
+		}
+
+		#success .success_text {
+			text-align: center;
+			color: #59725b;
+			font-size: 4.5vw;
+			font-weight: bold;
+			letter-spacing: 1vw;
+		}
+
+		#success .success_text:nth-child(2) {
+			font-size: 4vw;
+			letter-spacing: 0;
+		}
+
+		@keyframes changeColor {
+
+			0%,
+			100% {
+				opacity: .1;
+				background-color: #333;
+			}
+
+			50% {
+				opacity: .1;
+				background: #ff6739;
+			}
+		}
+
+		@keyframes tree_blowUp {
+
+			0%,
+			100% {
+				transform: translate(-50%, -50%) scale(1);
+				/* 初始和最终状态为原大小 */
+			}
+
+			50% {
+				transform: translate(-50%, -50%) scale(1.1);
+				/* 中间状态放大1.2倍 */
+			}
+		}
+
+		@keyframes full_scale {
+			50% {
+				transform: translate(-50%, -50%) scale(3);
+			}
+
+			80% {
+				transform: translate(-50%, -50%) scale(2) rotateY(360deg);
+			}
+
+			100% {
+				transform: translate(-50%, -50%) scale(1.8);
+			}
+		}
+
+		@keyframes fall {
+			from {
+				top: 0;
+			}
+
+			to {
+				top: 100%;
+			}
+		}
+
+		.treeAnimate {
+			animation: 0.5s tree_blowUp linear forwards;
+		}
+
+		#moneyHome {
+			position: absolute;
+			top: 28%;
+			right: 0;
+			width: 28%;
+			background-color: #c57724;
+			border-radius: 5vw 0 0 5vw;
+		}
+
+
+		#moneyHome .moneyHome {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			padding: 3.5vw;
+		}
+
+		#moneyHome .moneyHome p {
+			color: #ffde23;
+			font-size: 3vw;
+		}
+
+		.allCards {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+
+			/* perspective: 600px; */
+			/* 增大3D效果的强度 */
+		}
+
+		.sonCards {
+			position: relative;
+			top: 50%;
+			left: 50%;
+			width: 50%;
+			height: 35%;
+			background-color: #fff;
+			transform: translate(-50%, -50%);
+			z-index: 101;
+			border-radius: 5vw;
+			box-shadow: inset 0px 0px 7px #f0ad4e;
+			/* transition: transform 0.6s ease; */
+			/* 定义过渡效果 */
+			/* transform-style: preserve-3d; */
+			/* 保持3D空间 */
+		}
+
+		.sonCardsAni {
+			animation: 0.5s n linear forwards;
+		}
+
+		@keyframes n {
+			50% {
+				transform: rotateX(180deg);
+			}
+
+			100% {
+				transform: scale(1.1);
+			}
+		}
+
+		.sonCards h4,
+		.sonCards .textes {
+			position: absolute;
+			color: rgb(255 29 0);
+			top: 30%;
+			left: 50%;
+			transform: translateX(-50%);
+			letter-spacing: 1vw;
+			opacity: 0;
+			animation: 1.8s 1.8s cardi2 linear forwards;
+		}
+
+		.sonCards .textes {
+			animation: none;
+			opacity: 1;
+			text-align: center;
+			width: 100%;
+			top: 40%;
+			font-weight: 600;
+		}
+
+
+		.sonCards .textes p {
+			animation: 1s 4s ps linear forwards;
+			opacity: 0;
+		}
+
+		@keyframes ps {
+			to {
+				opacity: 1
+			}
+		}
+
+		.sonCards .textes p:nth-child(1) {
+			color: #a05c42;
+		}
+
+		.sonCards .textes p:nth-child(2) {
+			color: #007aff;
+		}
+
+		.sonCards button {
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+			bottom: 5vw;
+			width: 70%;
+			height: 8vw;
+			box-shadow: none;
+			border: none;
+			border-radius: 8vw;
+			color: #fff;
+			background-color: #f0ad4e;
+			animation: 1s 6s ps linear forwards;
+			opacity: 0;
+		}
+
+
+
+		#bingo {
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+			bottom: 15vw;
+			width: 10vw;
+			opacity: 0;
+			animation: 1.7s 4.5s cardi2 linear forwards;
+		}
+
+
+
+		.sonCards img:nth-child(1) {
+			opacity: 0;
+			animation: 1s 0.8s cardi linear forwards;
+		}
+
+		@keyframes cardi {
+			20% {
+				opacity: 1;
+				transform: translateX(-50%) scale(4);
+			}
+
+			60% {
+				opacity: 1;
+				transform: translateX(-50%) scale(0.8);
+			}
+
+			100% {
+
+				transform: translateX(-50%) scale(1);
+				opacity: 1;
+			}
+		}
+
+		@keyframes cardi2 {
+			20% {
+				opacity: 1;
+				transform: translateX(-50%) scale(4);
+			}
+
+			30% {
+				opacity: 1;
+				transform: translateX(-50%) scale(0.8);
+			}
+
+			50%,
+			90% {
+
+				transform: translateX(-50%) scale(1);
+				opacity: 1;
+			}
+
+			100% {
+				opacity: 0;
+			}
+		}
+
+		.meng {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			z-index: 99;
+		}
+
+		.orangebutton {
+			border-radius: 8vw;
+			color: #fff;
+			background-color: #ff9600;
+			border: none;
+			box-shadow: none;
+			width: 70%;
+			height: 8vw;
+			position: fixed;
+			bottom: 10vw;
+			right: 5vw;
+			width: 25vw;
+		}
+
+		#newImg {
+			position: fixed;
+			bottom: 30vw;
+			left: 20%;
+			transform: rotate(100deg);
+			width: 25vw;
+			opacity: 0;
+			animation: 1s ps linear alternate infinite;
+		}
+
+		#newP {
+			position: fixed;
+			bottom: 60vw;
+			left: 30%;
+			color: #fff;
+			font-size: 4vw;
+			letter-spacing: 1.5vw;
+
+		}
+	</style>
+
+	<body class="backImg">
+		<header class="mui-bar mui-bar-nav">
+			<h1 class="mui-title">种树</h1>
+		</header>
+		<div class="mui-content">
+			<!-- 侧边栏图片 -->
+			<aside class="aside_img">
+				<img src="../images/tree_img/spring.gif" class="aside-img">
+				<img src="../images/tree_img/leaf-left.gif" class="aside-img">
+			</aside>
+			<!-- 侧边栏匠心值 -->
+			<aside class="aside_round">
+				<ul>
+					<li>
+						<p>0</p>
+						<p>匠心值</p>
+					</li>
+				</ul>
+				<div class="aside_icon">
+					<div class="aside_iconBox">
+						<img src="../images/tree_img/baoxiang.png" style="width: 12vw;">
+						<span>藏宝阁</span>
+						<img src="../images/tree_img/icon_img.png" style="width: 12vw;">
+						<span>每日领肥</span>
+						<img src="../images/tree_img/store.png" style="width: 12vw;">
+						<span>商店</span>
+					</div>
+					<!-- 许愿池 -->
+					<div class="pool">
+						<img src="../images/tree_img/icon_shuichi.png">
+						<p>许愿池</p>
+					</div>
+
+				</div>
+			</aside>
+			<div class="aside_icon2">
+				<div>
+					<span style="color: #7c473a;font-weight: 550;" id="huafei">化肥:0G</span>
+				</div>
+				<div>
+					<span style="color: #0062CC; font-weight: 550;" id="shuidi">水滴:0G</span>
+				</div>
+			</div>
+
+			<!-- 语义标签 定义独立内容   植物模块 -->
+			<article class="plants">
+				<!-- 小树苗 -->
+				<img src="../images/tree_img/Sapling.gif" class="sapling " style="display:none">
+				<!-- 中树 -->
+				<img src="../images/tree_img/small%20tree.gif" class="sapling treeAnimate" style="display:none">
+				<!-- 大树 -->
+				<img src="../images/tree_img/middle%20tree.gif" class="sapling treeAnimate" style="display:none">
+				<!-- 橙树 -->
+				<img src="../images/tree_img/tree.gif" class="sapling treeAnimate" style="display:none">
+			</article>
+
+			<!-- 全局工具栏动画 -->
+			<div id="full_animate" style="display: none;">
+				<img src="../images/tree_img/git-shuihu.gif" class="full_animateImg">
+				<img src="../images/tree_img/icon_img.png" class="full_animateImg">
+			</div>
+
+			<footer>
+				<div style="position: fixed;bottom: 28vw;left: 2vw;width: 100%;">
+					<span style="color:blue;font-size:3.2vw;font-weight: 700;" id="allWater_foward">累积水量：0G</span>
+					<div id="demo1" class="mui-progressbar" style="height: 4vw;width: 25%;border-radius: 4vw;">
+						<span style="text-align: center;color: #fff;line-height: 4vw;background-color: #007aff;"></span>
+					</div>
+					<span style="color:#dd524d;font-size:3.2vw;font-weight: 600;" id="allFeiliao_foward">累积肥料：0G</span>
+					<div id="demo2" class="mui-progressbar" style="height: 4vw;width: 25%;border-radius: 4vw;">
+						<span style="text-align: center;color: #fff;line-height: 4vw;background-color: #cf7b51;"></span>
+					</div>
+				</div>
+				<div class="tool">
+					<ul
+						style="display: flex; align-items: center;width: 100%; height: 100%;justify-content: space-around;">
+						<li style="display: flex;flex-direction: column;align-items: center;">
+							<img src="../images/tree_img/shuihu.png">
+							<span>水壶</span>
+						</li>
+						<li style="display: flex;flex-direction: column;align-items: center;">
+							<img src="../images/tree_img/feiliao.png">
+							<span>肥料</span>
+						</li>
+					</ul>
+
+				</div>
+			</footer>
+			<!-- 黑色阻挡蒙版 -->
+			<div class="mui-custom-backdrop" id="customMask" style="display: none;">
+
+
+			</div>
+			<!-- 匠心遮罩 -->
+			<div class="container" style="opacity: 1; background-color: transparent; display: none;">
+				<p class="container_titles" style="text-align: center;">即将掉落匠心:1球-2匠心</p>
+				<p class="container_titles" id="endTimer" style="top: 30%; animation: none;">3s</p>
+			</div>
+
+			<div class="container" style="display: none;">
+
+			</div>
+
+			<!-- 匠心累积 -->
+			<div id="success" style="display: none;">
+				<p class="success_text"></p>
+				<p class="success_text"></p>
+			</div>
+
+			<!-- 藏宝阁 -->
+			<div id="moneyHome" style="display: none;">
+				<div class="moneyHome">
+					<img src="../images/tree_img/icon_feiniao.png" style="width: 13vw;">
+					<p style="color: #f9ebdd;font-weight: 600;">35匠心-50G</p>
+					<p class="buy">购买</p>
+					<img src="../images/tree_img/icon_water.png" style="width: 6vw;height: 9vw;">
+					<p style="color: #f9ebdd;font-weight: 600;">15匠心-50G</p>
+					<p class="buy">购买</p>
+				</div>
+			</div>
+
+			<div id="bottom_box" style="display: none;">
+				<div class="bottom_boxs">
+					<h4>每日许愿池</h4>
+				</div>
+				<div style="position: absolute;top: 15vw;left: 0;width: 100%;height: 100%;">
+					<div style="display: flex; justify-content: space-around;align-items: center;">
+						<div class="cards" style="background-color: #f8b62dc4;">
+							<img src="../images/tree_img/qiandao.png" style="width: 15vw;">
+							<p style="color: #fff;">每日许愿</p>
+						</div>
+						<div class="cards getNew" id="getMon" style="background-color: #ef9167eb;">
+							<img src="../images/tree_img/sun.png" style="width: 15vw;">
+							<p style="color: #fff;" >获取匠心</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="allCards" style="display: none;">
+				<div class="meng"></div>
+				<img src="../images/tree_img/rain_flow.gif" style="position: absolute;top: 0;left: 0;">
+				<div class="sonCards">
+					<img src="../images/tree_img/niubi.png"
+						style="position: absolute;top: 5%;left: 50%;transform: translateX(-50%);width: 65vw; ">
+					<h4 style="font-size: 5vw; writing-mode: vertical-rl">新学者特权</h4>
+					<div class="textes">
+						<p style="">肥料：100G</p>
+						<P style="">水源：100G</P>
+					</div>
+					<img src="../images/tree_img/bingo.png" id="bingo">
+					<button type="button" id="sonCards_btn">开心收下</button>
+					<button type="button" id="allBtn" style="display: none;">道具一键兑换</button>
+					<button type="button" id="resultbtn" style="display: none;">打款成功</button>
+				</div>
+			</div>
+			<div class="allCards" style="display: none;">
+				<div class="meng" style="background-color: #333;opacity: .7;"></div>
+				<div style="position: absolute;width: 100%;height: 100%;left: 0;top: 0;z-index: 101;">
+					<img src="../images/tree_img/jiantou.png" id="newImg">
+					<p id="newP">这里是工作区！</p>
+					<button type="button" class="orangebutton" data-nums=1>下一步</button>
+				</div>
+			</div>
+		</div>
+	</body>
+	<script src="../js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+	<script src="../js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+			backgrounds()
+			
+			function backgrounds() {
+				if (localStorage.getItem('background') == 'first') {
+					$('body').css({
+						'background': 'url(../images/tree_img/background3.png) no-repeat center/cover'
+					})
+				} else {
+					$('body').css({
+						'background': 'url(../images/tree_img/background.png) no-repeat center/cover'
+					})
+				}
+			}
+			let maths = Number(localStorage.getItem('coin'))
+			$('.aside_round ul li p:eq(0)').text(maths)
+			
+
+			if (localStorage.newPeople == 'true') {
+				Math1(false)
+				$('#allWater_foward').text('累积水量：' + Number(localStorage.getItem('foward_water')) + 'G')
+				$('#allFeiliao_foward').text('累积肥料：' + Number(localStorage.getItem('foward_feiliao')) + 'G')
+				nextTree()
+			} else {
+				cardsDh()
+			}
+
+			function cardsDh() {
+				setTimeout(function() {
+					$('.allCards:eq(0)').show()
+					$('.allCards:eq(0)').addClass('sonCardsAni')
+				}, 500)
+			}
+			$('.orangebutton').on('tap', function() {
+				let numbers = $(this).data().nums
+				if (numbers == 1) {
+					$('#newImg').css({
+						'bottom': 61 + 'vw',
+						'left': 10 + '%',
+					})
+					$('#newP').text('累计达到对应值(水肥叠加为总成长值)可解锁下一阶段！')
+					$('#newP').css({
+						'bottom': 98 + 'vw',
+						'left': 5 + '%',
+					})
+					$(this).data('nums', 2)
+				} else if (numbers == 2) {
+					$('#newP').text('匠心可兑换奖品和游戏道具！')
+					$('#newImg').css({
+						'transform': 'rotate(-46deg)',
+						'bottom': '111vw',
+						'left': '56%'
+					})
+					$(this).data('nums', 3)
+				} else if (numbers == 3) {
+					$('#newP').text('那么开始让我们的小树成长吧！')
+					$('#newImg').css({
+						'transform': 'rotate(113deg)',
+						'bottom': '69vw',
+					})
+					$('.orangebutton').text('开始游戏')
+					$(this).data('nums', 4)
+				} else if (numbers == 4) {
+					$('.allCards:eq(1)').fadeOut()
+				}
+			})
+			$('#getMon').on('tap',function(){
+
+				if(localStorage.getItem('getEu') == 'true'){
+					toest('今日许愿已达上限')
+					setTimeout(function() {
+						$('#success').slideUp(800)
+					}, 1500)
+				}else{
+					let before= Number(localStorage.getItem('coin'))
+					let maths = before + 20
+					localStorage.setItem('coin',maths)
+					localStorage.setItem('getEu',true)
+					$('.aside_round ul li p:eq(0)').text(maths)
+					setTimeout(function() {
+						$('#success').slideUp(800)
+					}, 1500)
+				}
+			})
+			$('#sonCards_btn').on('tap', function() {
+				localStorage.setItem('water', '0')
+				localStorage.setItem('feiliao', '0')
+				$('.allCards:eq(0)').fadeOut(600, function() {
+					Math1(true)
+				})
+				$('.allCards:eq(1)').show()
+				$('.sapling:eq(0)').show()
+				localStorage.newPeople = true
+			})
+			let full_timer;
+			// 匠心总值 假
+			let allSun = 0;
+			$('#moneyHome .buy:eq(0)').on('tap', function() {
+				const money = Number(localStorage.getItem('coin'))
+				if (money == 0) {
+					mui.toast('匠心值不足')
+				} else {
+					if (money >= 35) {
+						localStorage.setItem('coin', money - 35)
+						let maths = Number(localStorage.getItem('coin'))
+						$('.aside_round ul li p:eq(0)').text(maths)
+						let number = Number(localStorage.getItem('feiliao')) + 50;
+						localStorage.setItem('feiliao', number)
+						$('#huafei').text('化肥：' + Number(localStorage.getItem('feiliao')) + 'G')
+					} else {
+						mui.toast('匠心值不足')
+					}
+
+
+				}
+			})
+			$('#moneyHome .buy:eq(1)').on('tap', function() {
+				const money = Number(localStorage.getItem('coin'))
+				if (money == 0) {
+					mui.toast('匠心值不足')
+				} else {
+					if (money >= 15) {
+						localStorage.setItem('coin', money - 15)
+						let maths = Number(localStorage.getItem('coin'))
+						$('.aside_round ul li p:eq(0)').text(maths)
+						let number = Number(localStorage.getItem('water')) + 50;
+						localStorage.setItem('water', number)
+						$('#shuidi').text('水滴：' + Number(localStorage.getItem('water')) + 'G')
+					} else {
+						mui.toast('匠心值不足')
+					}
+
+
+				}
+			})
+
+			// 克数函数
+			//nums1-----水  第二化肥
+			function Math1(flag, ...nums) {
+				if (flag) {
+					localStorage.setItem('water', 100)
+					localStorage.setItem('feiliao', 100)
+
+					let i = localStorage.getItem('water')
+					let l = localStorage.getItem('feiliao')
+					$('#huafei').text('化肥：' + i + 'G')
+					$('#shuidi').text('水滴：' + l + 'G')
+				} else {
+					const first = Number(localStorage.getItem('water'))
+					const second = Number(localStorage.getItem('feiliao'))
+					if (nums[0]) {
+						// const a = parseInt($('#huafei').text().split(':')[1])
+						// const b = parseInt($('#shuidi').text().split(':')[1])
+						// 
+						let i = first + nums[0];
+						let l = second + nums[1];
+						localStorage.setItem('water', i)
+						localStorage.setItem('feiliao', l)
+						$('#huafei').text('化肥：' + l + 'G')
+						$('#shuidi').text('水滴：' + i + 'G')
+					} else {
+						$('#huafei').text('化肥：' + second + 'G')
+						$('#shuidi').text('水滴：' + first + 'G')
+					}
+
+				}
+
+			}
+
+			function full_time() {
+				$('#full_animate .full_animateImg').fadeOut()
+				$('#customMask').hide();
+				$('#full_animate').hide();
+				clearTimeout(full_timer)
+			}
+
+
+			// 水壶
+			$('.tool ul').on('tap', 'li:eq(0)', function() {
+				const water = Number(localStorage.getItem('water'))
+				const fowards_before = Number(localStorage.getItem('foward_water'))
+				if (water == 0) {
+					mui.toast('水源缺失')
+				} else {
+					// 进度条函数
+					$('#customMask').show();
+					$('#full_animate').show()
+					$('#full_animate .full_animateImg:eq(0)').fadeIn()
+					full_timer = setTimeout(full_time, 2500)
+					//水滴					
+					localStorage.setItem('foward_water', water + fowards_before)
+					localStorage.setItem('water', 0)
+					$('#shuidi').text('水滴：' + 0 + 'G')
+					//进度条
+					const fowards_now = Number(localStorage.getItem('foward_water'))
+					if (fowards_now % 100 == 0) {
+						fowards(1, 100)
+						$('#allWater_foward').text('累积水量：' + fowards_now + 'G')
+						nextTree()
+					} else {
+						fowards(1, fowards_now % 100)
+						$('#allWater_foward').text('累积水量：' + fowards_now + 'G')
+						nextTree()
+					}
+
+				}
+			})
+
+
+			//肥料
+			$('.tool ul').on('tap', 'li:eq(1)', function() {
+				const feiliao = Number(localStorage.getItem('feiliao'))
+				const fowards_before = Number(localStorage.getItem('foward_feiliao'))
+				if (feiliao == 0) {
+					mui.toast('肥料缺失')
+				} else {
+					// 进度条函数
+					$('#customMask').show();
+					$('#full_animate').show()
+					$('#full_animate .full_animateImg:eq(1)').fadeIn()
+					full_timer = setTimeout(full_time, 1500)
+					//水滴
+					localStorage.setItem('foward_feiliao', feiliao + fowards_before)
+					localStorage.setItem('feiliao', 0)
+					$('#huafei').text('化肥：' + 0 + 'G')
+					//进度条
+					const fowards_now = Number(localStorage.getItem('foward_feiliao'))
+					if (fowards_now % 100 == 0) {
+						fowards(2, 100)
+						$('#allFeiliao_foward').text('累积肥料：' + fowards_now + 'G')
+						nextTree()
+					} else {
+						fowards(2, fowards_now % 100)
+						$('#allFeiliao_foward').text('累积肥料：' + fowards_now + 'G')
+						nextTree()
+					}
+				}
+			})
+			$('#allBtn').on('tap', function() {
+				$('.allCards:eq(0)').fadeOut(600)
+				$("#moneyHome").fadeOut()
+				Math1(false, 100, 100)
+				fowards(1, 0.1)
+				fowards(2, 0.1)
+				localStorage.setItem('next', false)
+
+			})
+			$('#resultbtn').on('tap', function() {
+				$('.allCards:eq(0)').fadeOut(600)
+				$("#moneyHome").fadeOut()
+				fowards(1, 0.1)
+				fowards(2, 0.1)
+			})
+			// 判断是否够资格进入下一阶段
+			function nextTree() {
+				const water = Number(localStorage.getItem('foward_water'))
+				const feiliao = Number(localStorage.getItem('foward_feiliao'))
+				const waters = Math.floor(water / 100);
+				const feiliaos = Math.floor(feiliao / 100);
+				if (waters == 1 && feiliaos == 1) {
+					if (localStorage.getItem('next') == 'false') {
+						$('.sapling:eq(0)').hide(0, function() {
+							$('.sapling:eq(1)').show()
+						})
+					} else {
+						// console.log(123);
+						fowards(1, 0.1)
+						fowards(2, 0.1)
+						$('.sapling:eq(0)').fadeOut(600, function() {
+							$('.sapling:eq(1)').show(function() {
+								cardsDh()
+								$('.allCards:eq(0) h4').text('阶段二奖励')
+								$('.allCards:eq(0) .textes p:eq(0)').text('40')
+								$('.allCards:eq(0) .textes p:eq(1)').css({
+									'color': '#a05c42'
+								})
+								$('.allCards:eq(0) .textes p:eq(1)').text('匠心值')
+								$('#sonCards_btn').hide()
+								$('#allBtn').show(function() {
+									$("#moneyHome").fadeIn(5000)
+									localStorage.setItem('next', true)
+								})
+							})
+						})
+					}
+				} else if (waters == 2 && feiliaos == 2) {
+					$('.sapling:eq(1)').hide(0, function() {
+						$('.sapling:eq(2)').show(function() {
+							cardsDh()
+							$('.allCards:eq(0) h4').text('阶段三奖励')
+							$('.allCards:eq(0) .textes p:eq(0)').text('综合上阶段表现')
+							$('.allCards:eq(0) .textes p:eq(1)').css({
+								'color': '#a05c42'
+							})
+							$('.allCards:eq(0) .textes p:eq(1)').text('获得水和肥：100g')
+							$('#sonCards_btn').hide()
+							$('#allBtn').text('我已知晓')
+							$('#allBtn').show()
+
+						})
+					})
+				} else if (waters == 0 || feiliaos == 0) {
+					$('.sapling:eq(0)').show()
+				} else if (water >= 300 && feiliao >= 300) {
+					localStorage.setItem('background', 'first')
+					if (localStorage.getItem('next') == 'false') {
+						$('.sapling:eq(2)').hide(0, function() {
+							$('.sapling:eq(3)').show(function() {
+								cardsDh()
+								$('.allCards:eq(0) h4').text('累积匠心一百')
+								$('.allCards:eq(0) .textes p:eq(0)').text('请继续施肥浇水')
+								$('.allCards:eq(0) .textes p:eq(1)').css({
+									'color': '#a05c42'
+								})
+								$('.allCards:eq(0) .textes p:eq(1)').text('累积成长值获取奖品')
+								$('#sonCards_btn').hide()
+								$('#resultbtn').show(function() {
+									localStorage.setItem('coin', Number(localStorage.getItem(
+										'coin')) + 100)
+									$('.aside_round ul li p:eq(0)').text(Number(localStorage
+										.getItem('coin')))
+								})
+								$('.aside_img .aside-img:eq(0)').attr('src',
+									'../images/tree_img/fengye.gif')
+								$('.aside_img .aside-img:eq(0)').css({
+									'transform': 'rotate(285deg)'
+								})
+								$('.aside_img .aside-img:eq(1)').attr('src',
+									'../images/tree_img/fengye2.gif')
+								// 肥料
+								let num1 = Number(localStorage.getItem('foward_feiliao')) % 100
+								let num2 = Number(localStorage.getItem('foward_water')) % 100
+								const fow1 = num1 == 0 ? 0.1 : num1
+								const fow2 = num2 == 0 ? 0.1 : num2
+								fowards(1, fow2)
+								fowards(2, fow1)
+
+							})
+						})
+						localStorage.setItem('next', 'true')
+						backgrounds()
+					} else {
+						let num1 = Number(localStorage.getItem('foward_feiliao')) % 100
+						let num2 = Number(localStorage.getItem('foward_water')) % 100
+						const fow1 = num1 == 0 ? 0.1 : num1
+						const fow2 = num2 == 0 ? 0.1 : num2
+						fowards(1, fow2)
+						fowards(2, fow1)
+						$('.sapling:eq(3)').fadeIn(1000)
+						$('.sapling:eq(3)').removeClass('treeAnimate')
+						$('.aside_img .aside-img:eq(0)').attr('src', '../images/tree_img/fengye.gif')
+						$('.aside_img .aside-img:eq(0)').css({
+							'transform': 'rotate(285deg)'
+						})
+						$('.aside_img .aside-img:eq(1)').attr('src', '../images/tree_img/fengye2.gif')
+					}
+				}
+			}
+
+			function fowards(who, nums) {
+				// 进度条
+				//1是水
+				//2是肥
+				mui(`#demo${who}`).progressbar({
+					progress: nums
+				}).show();
+			}
+			$('.aside_round .aside_icon .pool').on('tap', function() {
+				$('#bottom_box').slideDown(500);
+				// $('.container').show()
+
+			})
+			$('.bottom_boxs').on('tap', function() {
+				$('#bottom_box').slideUp()
+			})
+
+			$('#bottom_box').on('tap', '.cards', function() {
+				$(this).addClass('cards_animation')
+				let thies = $(this)
+				$('#bottom_box').slideUp(1200, function() {
+					thies.removeClass('cards_animation')
+					if (thies.hasClass('getNew')) {
+						return
+					} else {
+						if (localStorage.getItem('daily') == 'true') {
+							toest('本日许愿次数已用完', '请明天再来吧')
+							setTimeout(function() {
+								$('#success').slideUp(800)
+							}, 1500)
+							return
+						}
+						localStorage.setItem('daily', true)
+						$('.container:eq(0),.container:eq(1)').fadeIn(500, function() {
+							// console.log(454);
+							$('.container:eq(1)').addClass('cards_changeColor')
+							let nums = 3;
+							let timeres = setInterval(function() {
+								nums--;
+								$('#endTimer').text(nums + 's');
+								if (nums == 0) {
+									clearInterval(timeres)
+									$('.container:eq(1)').removeClass(
+										'cards_changeColor')
+									$('.container:eq(0)').hide()
+									nums = 3;
+									$('.container:eq(1)').css({
+										'backgroundColor': 'transparent',
+										'opacity': '1'
+									})
+									let gameTime = setInterval(createBall, 900);
+									setTimeout(function() {
+										clearInterval(gameTime)
+										$('.container:eq(1)').fadeOut(800,
+											function() {
+												toest('恭喜您获得匠心', allSun)
+												$('.aside_round ul li p:eq(0)')
+													.text(Number(
+														localStorage
+														.getItem(
+															'coin')))
+												setTimeout(function() {
+													allSun = 0;
+													$('#success')
+														.slideUp(
+															800)
+												}, 800)
+											})
+									}, 8000)
+									$('#endTimer').text('3s');
+								}
+							}, 1000)
+						});
+					}
+				})
+			})
+			$('.aside_iconBox').on('tap', 'img:eq(0)', function() {
+				// console.log(4);
+				$('#moneyHome').fadeIn(800)
+			})
+			$('#moneyHome').on('tap', function() {
+				// console.log(4);
+				$(this).fadeOut(800)
+			})
+			$('.aside_iconBox').on('tap', 'img:eq(1)', function() {
+				if (localStorage.getItem('daily') == 'true') {
+					toest('今日已达上限', '')
+					setTimeout(function() {
+						$('#success').slideUp(800)
+						localStorage.setItem('daily', true)
+					}, 900)
+				} else {
+					toest('恭喜你获取今日肥料', '10G')
+					let changenum = Number(localStorage.getItem('feiliao')) + 10
+					localStorage.setItem('feiliao', changenum)
+					$('#huafei').text('化肥：' + Number(localStorage.getItem('feiliao')) + 'G')
+					setTimeout(function() {
+						$('#success').slideUp(800)
+						localStorage.setItem('daily', true)
+					}, 900)
+				}
+			})
+			$('.aside_iconBox').on('tap', 'img:eq(2)', function() {
+				mui.openWindow({
+				    url:'../detailpage.html',
+				    id:'detailpage.html',
+				})
+			})
+
+
+			function toest(txt, numbers) {
+				$('#success .success_text:eq(0)').text(txt)
+				$('#success .success_text:eq(1)').text(numbers)
+				$('#success').slideDown(600)
+			}
+
+
+			function createBall() {
+				var $ball = $(`<div class="ball"></div>`);
+				// 小球大小
+				var size = random(80, 60)
+				// 随机X坐标
+				var x = Math.random() * ($(window).width() - size);
+				// 下落时间随机
+				var duration = random(6000, 5000)
+
+				$ball.css({
+					'width': size + 'px',
+					'height': size + 'px',
+					'top': '-' + size + 'px',
+					'left': x + 'px',
+					'animation': 'fall ' + duration + 'ms linear'
+				});
+
+				$('.container:eq(1)').append($ball);
+				// 添加点击事件
+				$ball.on('touchstart', function() {
+					$(this).remove(); // 点击后移除小球
+					allSun += 2;
+					localStorage.setItem('coin', Number(localStorage.getItem('coin')) + 2)
+
+				})
+				setTimeout(function() {
+					$ball.remove();
+				}, duration);
+			}
+
+			function random(max, min) {
+				return Math.floor(Math.random() * (max - min + 1) + min)
+			}
+
+		});
+	</script>
+
+</html>

@@ -1,0 +1,58 @@
+# --- 构建产物 ---
+build/
+*/build/
+.gradle/
+*/.gradle/
+.gradle-cache/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+release/
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.project
+.classpath
+.vscode/
+*.swp
+*~
+
+# --- 本机配置 ---
+local.properties
+*/local.properties
+
+# --- 签名与密钥（绝不入库）---
+*.jks
+*.keystore
+jks-name-password.txt
+*.p12
+*.pem
+
+# --- 依赖 ---
+node_modules/
+package-lock.json
+
+# --- HBuilderX 导出遗留的整份工程快照（冗余，已移到 _archive/ 不入库）---
+_archive/
+simpleDemo/src/main/assets/apps/HBuilder-Integrate-AS/
+simpleDemo/src/main/assets/apps/*.zip
+
+# --- 系统垃圾 ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+desktop.ini
+
+# --- 日志 ---
+*.log
+npm-debug.log*

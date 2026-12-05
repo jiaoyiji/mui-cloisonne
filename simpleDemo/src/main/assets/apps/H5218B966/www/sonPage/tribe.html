@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="../css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="../css/icons-extra.css">
+		<link rel="stylesheet" type="text/css" href="../css/allPage.css" />
+	</head>
+	<style type="text/css">
+		body,
+		html {
+			background-color: #fffbf2;
+		}
+
+		body .mui-content {
+			position: relative;
+			width: 100vw;
+			background-color: #fffbf2;
+			background: url(../images/tribe/bamboos.png) no-repeat left bottom / 50vw 100vw;
+		}
+
+		body .mui-bar-nav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 5vw;
+			font-size: 18px;
+			font-weight: 500;
+			color: #fff;
+		}
+
+		.bamboo_bgc {
+			position: absolute;
+			bottom: 0;
+			left: -10vw;
+		}
+
+		.bamboo_bgc img {
+			width: 40vw;
+		}
+
+		#p2 {
+			position: fixed;
+			top: 0;
+			left: 0;
+			z-index: 10;
+		}
+
+		.p2_box {
+			position: relative;
+			width: 100vw;
+			height: 100vh;
+		}
+
+		.mask {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100vh;
+			background-color: rgba(0, 0, 0, .3);
+		}
+
+		.template {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 75vw;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			border: 3px solid #a67949;
+			background-color: #fffbf2;
+			padding: 10px;
+			box-sizing: border-box;
+		}
+
+		.template_in {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			width: 100%;
+			max-height: 100%;
+			border: 3px solid #a67949;
+			overflow-y: auto;
+			padding: 15px;
+			box-sizing: border-box;
+			margin: 0;
+		}
+
+		.template_in_text {
+			width: 100%;
+			line-height: 40px;
+			font-weight: 700;
+			font-size: 18px;
+			text-align: center;
+			margin-bottom: 10px;
+		}
+
+		.template_in_in {
+			position: relative;
+			width: 90%;
+			padding: 20px;
+			border-radius: 15px;
+			border: 1px solid #a67949;
+			background-color: #fff;
+			margin-bottom: 20px;
+			box-sizing: border-box;
+		}
+
+		.template_in_btn {
+			width: 90%;
+			display: flex;
+			justify-content: space-around;
+			flex-wrap: wrap;
+			font-size: 16px;
+			font-weight: 700;
+			margin-top: auto;
+			padding: 10px 0;
+			background-color: #fffbf2;
+			position: sticky;
+			bottom: 0;
+		}
+
+		.template_in_in_text {
+			margin: 2vw 0;
+			font-weight: 600;
+		}
+
+		.template_in_in .template_in_in_ipt {
+			margin: 0 0 20px 0;
+			border-radius: 8px;
+			border: 1px solid #a67949;
+			background-color: #fafafa;
+			width: 100%;
+			box-sizing: border-box;
+			padding: 8px 12px;
+		}
+		
+		.file-upload-container {
+			margin: 10px auto 20px;
+			width: 95%;
+			text-align: center;
+		}
+
+		.custom-upload-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 12px 24px;
+			background-color: #bd6e49;
+			color: white;
+			border: none;
+			border-radius: 25px;
+			font-size: 14px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+		}
+
+		.custom-upload-btn:hover {
+			background-color: #a65a3a;
+			transform: translateY(-2px);
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+		}
+
+		.custom-upload-btn:active {
+			transform: translateY(0);
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+		}
+
+		.upload-icon {
+			font-size: 18px;
+			font-weight: bold;
+		}
+
+		#previewImage {
+			max-width: 90%;
+			max-height: 180px;
+			display: none;
+			margin: 15px auto;
+			border-radius: 8px;
+			object-fit: contain;
+			border: 2px solid #bd6e49;
+			box-sizing: border-box;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+			text-align: center;
+		}
+
+		.mui-slider {
+			width: 44vw;
+			height: 55vw;
+			border-radius: 2vw;
+		}
+
+		.mui-slider .mui-slider-group .mui-slider-item {
+			width: 44vw;
+			height: 55vw;
+		}
+
+		.mui-slider .mui-slider-group .mui-slider-item img {
+			height: 100%;
+			width: 100%;
+		}
+
+		.mui-slider-indicator {
+			bottom: 5%;
+		}
+
+		#p1 {
+			margin-left: 5vw;
+			width: 90vw;
+			column-count: 2;
+		}
+
+		.p1_div {
+			width: 44vw;
+			margin: 3vw 0;
+			border-radius: 2vw;
+			overflow: hidden;
+			background-color: #faefd7;
+			break-inside: avoid;
+			page-break-inside: avoid; /* 兼容旧浏览器 */
+			-webkit-column-break-inside: avoid; /* 兼容WebKit浏览器 */
+		}
+
+		.p1_div img {
+			width: 100%;
+		}
+
+		.p1_div div {
+			padding: 2%;
+		}
+
+		.p1_div_box {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.p1_div_box_left {
+			display: flex;
+			align-items: center;
+		}
+
+		.p1_div_box_left img {
+			width: 1.2em;
+			height: 1.2em;
+			margin-right: .5em;
+			border-radius: 50%;
+		}
+
+		.p1_div_box_right img {
+			width: 1em;
+			height: 1em;
+			vertical-align: middle;
+		}
+
+		.add {
+			position: fixed;
+			top: 0;
+			left: 0;
+			z-index: 8;
+		}
+
+		.add_div {
+			position: relative;
+			width: 100vw;
+			height: 100vh;
+		}
+
+		.jili {
+			font-size: 14px;
+
+		}
+		.changeColor{
+			color: red;
+		}
+		.p1c{
+			margin-top: 5vw;
+		}
+	</style>
+	<body>
+		<header class="mui-bar mui-bar-nav">
+			<div>非遗社区</div>
+		</header>
+		<div class="mui-content p1c" style="background-color:#fffbf2;" id="fist">
+			<div id="p1">
+				
+			</div>
+		</div>
+		<div class="add_div_bgc"
+			style="position: fixed;width: 12vw;height: 12vw;border-radius: 50%; background-color: #ccbe76;bottom: 10vw;right: 10vw;z-index: 9;font-size: 50px;">
+			<span class="mui-icon mui-icon-plusempty"
+				style="position: absolute;top: 50%;left: 50%;transform: translate(-50%,-50%);font-size: 30px;color: #fff;">
+
+			</span>
+		</div>
+		<div id="p3" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<a class=" mui-icon mui-icon-left-nav mui-pull-left" id="backes"></a>
+				<h1 class="mui-title">详情页面</h1>
+			</header>
+			<div class="mui-content" id="p3_content">
+				<img src="../images/tribe/shucai5.jpg" alt="" style="width: 100%;" />
+				<div style="padding: 5vw;">
+					<div style="display: flex;justify-content: space-between;">
+						<div style="display: flex;  justify-content: center;align-items: center;flex-wrap: wrap;">
+							<img src="../images/touxiang/touxiang1.jpg" alt="" style="width:10vw;border-radius: 50%;" />
+							<div style="display: flex;flex-direction: column;justify-content: center;">
+								<p style="margin-left: 1vw;color: #748b76;font-weight: 800;font-size: 4vw;">大橙子</p>
+								<p style="margin-left:1vw;color: #748b76;">探店记丨掐丝珐琅初体验</p>
+							</div>
+							
+						</div>
+						<div style="display: flex;align-items: center;">
+							<!-- <img src="../images/tribe/zhan.png" style="width: 5vw;"> -->
+							<span class="mui-icon-extra mui-icon-extra-like" style="font-size: 16px;" id="dianz"></span>
+							<span style="font-size:11px;color:#858585;margin-left: 1vw;" >115</span>
+						</div>
+					</div>
+					<div style="width: 95%;border: 1px dashed #748b76;margin: 0 auto;padding: 1vw;margin-top: 1vw;">
+						<p style="margin-top: 1vw; word-wrap: break-word;text-indent: 2em;color: #bd6e49;">本人很喜欢DIY一类的活动，掐丝珐琅很早就听说过但是一直没有尝试，今天有机会就来啦～一进门，就被店里琳琅满目的手工艺品所吸引。从沙画到珐琅，从油画到彩绘，各种手作项目应有尽有。在小哥的耐心指导下，我开始了我的手作之旅。从前置准备到设计图案，再到点胶、掐丝、点蓝，每一个步骤都充满了挑战与乐趣。尤其是掐丝这一步，需要极大的耐心和细心。但当我看到自己亲手完成的作品时，那种成就感简直无法用言语来形容。这次活动不仅让我感受到了手作的乐趣，还能体验到非遗文化的魅力。真的非常推荐！
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="p2" style="display: none;">
+			<div class="p2_box">
+				<div class="mask" style=""></div>
+				<div class="template" style="">
+					<div class="template_in">
+						<div class="template_in_text">
+							发布笔记
+						</div>
+						<div class="template_in_in">
+					<div class="template_in_in_text">笔记标题</div>
+					<input type="text" class="template_in_in_ipt" />
+					<div class="template_in_in_text">笔记内容</div>
+						<textarea rows="3" cols="" class="template_in_in_ipt"></textarea>
+					<div class="template_in_in_text">上传图片</div>
+						<div class="file-upload-container">
+							<input type="file" id="uploadImage" accept="image/*" style="display: none;" />
+							<button type="button" id="customUploadBtn" class="custom-upload-btn">
+								<span class="upload-icon">+</span>
+								<span>选择图片</span>
+							</button>
+						</div>
+						<img id="previewImage" />
+				</div>
+						<div class="template_in_btn">
+							<div class="template_in_btn_back">
+								返回
+							</div>
+							<div class="template_in_btn_enter">
+								确定
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="../js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				const arr = [{
+						img: '../images/tribe/shucai5.jpg',
+						title: '探店记丨掐丝珐琅初体验',
+						content: '本人很喜欢DIY一类的活动，掐丝珐琅很早就听说过但是一直没有尝试，今天有机会就来啦～一进门，就被店里琳琅满目的手工艺品所吸引。从沙画到珐琅，从油画到彩绘，各种手作项目应有尽有。在小哥的耐心指导下，我开始了我的手作之旅。从前置准备到设计图案，再到点胶、掐丝、点蓝，每一个步骤都充满了挑战与乐趣。尤其是掐丝这一步，需要极大的耐心和细心。但当我看到自己亲手完成的作品时，那种成就感简直无法用言语来形容。这次活动不仅让我感受到了手作的乐趣，还能体验到非遗文化的魅力。真的非常推荐！',
+						love: '115',
+						username: '大橙子',
+						userimg: '../images/touxiang/touxiang1.jpg'
+					},
+					{
+						img: '../images/tribe/shucai6.jpg',
+						title: '传承之美丨深入探索掐丝珐琅艺术',
+						content: '周末参加了社区组织的掐丝珐琅工作坊，由当地著名的工艺师亲自指导。我们学习了如何选择合适的底板，然后是精心设计图案，将铜丝掐成细腻的花纹固定在底板上。最有趣的是点蓝环节，当色彩斑斓的釉料填入丝间，仿佛赋予了作品生命。整个过程虽然复杂，但每完成一个步骤，都能感受到自己的作品逐渐成型，最后经过烧制和打磨，一件精美的掐丝珐琅艺术品诞生了。这不仅是一次手工技艺的学习，还是一次文化传承的体验。',
+						love: '98',
+						username: '手艺新人',
+						userimg: '../images/touxiang/touxiang2.jpg'
+					},
+					{
+						img: '../images/tribe/shucai7.jpg',
+						title: '指尖上的非遗丨细说掐丝珐琅的历史',
+						content: '掐丝珐琅，又称景泰蓝，是一种起源于元代并在中国得到发展的金属装饰工艺。它以铜为胎，在上面用柔软的扁铜丝掐出各种图案，再填充珐琅釉料，经过多次焙烧、研磨、镀金等工序制成。明清两代，掐丝珐琅工艺达到了顶峰，成为皇家御用品。如今，这项传统技艺被列为国家级非物质文化遗产，通过各类培训课程和展览让更多人了解和喜爱。我有幸在一次讲座中详细了解了它的历史沿革和发展现状，深受启发。',
+						love: '145',
+						username: '历史爱好者',
+						userimg: '../images/touxiang/touxiang3.jpg'
+					},
+					{
+						img: '../images/tribe/shucai8.jpg',
+						title: '创新与传统的结合丨现代掐丝珐琅创作',
+						content: '作为一名年轻的艺术家，一直在试图将传统工艺与现代设计理念相结合。最近，我参加了一个关于掐丝珐琅的创意工作坊，尝试用这种古老的技法创造出具有当代感的作品。我们使用了不同的材料作为底板，比如木头、石头甚至是塑料，并且大胆地采用了非传统的色彩组合。在这个过程中，我不仅学到了很多关于掐丝珐琅的知识，也找到了新的灵感来源。这些作品不仅是对传统的致敬，也是对未来的一种探索。',
+						love: '210',
+						username: '跨界设计师',
+						userimg: '../images/touxiang/touxiang4.jpg'
+					},
+					{
+						img: '../images/tribe/shucai9.jpg',
+						title: '亲子时光丨一起动手做掐丝珐琅',
+						content: '上周六，我和孩子一起参加了博物馆举办的掐丝珐琅亲子活动。老师先给我们讲解了这项技艺的基本知识，然后分发了工具和材料。孩子特别喜欢掐丝这个环节，小心翼翼地把铜丝弯成想要的形状。而我则负责点蓝，挑选颜色搭配。虽然我们的作品不是特别完美，但这是我们一起努力的结果，非常珍贵。通过这次活动，孩子不仅学会了尊重传统文化，还增强了动手能力和创造力。这是一个非常有意义的家庭日活动。',
+						love: '187',
+						username: '快乐妈妈',
+						userimg: '../images/touxiang/touxiang5.jpg'
+					},
+					{
+						img: '../images/tribe/shucai10.jpg',
+						title: '非遗进校园丨掐丝珐琅走进课堂',
+						content: '为了让学生们更好地了解我国丰富的非物质文化遗产，学校邀请了一位资深的掐丝珐琅工艺师来校讲学。课堂上，工艺师详细介绍了掐丝珐琅的历史背景、制作流程以及艺术特点。同学们听得津津有味，不少人表示对这项古老技艺产生了浓厚的兴趣。之后还有实践操作环节，每位同学都可以亲手尝试制作简单的掐丝珐琅作品。这次活动不仅丰富了学生的课余生活，还能为学生打开了一扇通向传统文化的大门，让学生们更加珍视祖国的文化遗产。',
+						love: '163',
+						username: '教育工作者',
+						userimg: '../images/touxiang/touxiang6.jpg'
+					},
+					{
+						img: '../images/tribe/shucai11.jpg',
+						title: '非遗掐丝珐琅工作室作品',
+						content: '掐丝珐琅工作室的作品，是传承与创新并蓄的艺术结晶。这些作品‌以金丝为线条，珐琅釉料为色彩，结合传统掐丝珐琅技艺，创作出既具有古典韵味又不失现代感的艺术品‌。',
+						love: '163',
+						username: '掐丝珐琅工作室',
+						userimg: '../images/touxiang/touxiang6.jpg'
+					},
+				];
+				$('body').on('tap', '.add_div_bgc', function() {
+					$('#p2').show(400)
+					
+				})
+				
+				// 图片上传处理
+		$('#uploadImage').on('change', function(e) {
+			var file = e.target.files[0];
+			if (file) {
+				// 预览图片
+				var reader = new FileReader();
+				reader.onload = function(e) {
+					$('#previewImage').attr('src', e.target.result).show();
+				};
+				reader.readAsDataURL(file);
+			} else {
+				$('#previewImage').hide().attr('src', '');
+			}
+		});
+		
+		// 自定义上传按钮点击事件
+		$('#customUploadBtn').on('click', function() {
+			$('#uploadImage').click();
+		});
+
+
+		$('#dianz').on('tap',function(){
+			$(this).toggleClass('changeColor')
+			let post = arr[currentPostIndex];
+			if ($(this).hasClass('changeColor')) {
+				// 点赞
+				post.love = (parseInt(post.love) + 1).toString();
+			} else {
+				// 取消点赞
+				post.love = Math.max(0, parseInt(post.love) - 1).toString();
+			}
+			// 更新详情页的点赞数
+			$(this).next().text(post.love);
+			// 更新列表中的点赞数
+			updatePostList();
+			getJiang()
+		})
+
+		// 更新帖子列表
+		function updatePostList() {
+			// 只更新列表中的点赞数，不重新生成整个列表
+			$('.p1_div').each(function(index) {
+				$(this).find('.p1_div_box_right span:last').text(arr[index].love);
+			});
+		}
+				$('#p2').on('tap', '.mask', function() {
+					$('#p2').hide(400)
+				})
+				// 确定返回页面1
+				$('#p2').on('tap', '.template_in_btn_back', function() {
+					$('#p2').hide(400)
+				})
+				// 确定返回页面1
+		$('#p2').on('tap', '.template_in_btn_enter', function() {
+			const titles = $('.template_in_in_ipt:eq(0)').val()
+			const contents =  $('.template_in_in_ipt:eq(1)').val()
+			const imageInput = document.getElementById('uploadImage');
+			let imageData = '../images/tribe/shucai5.jpg'; // 默认图片
+			
+			if (imageInput.files.length > 0) {
+				// 使用FileReader将图片转换为Base64格式
+				const reader = new FileReader();
+				reader.onload = function(e) {
+					imageData = e.target.result;
+					addNewPost(titles, contents, imageData);
+				}
+				reader.readAsDataURL(imageInput.files[0]);
+			} else {
+				addNewPost(titles, contents, imageData);
+			}
+		})
+
+		// 添加新帖子的函数
+		function addNewPost(title, content, image) {
+			if(title==''&&content==''){
+				mui.toast('内容不能为空')
+				return;
+			}
+			arr.unshift({
+				img: image,
+				title: title,
+				content: content,
+				love: '0',
+				username: '珐琅爱好者',
+				userimg: '../images/touxiang/touxiang8.jpg'
+			})
+			add()
+			getJiang()
+			$('#p2').hide(400)
+			// 重置表单
+			$('.template_in_in_ipt:eq(0)').val('');
+			$('.template_in_in_ipt:eq(1)').val('');
+			$('#uploadImage').val('');
+			$('#previewImage').hide();
+		}
+				$('#backes').on('tap', function() {
+
+					$('#p3').fadeOut(600, function() {
+						$('#fist').fadeIn()
+					})
+
+
+				})
+				$('.mui-bar-nav').on('tap', '.jili', function() {
+					mui.openWindow({
+						id: 'incentive',
+						url: '../incentive.html'
+					})
+				})
+
+				add()
+
+				function add() {
+					let content = '';
+					content += `<div id="slider" class="mui-slider">
+						<div class="mui-slider-group mui-slider-loop">
+							<div class="mui-slider-item mui-slider-item-duplicate">
+								<img src="../images/tribe/shucai4.jpg">
+							</div>
+							<div class="mui-slider-item">
+								<img src="../images/tribe/shucai1.jpg">
+							</div>
+							<div class="mui-slider-item">
+								<img src="../images/tribe/shucai2.jpg">
+							</div>
+							<div class="mui-slider-item">
+								<img src="../images/tribe/shucai3.jpg">
+							</div>
+							<div class="mui-slider-item">
+								<img src="../images/tribe/shucai4.jpg">
+							</div>
+							<div class="mui-slider-item mui-slider-item-duplicate">
+								<img src="../images/tribe/shucai1.jpg">
+							</div>
+						</div>
+						<div class="mui-slider-indicator">
+							<div class="mui-indicator mui-active"></div>
+							<div class="mui-indicator"></div>
+							<div class="mui-indicator"></div>
+							<div class="mui-indicator"></div>
+						</div>
+					</div>`
+					$.each(arr, function(index, item) {
+						content += `<div class="p1_div" onclick="changePage(${index})">
+							<img src="${item.img}" >
+							<div class="">
+								<div class="mui-ellipsis-2">
+									${item.title}
+								</div>
+								<div class="p1_div_box">
+									<div class="p1_div_box_left">
+										<img src="${item.userimg}" >
+										<span style="font-size:11px;">${item.username}</span>
+									</div>
+									<div class="p1_div_box_right">
+										<img src="../images/tribe/zhan.png" style="">
+										<span style="font-size:11px;color:#858585;">${item.love}</span>
+									</div>
+								</div>
+							</div>
+						</div>`
+					})
+					$('#p1').html(content)
+					let gallery = mui('#p1 .mui-slider');
+					gallery.slider({
+						interval: 1500
+					});
+				}
+				
+			})
+			let currentPostIndex = 0;
+			function changePage(index) {
+				currentPostIndex = index;
+				const post = arr[index];
+				
+				// 更新详情页内容
+				$('#p3_content img').attr('src', post.img);
+				$('#p3_content .mui-bar-nav').next().find('.mui-pull-left img').attr('src', post.userimg);
+				$('#p3_content .mui-bar-nav').next().find('p:first').text(post.username);
+				$('#p3_content .mui-bar-nav').next().find('p:last').text(post.title);
+				$('#p3_content .mui-bar-nav').next().find('.mui-icon-extra-like').next().text(post.love);
+				$('#p3_content .mui-bar-nav').next().next().find('p').text(post.content);
+				
+				getJiang()
+				$('#fist').fadeOut(600, function() {
+					$('#p3').fadeIn()
+				})
+				
+			}
+			function getJiang(){
+				setTimeout(function(){
+					mui.toast('获得匠心2')
+					let math =  Number(localStorage.getItem('coin'))
+					localStorage.setItem('coin',math + 2)
+				},1500)
+			}
+		</script>
+	</body>
+</html>

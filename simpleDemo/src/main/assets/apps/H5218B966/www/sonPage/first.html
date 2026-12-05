@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="../css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="../css/allPage.css" />
+	</head>
+	<style type="text/css">
+		html,
+		body{
+			position: relative;
+			background-color: #fffbf2;
+			z-index: -1;
+		}
+		.mui-icon-back{
+			color: #fff;
+		}
+		.mui-slider-indicator{
+			top: 70%;
+			text-align: right;
+			width: 98vw;
+		}
+		.mui-slider-indicator .mui-indicator {
+		    margin: 1px 2px;
+		    cursor: pointer;
+		    border-radius: 50%;
+		    background: #aaa;
+		    -webkit-box-shadow: 0 0 1px 1px rgba(130, 130, 130, .7);
+		    box-shadow: 0 0 1px 1px rgba(130, 130, 130, .7);
+		}
+		.mui-slider-item{
+			position: relative;
+		}
+		.mui-slider-item_text{
+			position: absolute;
+			font-size: 22px;
+			color: #fff;
+			top: 70%;
+			left: 5vw;
+		}
+		.mui-slider{
+			position: relative;
+			margin-bottom: -30px;
+		}
+		.searchbox{
+			position: relative;
+			z-index: 2;
+		}
+		.searchbox_img{
+			position: absolute;
+			top: 50%;
+			left: 13vw;
+			transform: translateY(-50%);
+		}
+		.searchbox .searchbox_sea{
+			width: 80vw;
+			height: 50px;
+			margin: 0;
+			margin-left: 10vw;
+			border-radius: 20vw;
+			text-align: left;
+			padding-left: 10vw;
+			box-shadow: 0px 2px 5px  rgba(219, 197, 149, 1);
+			background-color: #fffbf2;
+		}
+		.searchbox .searchbox_sea::placeholder{
+			color: #cfa753;
+		}
+		.menubar{
+			width: 80vw;
+			margin: 5vw 10vw;
+			display: flex;
+			font-size: 10px;
+			justify-content: space-between;
+			color: #655b43;
+		}
+		.menubar div div{
+			width: 12vw;
+			height:12vw;
+			border-radius: 2vw;
+			margin-bottom: 3vw;
+			text-align: center;
+			background-color: #f7dda3;
+		}
+		.menubar div img{
+			width: 12vw;
+			height:16.8vw;
+			margin-top: 1vw;
+		}
+		.recommend{
+			width: 80vw;
+			margin-left: 10vw;
+		}
+		.recommend_text{
+			position: relative;
+			display: flex;
+			justify-content: space-between;
+			font-size: 20px;
+			color: #5e5238;
+		}
+		.recommend_text_qb{
+			display: flex;
+			align-items: center;
+			font-size: 14px;
+		}
+		.recommend_text_qb img{
+			margin-left: 1vw;
+		}
+		.recommend_text_img{
+			position: absolute;
+			top: -50%;
+			height: 50px;
+			width: 50px;
+			mix-blend-mode: multiply;
+			background: url('../images/first/smoke.png') no-repeat left / 50px 50px;
+		}
+		.mui-segmented-control.mui-scroll-wrapper {
+			position: relative;
+		    height: 151px;
+		}
+		.mui-scroll-wrapper{
+			margin-top: 5vw;
+		}
+		.mui-scroll-wrapper .mui-scroll .mui-control-item{
+			position: relative;
+			width: auto;
+			width: 234px;
+			height: 151px;
+			padding: 0;
+			margin: 0 25px 0 0;
+			border-radius: 2vw;
+			overflow: hidden;
+		}
+		.mui-scroll-wrapper .mui-scroll .mui-control-item:nth-child(1) img{
+			width: 100%;
+		}
+		.mui-scroll-wrapper .mui-scroll .mui-control-item:nth-child(2) img{
+			width: 100%;
+			height: 100%;
+		}
+		.mui-scroll-wrapper .mui-scroll .mui-control-item:nth-child(4) img{
+			width: 100%;
+		}
+		.mui-segmented-control.mui-segmented-control-inverted .mui-control-item.mui-active {
+		    color: #fff;
+		    border-bottom: 0px solid #007aff;
+		    background: 0 0;
+		}
+		.mui-control-item_text{
+			text-align: left;
+			position: absolute;
+			top: 80%;
+			width: 100%;
+			font-size: 12px;
+			padding-left: 1em;
+			background: linear-gradient(180deg, rgba(94, 82, 56, 0) 0%, rgba(94, 82, 56, 1) 100%);
+			color: #fff;
+		}
+		.appreciate{
+			width: 80vw;
+			margin-left: 10vw;
+		}
+		.appreciate_text{
+			position: relative;
+			display: flex;
+			justify-content: space-between;
+			margin-top: 5vw;
+			font-size: 20px;
+			color: #5e5238;
+		}
+		.appreciate_text_qb{
+			display: flex;
+			align-items: center;
+			font-size: 14px;
+		}
+		.appreciate_text_qb img{
+			margin-left: 1vw;
+		}
+		.appreciate_text_img{
+			position: absolute;
+			top: -50%;
+			height: 50px;
+			width: 50px;
+			mix-blend-mode: multiply;
+			background: url('../images/first/smoke.png') no-repeat left / 50px 50px;
+		}
+		.appreciate_imgs{
+			display: flex;
+			align-items: stretch;
+			height: 165px;
+			width: 100%;
+			margin-top: 5vw;
+			margin-bottom: 10vw;
+		}
+		.appreciate_imgs_left{
+width: calc(60% - 1.5vw);
+height: 100%;
+border-radius: 2vw;
+	overflow: hidden;
+	}
+	.appreciate_imgs_left img{
+width: 100%;
+height: 100%;
+	object-fit: cover;
+	}
+	.appreciate_imgs_right{
+width: 35%;
+height: 100%;
+margin-left: 1.5vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	}
+	.appreciate_imgs_right img{
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.appreciate_imgs_right div{
+		width: 100%;
+		height: calc(50% - 3.75px);
+		margin-bottom: 0;
+		margin-left: 0;
+		border-radius: 2vw;
+		overflow: hidden;
+	}
+	.appreciate_imgs_left,
+	.appreciate_imgs_right_1,
+	.appreciate_imgs_right_2{
+		position: relative;
+	}
+	.appreciate_imgs_left div{
+		text-align: left;
+		position: absolute;
+		top: 87%;
+		width: 100%;
+		font-size: 14px;
+		padding-left: 1em;
+		background: linear-gradient(180deg, rgba(94, 82, 56, 0) 0%, rgba(94, 82, 56, 1) 100%);
+		color: #fff;
+	}
+	.appreciate_imgs_right div div{
+		text-align: left;
+		position: absolute;
+		top: 75%;
+		width: 100%;
+		font-size: 12px;
+		padding-left: .5em;
+		height: 38px;
+		background: linear-gradient(180deg, rgba(94, 82, 56, 0) 0%, rgba(94, 82, 56, 1) 100%);
+		color: #fff;
+	}
+		.treebgc{
+			width: 100vw;
+			height: 30vw;
+			position: absolute;
+			bottom: 1px;
+			background: url(../images/first/treeshadow.png) no-repeat center / 100% 100%;
+			z-index: -1;
+		}
+		
+		/* 媒体查询：优化不同屏幕尺寸下的显示效果 */
+		@media screen and (max-width: 768px) {
+			.appreciate_imgs_left div,
+			.appreciate_imgs_right div{
+				font-size: 12px;
+			}
+		}
+		
+		@media screen and (min-width: 1024px) {
+			.appreciate_imgs{
+				height: 200px;
+			}
+			.appreciate_imgs_right_1,
+			.appreciate_imgs_right_2{
+				height: calc(50% - 5px);
+			}
+			.appreciate_imgs_left div{
+				font-size: 16px;
+			}
+			.appreciate_imgs_right div{
+				font-size: 14px;
+			}
+		}
+		.p2_list_video{
+			margin: 5vw 0;
+			width: 80vw;
+			height: 40vw;
+			background-color: #0062CC;
+		}
+		.p2_list_video video{
+			width: 80vw;
+			height: 40vw;
+		}
+		.p2_list{
+			position: relative;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		.p2_list_bgc{
+			width: 35vw;
+			height: 50vw;
+			position: absolute;
+			top: 60%;
+			left: -6vw;
+			background: url(../images/first/bamboo.png) no-repeat center / 100% 100%;
+		}
+		body .mui-bar_bgc{
+			width: 10vw;
+			height: 10vw;
+			background: url(../images/first/yan.png) no-repeat center / 100% 100%;
+		}
+		#p3 .p3_list{
+			margin-left: 5vw;
+			width: 90vw;
+			column-count: 2;
+			/* display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			grid-template-rows: masonry;
+			grid-gap: 2vw; */
+		}
+		#p3 .p3_list_img{
+			margin: 0;
+			width: 40vw;
+			margin-left: 2vw;
+			overflow: hidden;
+		}
+		/* #p2 .p2_list_img:nth-child(2n){
+			width: 35vw;
+			overflow: hidden;
+		} */
+		#p3 .p3_list_img img{
+			width: 100%;
+			border-radius: 2vw;
+			margin-top: 2vw;
+			height: auto;
+		}
+		.box{
+			width: 100vw;
+		}
+		.box img{
+			width: 100%;
+		}
+		.box_text{
+			margin: 4vw;
+			display: flex;
+			justify-content: center;
+		}
+		.box_text img{
+			width: 80vw;
+		}
+		.list_text{
+			width: 80vw;
+		}
+		.list_text_h2{
+			line-height: 40px;
+			font-size: 18px;
+			font-weight: 700;
+			margin-bottom: 40px;
+		}
+		.list_text_h2 div{
+			line-height: 25px;
+			text-indent: 2em;
+			padding: 0 -1em;
+			font-size: 14px;
+			font-weight: 500;
+			color: rgba(94, 82, 56, 1);
+		}
+		.p5_list{
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		.yunbgc{
+			width: 100vw;
+			height: 20vh;
+			position: absolute;
+			bottom: 0px;
+			left: 0;
+			background: url(../images/first/treeshadow.png) no-repeat center / 100% 100%;
+			z-index: -1;
+		}
+		#p1,
+		#p2,
+		#p3,
+		#p4{
+			transition: 1s all;
+		}
+		#p5,
+		#p6,
+		#p7,
+		#p8,
+		#p9,
+		#p10,
+		#p11{
+			position: relative;
+			height: 100vh;
+			transition: 1s all;
+		}
+		#p2,
+		#p3,
+		#p4,
+		#p5,
+		#p6,
+		#p7,
+		#p8,
+		#p9,
+		#p10,
+		#p11{
+			opacity: 0;
+		}
+		.mui-preview-image.mui-fullscreen {
+			position: fixed;
+			z-index: 20;
+			background-color: #000;
+		}
+		.mui-preview-header,
+		.mui-preview-footer {
+			position: absolute;
+			width: 100%;
+			left: 0;
+			z-index: 10;
+		}
+		.mui-preview-header {
+			height: 44px;
+			top: 0;
+		}
+		.mui-preview-footer {
+			height: 50px;
+			bottom: 0px;
+		}
+		.mui-preview-header .mui-preview-indicator {
+			display: block;
+			line-height: 25px;
+			color: #fff;
+			text-align: center;
+			margin: 15px auto 4;
+			width: 70px;
+			background-color: rgba(0, 0, 0, 0.4);
+			border-radius: 12px;
+			font-size: 16px;
+		}
+		.mui-preview-image {
+			display: none;
+			-webkit-animation-duration: 0.5s;
+			animation-duration: 0.5s;
+			-webkit-animation-fill-mode: both;
+			animation-fill-mode: both;
+		}
+		.mui-preview-image.mui-preview-in {
+			-webkit-animation-name: fadeIn;
+			animation-name: fadeIn;
+		}
+		.mui-preview-image.mui-preview-out {
+			background: none;
+			-webkit-animation-name: fadeOut;
+			animation-name: fadeOut;
+		}
+		.mui-preview-image.mui-preview-out .mui-preview-header,
+		.mui-preview-image.mui-preview-out .mui-preview-footer {
+			display: none;
+		}
+		.mui-zoom-scroller {
+			position: absolute;
+			display: -webkit-box;
+			display: -webkit-flex;
+			display: flex;
+			-webkit-box-align: center;
+			-webkit-align-items: center;
+			align-items: center;
+			-webkit-box-pack: center;
+			-webkit-justify-content: center;
+			justify-content: center;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			-webkit-backface-visibility: hidden;
+		}
+		.mui-zoom {
+			-webkit-transform-style: preserve-3d;
+			transform-style: preserve-3d;
+		}
+		.mui-slider .mui-slider-group .mui-slider-item img {
+			width: auto;
+			height: auto;
+			max-width: 100%;
+			max-height: 100%;
+		}
+		.mui-android-4-1 .mui-slider .mui-slider-group .mui-slider-item img {
+			width: 100%;
+		}
+		.mui-android-4-1 .mui-slider.mui-preview-image .mui-slider-group .mui-slider-item {
+			display: inline-table;
+		}
+		.mui-android-4-1 .mui-slider.mui-preview-image .mui-zoom-scroller img {
+			display: table-cell;
+			vertical-align: middle;
+		}
+		.mui-preview-loading {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			top: 0;
+			left: 0;
+			display: none;
+		}
+		.mui-preview-loading.mui-active {
+			display: block;
+		}
+		.mui-preview-loading .mui-spinner-white {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			margin-left: -25px;
+			margin-top: -25px;
+			height: 50px;
+			width: 50px;
+		}
+		.mui-preview-image img.mui-transitioning {
+			-webkit-transition: -webkit-transform 0.5s ease, opacity 0.5s ease;
+			transition: transform 0.5s ease, opacity 0.5s ease;
+		}
+		@-webkit-keyframes fadeIn {
+			0% {
+				opacity: 0;
+			}
+			100% {
+				opacity: 1;
+			}
+		}
+		@keyframes fadeIn {
+			0% {
+				opacity: 0;
+			}
+			100% {
+				opacity: 1;
+			}
+		}
+		@-webkit-keyframes fadeOut {
+			0% {
+				opacity: 1;
+			}
+			100% {
+				opacity: 0;
+			}
+		}
+		@keyframes fadeOut {
+			0% {
+				opacity: 1;
+			}
+			100% {
+				opacity: 0;
+			}
+		}
+		#maxBig img {
+			max-width: 100%;
+			height: auto;
+		}
+		body .mui-slider .mui-slider-group .mui-slider-item img {
+			border-radius: 0;
+		}
+		body .mui-slider .mui-slider-group .mui-slider-item_box img{
+			border-radius: 0 0 10vw 10vw;
+			overflow: hidden;
+		}
+		.mui-content .menubar .menubar_li_text{
+			width: auto;
+			height: auto;
+			text-align: center;
+			margin: 0;
+			background-color: rgba(0, 0, 0, 0);
+		}
+		
+	</style>
+	<body>
+		<!-- 首页 -->
+		<div id="p1">
+			<div class="mui-content">
+				<!-- AI智能助手 -->
+				<div class="ai-container">
+					<div style="position: fixed;bottom: 17vw;right: 0vw;height: 13vw;width: 13vw;border-radius: 50%;background-color: rgba(116, 139, 118, 1);z-index: 999;color: #fff;text-align: center;line-height: 13vw;opacity: .9;transition: all 0.3s ease;" id="Ai">更多</div>
+					<div style="position: fixed;bottom: 17vw;right: 0vw;height: 11vw;width: 11vw;border-radius: 50%;background-color: rgba(116, 139, 118, 0.8);z-index: 998;color: #fff;text-align: center;line-height: 11vw;opacity: 0;transform: translateX(-15vw) scale(0);transition: all 0.3s ease;" id="ai-btn">ai</div>
+					<div style="position: fixed;bottom: 17vw;right: 0vw;height: 11vw;width: 11vw;border-radius: 50%;background-color: rgba(116, 139, 118, 0.8);z-index: 998;color: #fff;text-align: center;line-height: 11vw;opacity: 0;transform: translateX(-30vw) scale(0);transition: all 0.3s ease;" id="painting-btn">绘画</div>
+				</div>
+				<div id="slider" class="mui-slider">
+					<div class="mui-slider-group mui-slider-loop">
+						<!-- 额外增加的一个节点(循环轮播：第一个节点是最后一张轮播) -->
+						<div class="mui-slider-item mui-slider-item_box mui-slider-item-duplicate">
+							<img src="../images/first/4.png">
+							<div class="mui-slider-item_text">
+								掐丝珐琅成品图
+							</div>
+						</div>
+						<!-- 第一张 -->
+						<div class="mui-slider-item mui-slider-item_box">
+							<img src="../images/first/1.jpg">
+							<div class="mui-slider-item_text">
+								掐丝珐琅掐丝图
+							</div>
+						</div>
+						<!-- 第二张 -->
+						<div class="mui-slider-item mui-slider-item_box">
+							<img src="../images/first/2.png">
+							<div class="mui-slider-item_text">
+								掐丝珐琅点蓝图
+							</div>
+						</div>
+						<!-- 第三张 -->
+						<div class="mui-slider-item mui-slider-item_box">
+							<img src="../images/first/3.png">
+							<div class="mui-slider-item_text">
+								掐丝珐琅浇铸图
+							</div>
+						</div>
+						<!-- 第四张 -->
+						<div class="mui-slider-item mui-slider-item_box">
+							<img src="../images/first/4.png">
+							<div class="mui-slider-item_text">
+								掐丝珐琅成品图
+							</div>
+						</div>
+						<!-- 额外增加的一个节点(循环轮播：最后一个节点是第一张轮播) -->
+						<div class="mui-slider-item mui-slider-item_box mui-slider-item-duplicate">
+							<img src="../images/first/1.jpg">
+							<div class="mui-slider-item_text">
+								掐丝珐琅掐丝图
+							</div>
+						</div>
+					</div>
+					<div class="mui-slider-indicator">
+						<div class="mui-indicator mui-active"></div>
+						<div class="mui-indicator"></div>
+						<div class="mui-indicator"></div>
+						<div class="mui-indicator"></div>
+					</div>
+				</div>
+				<div class="searchbox">
+					<img src="../images/first/search.png" class="searchbox_img" >
+					<input type="search" class="searchbox_sea" placeholder="“掐丝珐琅”教程" />
+				</div>
+				<div class="menubar">
+					<div class="menubar_li">
+						<div class=""><img src="../images/first/li.png"></div>
+						<div class="menubar_li_text">
+							历史记忆
+						</div>
+					</div>
+					<div class="menubar_dian">
+						<div class=""><img src="../images/first/si.png" ></div>
+						<div class="menubar_li_text">
+							掐丝教程
+						</div>
+					</div>
+					<div  class="menubar_chuan">
+						<div class=""><img src="../images/first/xin.png" ></div>
+						<div class="menubar_li_text">
+							欣赏名作
+						</div>
+					</div>
+					<div class="menubar_xin">
+						<div class=""><img src="../images/first/chuan.png" ></div>
+						<div class="menubar_li_text">
+							传承之人
+						</div>
+					</div>
+				</div>
+				<div class="recommend">
+					<div class="recommend_text">
+						<div class="recommend_text_jc">
+							精彩推荐
+							<div class="recommend_text_img"></div>
+						</div>
+						<div class="recommend_text_qb">
+							全部
+							<img src="../images/first/age.png" >
+						</div>
+					</div>
+					<div class="mui-scroll-wrapper mui-slider-indicator mui-segmented-control mui-segmented-control-inverted">
+						<div class="mui-scroll">
+							<div class="mui-control-item mui-control-item_box">
+								<img src="../images/first/box.png" >
+								<div class="mui-control-item_text">景泰蓝掐丝珐琅画书签包</div>
+							</div>
+							<div class="mui-control-item mui-control-item_mirror">
+								<img src="../images/first/mirror.png" >
+								<div class="mui-control-item_text">掐丝珐琅镜子</div>
+							</div>
+							<div class="mui-control-item mui-control-item_eyebrow">
+								<img src="../images/first/eyebrow_big.png" >
+								<div class="mui-control-item_text">掐丝珐琅--喜上眉梢</div>
+							</div>
+							<div class="mui-control-item mui-control-item_shanshui">
+								<img src="../images/first/0241201191258.jpg" >
+								<div class="mui-control-item_text">掐丝珐琅山水画</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="appreciate">
+					<div class="appreciate_text">
+						<div class="appreciate_text_js">
+							名画鉴赏
+							<div class="appreciate_text_img"></div>
+						</div>
+						<div class="appreciate_text_qb">
+							全部
+							<img src="../images/first/age.png">
+						</div>
+					</div>
+					<div class="appreciate_imgs">
+						<div class="appreciate_imgs_left">
+							<img src="../images/first/leaf.png" >
+							<div class="mui-control-item_text">掐丝珐琅东方树叶</div>
+						</div>
+						<div class="appreciate_imgs_right">
+							<div class="appreciate_imgs_right_1">
+								<img src="../images/first/painting.png" >
+								<div class="mui-control-item_text">掐丝珐琅饰品插画</div>
+							</div>
+							<div class="appreciate_imgs_right_2">
+								<img src="../images/first/eyebrow.png" >
+								<div class="mui-control-item_text">掐丝珐琅--喜上眉梢</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="appreciate">
+					<div class="appreciate_text">
+						<div class="appreciate_text_js">
+							线下预约
+							<div class="appreciate_text_img"></div>
+						</div>
+						<div class="appreciate_text_qb" id="allXx">
+							全部
+							<img src="../images/first/age.png">
+						</div>
+					</div>
+					<div style="width: 100%;background-color: #fff;margin: 5vw 0;border-radius: 3vw;padding: 2.5vw;box-shadow: 0px 0px 5px #d6e7cf;">
+						<div style="display: flex;justify-content: space-between;align-items: center;">
+							<h4 style="text-align: center; color: #df8c17;">线下活动</h4>
+							<span style="font-size: 12px;color:#aaaa00;font-weight: bold;" >时间：12月31日</span>
+						</div>
+						<hr style="opacity: .2;margin-top: 2vw;">
+						<div style="display: flex;align-items: center;">
+							<img src="../images/yuyue/two.jpeg" alt="" style="width: 40%;height: 35vw;object-fit: cover;border-radius: 1vw;margin-top: 2vw;"/>
+							<div style="width: 60%;height: 35vw;margin-top: 2vw;">
+								<p style="font-size: 12px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">门店：</span>本然造物传习馆。</p>
+								<p style="font-size: 12px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">地址：</span>北京市杨梅竹斜街。</p>
+								<p style="font-size: 11px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">截止时间：</span>2024年12月1日-2024年12月25日</p>
+								<p style="font-size: 11px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">活动时间：</span>2024年12月31日</p>
+								<button type="button" style="background-color: orange;box-shadow: none;border: none;border-radius: 8vw;height: 8vw;width: 20vw;color:#fff;font-size: 12px;float: right;" class="baoming">立即报名</button>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+				<div class="treebgc"></div>
+			</div>
+		</div>
+		<!-- 历史记忆 -->
+		<div id="p2" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<div class="mui-icon mui-icon-back"></div>
+				<h1 class="mui-title">历史记忆</h1>
+				<div class="mui-bar_bgc"></div>
+			</header>
+			<div class="mui-content">
+				<div class="p2_list">
+					<div class="p2_list_video">
+						<video src="../images/ship.mp4" autoplay controls muted></video>
+					</div>
+					<img src="../images/first/fyylc.png" >
+					<div class="list_text">
+						<div class="list_text_h2">
+							起源:
+							<div class="">
+								掐丝珐琅工艺起源于西亚，大约在13世纪末，由阿拉伯国家传入中国。当时，元代忽必烈西征入侵西亚，俘虏了大批有专业技能的工匠，这些工匠为蒙古贵族生产豪华日用品，其中包括了流行的“铜胎珐琅器皿”。这些器皿随着工匠们的到来被带入中国，并逐渐融入了中华民族的艺术风格。
+							</div>
+						</div>
+						<div class="list_text_h2">
+							工艺特点：
+							<div class="">
+								掐丝珐琅工艺起源于西亚，大约在13世纪末，由阿拉伯国家传入中国。当时，元代忽必烈西征入侵西亚，俘虏了大批有专业技能的工匠，这些工匠为蒙古贵族生产豪华日用品，其中包括了流行的“铜胎珐琅器皿”。这些器皿随着工匠们的到来被带入中国，并逐渐融入了中华民族的艺术风格。
+							</div>
+						</div>
+						<div class="list_text_h2">
+							现代传承：
+							<div class="">
+								新中国成立后，原清造办处的“珐琅作”被改造为国营“北京市珐琅厂”，融入了现代化的制作工艺和企业化管理以及当代艺术设计理念，使得“景泰蓝”这个概念逐渐推向百姓生活，让更多人能够了解和欣赏这项传统工艺。
+							</div>
+							<div class="">
+								掐丝珐琅不仅是中国工艺美术的重要组成部分，也是中华民族文化的重要遗产，至今仍然被珍视和传承。
+							</div>
+						</div>
+					</div>
+					<div class="p2_list_bgc"></div>
+				</div>
+			</div>
+		</div>
+		<!-- 传承之人 -->
+		<div id="p3" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<div class="mui-icon mui-icon-back"></div>
+				<h1 class="mui-title">传承代表</h1>
+				<div class="mui-bar_bgc"></div>
+			</header>
+			<div class="mui-content">
+				<div class="p3_list mui-content-padded" id="maxBig">
+					<div class="p3_list_img" style="position: relative;">
+						<img src="../images/first/1319c4719d77a725967995e471709a37%20(1).jpg" data-preview-src="" data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：李海明
+						</div>
+					</div>
+					<div class="p3_list_img" style="position: relative;">
+						<img src="../images/first/3c6d55fbb2fb43169d398823abd1b32e08f7d3cd.webp" data-preview-src="" data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：陈徐奇
+						</div>
+					</div>
+					<div class="p3_list_img" style="position: relative;">
+						<img src="../images/first/996f21126ecdea91fba05ddd7d213ab6.jpg" data-preview-src="" data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：李荣魁
+						</div>
+					</div>
+					<div class="p3_list_img" style="position: relative;">
+						<img src="../images/first/d5f94ad69899b331bd6cc02eefbfcee9.jpeg" data-preview-src="" data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：张同禄
+						</div>
+					</div>
+					<div class="p3_list_img" style="position: relative;">
+						<img src="../images/first/fabe31fa-24b5-48b9-b1ba-6a9a38b8bf50.jpg" data-preview-src="" data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：戴嘉林
+						</div>
+					</div>
+					<div class="p3_list_img"style="position: relative;">
+						<img src="../images/first/223.jpg" data-preview-src="" data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：李石磙
+						</div>
+					</div>
+					<div class="p3_list_img"style="position: relative;">
+						<img src="../images/first/6057399f4b78db4cd59f9f1eee345949.jpeg"" data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：李佩卿
+						</div>
+					</div>
+					<div class="p3_list_img"style="position: relative;">
+						<img src="../images/first/zhangx.jpeg"  data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：张旭
+						</div>
+					</div>
+					<div class="p3_list_img"style="position: relative;">
+						<img src="../images/first/2de3befa-5df5-47d2-96e9-16f630b9ba7a.jpg"" data-preview-group="1" >
+						<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+							传承代表：霍铁辉
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- 精彩推荐页 -->
+		<!-- 包 -->
+		<div id="p5" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<div class="mui-icon mui-icon-back"></div>
+				<h1 class="mui-title">精彩推荐</h1>
+				<div class="mui-bar_bgc"></div>
+			</header>
+			<div class="box">
+				<img src="../images/first/box.png" >
+			</div>
+			<div class="box_text">
+				<img src="../images/first/box_text.png" >
+			</div>
+			<div class="p5_list">
+				<div class="list_text">
+					<div class="list_text_h2">
+						工艺特点：
+						<div class="">
+							书签的主体可能是由竹子或类似材料制成，表面经过精细的雕刻，模仿了景泰蓝的掐丝工艺。掐丝是景泰蓝制作中的关键步骤，通过将细铜丝弯曲成各种图案，然后焊接在铜胎上，形成精美的轮廓。
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- 镜子 -->
+		<div id="p6" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<div class="mui-icon mui-icon-back"></div>
+				<h1 class="mui-title">精彩推荐</h1>
+				<div class="mui-bar_bgc"></div>
+			</header>
+			<div class="box">
+				<img src="../images/first/mirrormax.png" >
+			</div>
+			<div class="box_text">
+				<img src="../images/first/mirror_text.png" >
+			</div>
+			<div class="p5_list">
+				<div class="list_text">
+					<div class="list_text_h2">
+						工艺特点：
+						<div class="">
+							镜子的图案是通过掐丝工艺制作的，即用细铜丝或金线按照设计图案弯曲成各种形状，然后焊接在金属胎体上，形成图案的轮廓。这种工艺要求极高的精细度和技巧，是掐丝珐琅工艺的核心。
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="yunbgc"></div>
+		</div>
+		<!-- 喜上眉梢 -->
+		
+		<!-- 名画鉴赏 -->
+		<!-- 东方树叶 -->
+		<div id="p8" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<div class="mui-icon mui-icon-back"></div>
+				<h1 class="mui-title">名画鉴赏</h1>
+				<div class="mui-bar_bgc"></div>
+			</header>
+			<div class="box">
+				<img src="../images/first/leaf.png" >
+			</div>
+			<div class="box_text">
+				<img src="../images/first/left_text.png" >
+			</div>
+			<div class="p5_list">
+				<div class="list_text">
+					<div class="list_text_h2">
+						工艺特点：
+						<div class="">
+							掐丝珐琅山水画工艺以其‌精湛技艺‌、‌丰富色彩‌和‌独特质感‌著称。它运用纤细金属丝勾勒图案，色彩缤纷的珐琅釉料填充其中，形成鲜明对比和细腻层次。
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="yunbgc"></div>
+		</div>
+		<!-- 插画 -->
+		
+		<!-- 喜上眉梢 -->
+		
+		
+		<div id="p12" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<span class="mui-icon mui-icon-left-nav mui-pull-left" id="backis"></span>
+				<h1 class="mui-title">线下活动</h1>
+			</header>
+			<div class="mui-content" >
+				<div style="position: absolute;left: 0;top: 0vw;width: 100%;">
+					<img src="../images/yan.png" alt="" style="width: 30vw;position: absolute;top: 0vw;left: -10vw;" />
+					<h4 style="position: absolute;top: 15vw;left: 3vw;color: #748b76;">可报名线下活动：</h4>
+				</div>
+				<div style="padding: 0 8vw;margin-top: 16vw;" >
+					<div style="width: 100%;background-color: #fff;margin-top: 5vw;border-radius: 3vw;padding: 2.5vw;box-shadow: 0px 0px 5px #d6e7cf;margin-bottom: 5vw;" >
+						<div style="display: flex;justify-content: space-between;align-items: center;" id="baomingXq">
+							<h4 style="text-align: center; color: #df8c17;">线下活动</h4>
+							<span style="font-size: 12px;color:#aaaa00;font-weight: bold;" >时间：12月26日</span>
+						</div>
+						<hr style="opacity: .2;margin-top: 2vw;">
+						<div style="display: flex;align-items: center;">
+							<img src="../images/yuyue/three.jpg" alt="" style="width: 40%;height: 35vw;object-fit: cover;border-radius: 1vw;margin-top: 2vw;"/>
+							<div style="width: 60%;height: 35vw;margin-top: 2vw;">
+								<p style="font-size: 12px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">门店：</span>掐丝珐琅画工艺品</p>
+								<p style="font-size: 12px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">地址：</span>广州市聚贤街382-13</p>
+								<p style="font-size: 11px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">截止时间：</span>2024年12月1日-2024年12月10日</p>
+								<p style="font-size: 11px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">活动时间：</span>2024年12月26日</p>
+								<button type="button"  style="background-color: orange;box-shadow: none;border: none;border-radius: 8vw;height: 8vw;width: 20vw;color:#fff;font-size: 12px;float: right;" class="baoming">立即报名</button>
+							</div>
+						</div>
+					</div>
+					<div style="width: 100%;background-color: #fff;margin: 5vw 0;border-radius: 3vw;padding: 2.5vw;box-shadow: 0px 0px 5px #d6e7cf;">
+						<div style="display: flex;justify-content: space-between;align-items: center;">
+							<h4 style="text-align: center; color: #df8c17;">线下活动</h4>
+							<span style="font-size: 12px;color:#aaaa00;font-weight: bold;" >时间：12月31日</span>
+						</div>
+						<hr style="opacity: .2;margin-top: 2vw;">
+						<div style="display: flex;align-items: center;">
+							<img src="../images/yuyue/two.jpeg" alt="" style="width: 40%;height: 35vw;object-fit: cover;border-radius: 1vw;margin-top: 2vw;"/>
+							<div style="width: 60%;height: 35vw;margin-top: 2vw;">
+								<p style="font-size: 12px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">门店：</span>本然造物传习馆</p>
+								<p style="font-size: 12px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">地址：</span>北京市杨梅竹斜街</p>
+								<p style="font-size: 11px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">截止时间：</span>2024年12月1日-2024年12月25日</p>
+								<p style="font-size: 11px;margin-left: 1.5vw;"><span style="color:#aaaa00;font-weight: bold;">活动时间：</span>2024年12月31日</p>
+								<button type="button" style="background-color: orange;box-shadow: none;border: none;border-radius: 8vw;height: 8vw;width: 20vw;color:#fff;font-size: 12px;float: right;" class="baoming">立即报名</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="p13" style="display: none;" >
+			<header class="mui-bar mui-bar-nav">
+				<span class=" mui-icon mui-icon-left-nav mui-pull-left" id="back13"></span>
+				<h1 class="mui-title">报名详情</h1>
+			</header>
+			<div class="mui-content">
+				<img src="../images/yuyue/three.jpg" alt="" style="width: 100%;height: 60vw;border-radius: 0 0 8vw 8vw;"/>
+				<div style="position: absolute;left: 0;top: 10vw;width: 100%;">
+					<img src="../images/yan.png" alt="" style="width: 30vw;position: absolute;top: 50vw;left: -10vw;" />
+					<h4 style="position: absolute;top: 68vw;left: 5vw;color: #748b76;">活动详情：</h4>
+				</div>
+				<div style="display: flex;align-items: center;">
+					<div style="width: 100%;height: 35vw;margin-top: 15vw; padding: 0vw 5vw;">
+						<p style="font-size: 15px;margin-bottom: 2vw;"><span style="color:#aaaa00;font-weight: bold;">门店：</span></p>
+						<p style="color: #748b76; text-indent: 2em;">掐丝珐琅画工艺品(广州市聚贤街382-13)</p>
+						<p style="font-size: 15px;margin-bottom: 2vw;"><span style="color:#aaaa00;font-weight: bold;">活动时间：</span></p>
+						<p style="color: #748b76; text-indent: 2em;">2024年12月26日</p>
+						<p style="font-size: 15px;margin-bottom: 2vw;"><span style="color:#aaaa00;font-weight: bold;">活动流程：</span></p>
+						<p style="width: 100%;border: 2px dashed #748b76;padding: 2vw;">1. 签到与欢迎（15分钟）
+活动开始前，参与者在指定地点签到，领取活动手册和工具包。工作人员简短介绍活动流程，并对到场的来宾表示热烈欢迎。
+播放一段关于掐丝珐琅历史和工艺的视频，帮助大家了解这项古老技艺的背景。
+2. 讲解与示范（30分钟）
+由专业的掐丝珐琅艺人进行现场讲解，详细介绍掐丝珐琅的制作过程，包括设计图案、掐丝、点蓝、烧制等关键步骤。
+艺人将现场演示如何使用铜丝和珐琅彩料，逐步完成一件小型掐丝珐琅作品。期间，参与者可以近距离观察每一步骤，感受传统工艺的魅力。
+3. 动手实践（60分钟）
+在艺人的指导下，每位参与者将亲自尝试制作一件简单的掐丝珐琅作品。提供预设的模板供选择，参与者可以根据自己的喜好进行设计。
+工作人员会巡回指导，确保每个人都能顺利完成作品。过程中，鼓励参与者发挥创意，添加个性化元素，使作品独一无二。
+完成的作品将在活动现场进行初步处理，后续由专业团队负责烧制和打磨，完成后寄送给参与者。
+4. 互动交流与合影留念（15分钟）
+制作完成后，参与者可以与其他爱好者分享心得，交流创作体验。艺人也会解答大家的疑问，进一步加深对掐丝珐琅的理解。
+最后，全体参与者与艺人合影留念，记录下这美好的瞬间。
+5. 结束语与感谢（10分钟）
+主持人总结活动，感谢参与者的热情支持，并预告未来的活动安排。希望大家通过这次体验，更加热爱和传承中国传统工艺。</p>
+
+					</div>
+				</div>>
+				</div>
+			</div>
+		</div>
+		
+		<script src="../js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/mui.zoom.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/mui.previewimage.js" type="text/javascript" charset="utf-8"></script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				mui.previewImage();
+				let gallery = mui('.mui-slider');
+				gallery.slider({
+					interval: 1500
+				});
+				// 历史记忆 - 跳转到独立页面
+				$('#p1').on('tap','.menubar_li',function(){
+					if (window.plus) {
+						// App环境：使用plus.webview创建新页面
+						plus.webview.open('sonPage/history.html', 'history.html', {
+							top: '0px',
+							bottom: '0px',
+							scalable: false
+						});
+					} else {
+						// 浏览器环境：使用父页面的iframe加载方式
+						if (window.parent && window.parent.loadBrowserSubPage) {
+							window.parent.loadBrowserSubPage('sonPage/history.html');
+						} else {
+							// 如果父页面没有提供方法，尝试直接打开
+							window.location.href = 'history.html';
+						}
+					}
+				})
+				// 传承之人 - 跳转到独立页面
+				$('#p1').on('tap','.menubar_xin',function(){
+					if (window.plus) {
+						// App环境：使用plus.webview创建新页面
+						plus.webview.open('sonPage/inheritors.html', 'inheritors.html', {
+							top: '0px',
+							bottom: '0px',
+							scalable: false
+						});
+					} else {
+						// 浏览器环境：使用父页面的iframe加载方式
+						if (window.parent && window.parent.loadBrowserSubPage) {
+							window.parent.loadBrowserSubPage('sonPage/inheritors.html');
+						} else {
+							// 如果父页面没有提供方法，尝试直接打开
+							window.location.href = 'inheritors.html';
+						}
+					}
+				})
+				// 点推荐的签包跳转
+				$('#p1').on('tap','.mui-control-item_box',function(){
+					$('#p1').hide()
+					$('#p1').css('opacity','0')
+					$('#p5').show()
+					$('#p5').css('opacity','1')
+					getJiang()
+				})
+				$('#p1').on('tap','.mui-control-item_shanshui',function(){
+					$('#p1').hide()
+					$('#p1').css('opacity','0')
+					$('#p11').show()
+					$('#p11').css('opacity','1')
+					getJiang()
+				})
+				// 点名画鉴赏的树叶跳转
+				$('#p1').on('tap','.appreciate_imgs_left',function(){
+					$('#p1').hide()
+					$('#p1').css('opacity','0')
+					$('#p8').show()
+					$('#p8').css('opacity','1')
+					getJiang()
+				})
+				// 隐藏
+				for (let i = 2; i <= 11; i++) {
+					$(`#p${i}`).on('tap','.mui-icon-back',function(){
+						$('#p1').show()
+						$('#p1').css('opacity','1')
+						$(`#p${i}`).hide()
+						$(`#p${i}`).css('opacity','0')
+						// 页面返回后检查报名状态
+						setTimeout(checkRegistrationStatus, 100);
+					})
+				}
+				
+				// 为p12页面的返回按钮添加状态检查
+				$('#backis').on('tap', function() {
+					$('#p12').hide();
+					$('#p1').show();
+					$('#p1').css('opacity', '1');
+					// 返回后检查报名状态
+					setTimeout(checkRegistrationStatus, 100);
+				});
+				
+				// 在每次DOM更新后检查报名状态
+				// 监听页面可见性变化
+				document.addEventListener('visibilitychange', function() {
+					if (!document.hidden) {
+						// 页面变为可见时检查报名状态
+						setTimeout(checkRegistrationStatus, 200);
+					}
+				});
+				// 处理子页面跳转，兼容App和浏览器环境
+				$('.menubar_dian').on('tap', function() {
+					if (window.plus) {
+						// App环境：使用plus.webview创建新页面
+						plus.webview.open('sonPage/teach.html', 'teach.html', {
+							top: '0px',
+							bottom: '0px',
+							scalable: false
+						});
+					} else {
+						// 浏览器环境：使用父页面的iframe加载方式
+						if (window.parent && window.parent.loadBrowserSubPage) {
+							window.parent.loadBrowserSubPage('sonPage/teach.html');
+						} else {
+							// 如果父页面没有提供方法，尝试直接打开
+							window.location.href = 'teach.html';
+						}
+					}
+				});
+				$('.menubar_chuan').on('tap', function() {
+					if (window.plus) {
+						// App环境：使用plus.webview创建新页面
+						plus.webview.open('sonPage/cuan.html', 'cuan.html', {
+							top: '0px',
+							bottom: '0px',
+							scalable: false
+						});
+					} else {
+						// 浏览器环境：使用父页面的iframe加载方式
+						if (window.parent && window.parent.loadBrowserSubPage) {
+							window.parent.loadBrowserSubPage('sonPage/cuan.html');
+						} else {
+							// 如果父页面没有提供方法，尝试直接打开
+							window.location.href = 'cuan.html';
+						}
+					}
+				});
+				
+				// 为活动盒子添加点击事件
+				$('#p12').on('tap', 'div[style*="width: 100%;background-color: #fff"]', function(e) {
+					// 如果点击的不是按钮本身，则触发按钮的点击事件
+					if (!$(e.target).hasClass('baoming')) {
+						var baomingBtn = $(this).find('.baoming');
+						// 只有当按钮未被禁用时才触发点击
+						if (!baomingBtn.prop('disabled')) {
+							baomingBtn.trigger('tap');
+						}
+					}
+				});
+
+				// 报名功能 - 实现状态同步
+				$('.baoming').on('tap',function(){
+					mui.toast('报名成功')
+					$(this).text('已报名')
+					$(this).prop('disabled',true)
+					
+					// 获取当前报名的活动信息
+					let activityInfo = $(this).closest('div[style*="display: flex;align-items: center"]').find('p:contains("门店：")').text();
+					
+					// 使用数组保存多个活动的报名状态
+					let registeredActivities = JSON.parse(localStorage.getItem('registered_activities') || '[]');
+					if (!registeredActivities.includes(activityInfo)) {
+						registeredActivities.push(activityInfo);
+						localStorage.setItem('registered_activities', JSON.stringify(registeredActivities));
+					}
+					
+					getJiang()
+				})
+				
+				// 检查报名状态并更新按钮
+				function checkRegistrationStatus() {
+					let registeredActivities = JSON.parse(localStorage.getItem('registered_activities') || '[]');
+					if (registeredActivities.length > 0) {
+						// 更新所有匹配的活动按钮
+						$('.baoming').each(function() {
+							let activityInfo = $(this).closest('div[style*="display: flex;align-items: center"]').find('p:contains("门店：")').text();
+							if (registeredActivities.includes(activityInfo)) {
+								$(this).text('已报名');
+								$(this).prop('disabled', true);
+								// 添加已报名样式
+								$(this).css('background-color', '#888');
+							}
+						});
+					}
+				}
+				
+				// 当页面加载完成时检查报名状态
+				checkRegistrationStatus();
+				
+				// 当点击"全部"进入活动列表时，再次检查报名状态
+				$('#allXx').on('tap',function(){
+					$('#p1').fadeOut(function(){
+						$('#p12').fadeIn();
+						// 延迟检查以确保DOM已完全更新
+						setTimeout(checkRegistrationStatus, 300);
+					})
+				})
+				// AI按钮展开/收起动画
+				var aiExpanded = false;
+				$('#Ai').on('tap',function(){
+					if (!aiExpanded) {
+						// 展开动画
+						$('#Ai').css('transform', 'scale(0.8)');
+						$('#ai-btn').css({'opacity': '1', 'transform': 'translateX(-15vw) scale(1)'});
+						$('#painting-btn').css({'opacity': '1', 'transform': 'translateX(-30vw) scale(1)'});
+						aiExpanded = true;
+					} else {
+						// 收起动画
+						$('#Ai').css('transform', 'scale(1)');
+						$('#ai-btn').css({'opacity': '0', 'transform': 'translateX(0) scale(0)'});
+						$('#painting-btn').css({'opacity': '0', 'transform': 'translateX(0) scale(0)'});
+						aiExpanded = false;
+					}
+				});
+				
+				// 在 index.html 的脚本中添加以下代码
+// 在 first.html 中修改按钮事件
+$('#ai-btn').on('tap', function(){
+    // 使用事件通信而不是直接调用 mui.openWindow
+    var event = new CustomEvent('openPage', {
+        detail: {
+            url: '/ai.html',
+            id: 'ai.html'
+        }
+    });
+    window.parent.dispatchEvent(event); // 通知父页面打开
+});
+
+$('#painting-btn').on('tap', function(){
+    var event = new CustomEvent('openPage', {
+        detail: {
+            url: '/huihua.html',
+            id: 'huihua.html'
+        }
+    });
+    window.parent.dispatchEvent(event); // 通知父页面打开
+});
+				function getJiang(){
+					setTimeout(function(){
+						mui.toast('获得匠心2')
+						let math =  Number(localStorage.getItem('coin'))
+						localStorage.setItem('coin',math + 2)
+					},1500)
+				}
+				$('#allXx').on('tap',function(){
+					$('#p1').fadeOut(function(){
+						$('#p12').fadeIn()
+					})
+				})
+				$('#backis').on('tap',function(){
+					$('#p12').fadeOut(function(){
+						$('#p1').fadeIn()
+					})
+				})
+				$('#baomingXq').on('tap',function(){
+					$('#p12').fadeOut(function(){
+						$('#p13').fadeIn()
+					})
+					
+				})
+				$('#back13').on('tap',function(){
+					$('#p13').fadeOut(function(){
+						$('#p12').fadeIn()
+					})
+				})
+			})
+			
+		</script>
+	</body>
+</html>

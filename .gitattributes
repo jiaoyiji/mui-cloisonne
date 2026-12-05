@@ -1,0 +1,26 @@
+# 默认：由 git 判断文本/二进制，避免 Windows 换行符污染 diff
+* text=auto
+
+# 明确文本类型，统一 LF
+*.html   text eol=lf
+*.css    text eol=lf
+*.js     text eol=lf
+*.json   text eol=lf
+*.xml    text eol=lf
+*.gradle text eol=lf
+*.md     text eol=lf
+*.pro    text eol=lf
+
+# 明确二进制，不做换行转换
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.ttf    binary
+*.jar    binary
+
+# --- Git LFS：大体积二进制走 LFS，仓库本体保持轻量 ---
+# 注意：图片刻意不纳入 LFS，保证 README 里的 <img> 在 GitHub 网页端正常渲染。
+*.mp4    filter=lfs diff=lfs merge=lfs -text
+*.gif    filter=lfs diff=lfs merge=lfs -text
+*.aar    filter=lfs diff=lfs merge=lfs -text

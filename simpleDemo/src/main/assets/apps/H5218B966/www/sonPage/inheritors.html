@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title>传承之人 - 掐丝珐琅</title>
+		<link rel="stylesheet" type="text/css" href="../css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="../css/allPage.css" />
+		<style type="text/css">
+			html,
+			body{
+				position: relative;
+				background-color: #fffbf2;
+				z-index: -1;
+			}
+			.mui-icon-back{
+				color: #fff;
+			}
+			body .mui-bar_bgc{
+				width: 10vw;
+				height: 10vw;
+				background: url(../images/first/yan.png) no-repeat center / 100% 100%;
+			}
+			.p3_list{
+				margin-left: 5vw;
+				width: 90vw;
+				column-count: 2;
+			}
+			.p3_list_img{
+				margin: 0;
+				width: 40vw;
+				margin-left: 2vw;
+				overflow: hidden;
+			}
+			.p3_list_img img{
+				width: 100%;
+				border-radius: 2vw;
+				margin-top: 2vw;
+				height: auto;
+			}
+			.mui-preview-image.mui-fullscreen {
+				position: fixed;
+				z-index: 20;
+				background-color: #000;
+			}
+			.mui-preview-header,
+			.mui-preview-footer {
+				position: absolute;
+				width: 100%;
+				left: 0;
+				z-index: 10;
+			}
+			.mui-preview-header {
+				height: 44px;
+				top: 0;
+			}
+			.mui-preview-footer {
+				height: 50px;
+				bottom: 0px;
+			}
+			#maxBig img {
+				max-width: 100%;
+				height: auto;
+			}
+		</style>
+	</head>
+	<body>
+		<header class="mui-bar mui-bar-nav">
+			<div class="mui-icon mui-icon-back" onclick="goBack()"></div>
+			<h1 class="mui-title">传承代表</h1>
+			<div class="mui-bar_bgc"></div>
+		</header>
+		<div class="mui-content">
+			<div class="p3_list mui-content-padded" id="maxBig">
+				<div class="p3_list_img" style="position: relative;">
+					<img src="../images/first/1319c4719d77a725967995e471709a37%20(1).jpg" data-preview-src="" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：李海明
+					</div>
+				</div>
+				<div class="p3_list_img" style="position: relative;">
+					<img src="../images/first/3c6d55fbb2fb43169d398823abd1b32e08f7d3cd.webp" data-preview-src="" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：陈徐奇
+					</div>
+				</div>
+				<div class="p3_list_img" style="position: relative;">
+					<img src="../images/first/996f21126ecdea91fba05ddd7d213ab6.jpg" data-preview-src="" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：李荣魁
+					</div>
+				</div>
+				<div class="p3_list_img" style="position: relative;">
+					<img src="../images/first/d5f94ad69899b331bd6cc02eefbfcee9.jpeg" data-preview-src="" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：张同禄
+					</div>
+				</div>
+				<div class="p3_list_img" style="position: relative;">
+					<img src="../images/first/fabe31fa-24b5-48b9-b1ba-6a9a38b8bf50.jpg" data-preview-src="" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：戴嘉林
+					</div>
+				</div>
+				<div class="p3_list_img"style="position: relative;">
+					<img src="../images/first/223.jpg" data-preview-src="" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：李石磙
+					</div>
+				</div>
+				<div class="p3_list_img"style="position: relative;">
+					<img src="../images/first/6057399f4b78db4cd59f9f1eee345949.jpeg" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：李佩卿
+					</div>
+				</div>
+				<div class="p3_list_img"style="position: relative;">
+					<img src="../images/first/zhangx.jpeg" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：张旭
+					</div>
+				</div>
+				<div class="p3_list_img"style="position: relative;">
+					<img src="../images/first/2de3befa-5df5-47d2-96e9-16f630b9ba7a.jpg" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：霍铁辉
+					</div>
+				</div>
+				<div class="p3_list_img"style="position: relative;">
+					<img src="../images/first/daibiaoren.jpeg" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：钟连盛
+					</div>
+				</div>
+				<div class="p3_list_img"style="position: relative;">
+					<img src="../images/first/daibiaoren2.jpeg" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：梅祥鸿
+					</div>
+				</div>
+				<div class="p3_list_img"style="position: relative;">
+					<img src="../images/first/daibiaoren3.jpeg" data-preview-group="1" >
+					<div class="" style="font-size: 3vw;background-color: #748b76;position: absolute;bottom: 0vw;left: 0vw;width: 100%;border-radius:0 0 2vw 2vw;color: #fff;padding: 2vw;">
+						传承代表：任继红
+					</div>
+				</div>
+			</div>
+		</div>
+		<script src="../js/mui.min.js"></script>
+		<script src="../js/jquery.min.js"></script>
+		<script src="../js/mui.previewimage.js"></script>
+		<script>
+			// 返回按钮功能
+			function goBack() {
+				// 判断是否在MUI App环境中
+				if (window.plus) {
+					// App环境下返回上一页
+					plus.webview.currentWebview().close();
+				} else {
+					// 浏览器环境下返回上一页
+					window.history.back();
+				}
+			}
+		</script>
+	</body>
+</html>

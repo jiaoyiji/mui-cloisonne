@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="../css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="../css/allPage.css"/>
+	</head>
+	<style type="text/css">
+		/* .XXbgc就是背景 */
+		body,
+		html{
+			position: relative;
+			width: 100vw;
+			height: 100vh;
+			background-color: #fffbf2;
+			z-index: -1;
+		}
+		body .mui-content{
+			
+		}
+		.p1_user{
+			margin-left: 10vw;
+			width: 80vw;
+		}
+		.p1_user_tab{
+			width: 60%;
+			margin-left: 2vw;
+			margin-top: 4vw;
+			display: flex;
+			align-items: center;
+		}
+		.p1_user_tab_img img{
+			width: 15vw;
+			height: 15vw;
+			border-radius: 50%;
+		}
+
+
+		.p1_bgc{
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100vw;
+			height: 40vw;
+			background: url(../images/first/treeshadow.png) no-repeat center / 100% 100%;
+			z-index: -1;
+		}
+		.p1_mission{
+			width: 90%;
+			margin: 0 auto;
+			padding: 5vw;
+			box-shadow: 0px 1px 3px 3px  #c6c6c6;
+			border-radius: 2vw;
+			background-color: rgba(255,255,255,.2);
+			margin-top: 2vw;
+		}
+		.p1_mission_text{
+			font-size: 20px;
+			color: #748b76;
+		}
+		.p1_mission_tab{
+			width: 100%;
+			margin: 5vw 0;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		.p1_mission_tab_left{
+			width: 70%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		.p1_mission_tab_img img{
+			width: 20vw;
+		}
+		.p1_mission_tab_task{
+			width: 200px;
+			height: 13vw;
+			margin: 1vw;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			font-size: 16px;
+		}
+		.p1_mission_tab_task_nub{
+			font-size: 12px;
+			color: rgba(140, 125, 125, 1);
+		}
+		.p1_mission_tab_finish:active{
+			transition: .2s all;
+			background-color: #a1b695;
+		}
+		.p1_mission_tab_finish{
+			color: #fff;
+			border-radius: 4vw;
+			padding: 1vw;
+			background-color: #829378;
+		}
+		#p1{
+			margin-bottom: 2vw;
+		}
+		body .mui-bar .mui-icon-gear{
+			position: absolute;
+			right: 5vw;
+			color: #fff;
+		}
+	</style>
+	<body>
+		<header class="mui-bar mui-bar-nav">
+			<h1 class="mui-title">我的</h1>
+			<span class="mui-icon mui-icon-gear"></span>
+		</header>
+		<div class="mui-content">
+			<div id="p1">
+				<div class="p1_user">
+					<div class="p1_user_tab">
+						<div class="p1_user_tab_img">
+							<img src="../images/touxiang/touxiang8.jpg" >
+						</div>
+						<div style="margin-left: 5vw;">
+							<span style="color: #748b76;font-size: 16px;font-weight: 600;">珐琅爱好者</span>
+							<div class="" style="font-size: 12px; color">
+								id:146581111
+							</div>
+						</div>
+					</div>
+					<div  style="display: flex;justify-content: space-around;width: 100%;align-items: center;">
+						<div style="display: flex;flex-direction: column;align-items: center;">
+							<div class="">
+								0
+							</div>
+							<div class="" style="font-size: 16px;">
+								余额
+							</div>
+						</div>
+						<div style="display: flex;flex-direction: column;align-items: center;">
+							<div class="">
+								0
+							</div>
+							<div class="" style="font-size: 16px;">
+								粉丝
+							</div>
+						</div>
+						<div style="display: flex;flex-direction: column;align-items: center;">
+							<div class="">
+								0
+							</div>
+							<div class="" style="font-size: 16px;">
+								获赞
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="p1_mission">
+					<div class="p1_mission_text">
+						每月任务（不限）
+					</div>
+					<div class="p1_mission_tab" >
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/dianzhan.PNG" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									浏览名画鉴赏
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									2匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/pinlun.PNG" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+								浏览精彩推荐
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									2匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/shouji.PNG" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									点赞一个作品
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									2匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/wansan.PNG" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									预约活动
+								</div>
+								<div class="p1_mission_tab_task_nub" >
+									2匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish" id="abc">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/4a09e1acaa5d4cd5add68d9d1559b23b_2.png" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									发布1篇笔记
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									2匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/7bd614c20fe244b69a65ca548cd456b5_1.png" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									欣赏名作
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									5匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/459ad26639b54a778eeac5eeaa20fed1_1.png" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									观看教程基础篇
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									5匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/a337952ba4f24ba7933fdae53a496bae_0.png" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									观看教程困难篇
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									10匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/b187b4612b75427d83db4a79b86df8b4_1.png" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									参加创作激励
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									5匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+					<div class="p1_mission_tab">
+						<div class="p1_mission_tab_left">
+							<div class="p1_mission_tab_img">
+								<img src="../images/mine/a2c03d432f1b497c8d4dc5fcccffb585_1.png" >
+							</div>
+							<div class="p1_mission_tab_task" style="margin-left: 4vw;">
+								<div class="">
+									浏览社区文章
+								</div>
+								<div class="p1_mission_tab_task_nub">
+									2匠心值
+								</div>
+							</div>
+						</div>
+						<div class="p1_mission_tab_finish">
+							去完成
+						</div>
+					</div>
+				</div>
+				<div class="p1_bgc"></div>
+			</div>
+			<div class="p2">
+				
+			</div>
+		</div>
+		<script src="../js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				
+				$('.p1_mission_tab_finish:eq(0)').on('tap',function(){
+					mui.openWindow({
+						id:'first.html',
+						url:'first.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(1)').on('tap',function(){
+					mui.openWindow({
+						id:'first.html',
+						url:'first.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(2)').on('tap',function(){
+					mui.openWindow({
+						id:'tribe.html',
+						url:'tribe.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(3)').on('tap',function(){
+					mui.openWindow({
+						id:'first.html',
+						url:'first.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(4)').on('tap',function(){
+					mui.openWindow({
+						id:'tribe.html',
+						url:'tribe.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(5)').on('tap',function(){
+					mui.openWindow({
+						id:'first.html',
+						url:'first.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(6)').on('tap',function(){
+					mui.openWindow({
+						id:'first.html',
+						url:'first.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(7)').on('tap',function(){
+					mui.openWindow({
+						id:'first.html',
+						url:'first.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(7)').on('tap',function(){
+					mui.openWindow({
+						id:'first.html',
+						url:'first.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(8)').on('tap',function(){
+					mui.openWindow({
+						id:'tribe.html',
+						url:'tribe.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+				$('.p1_mission_tab_finish:eq(9)').on('tap',function(){
+					mui.openWindow({
+						id:'tribe.html',
+						url:'tribe.html',
+						styles: {
+							top: '0px', // mui标题栏默认高度为45px；
+							bottom: '50px', // 默认为0px，可不定义；
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+				})
+			})
+		</script>
+	</body>
+</html>

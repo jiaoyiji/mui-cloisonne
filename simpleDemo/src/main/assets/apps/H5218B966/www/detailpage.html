@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="./css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="./css/allPage.css" />
+	</head>
+	<style type="text/css">
+		html,
+		body {
+			position: relative;
+			background-color: #fffbf2;
+			z-index: -1;
+		}
+
+		.mui-segmented-control.mui-segmented-control-inverted .mui-control-item.mui-active {
+			border-bottom: 0px solid #007aff;
+		}
+
+		.mui-segmented-control.mui-scroll-wrapper {
+			height: 170px;
+		}
+
+		.p11_box {
+			width: 100vw;
+			height: 65vw;
+			overflow: hidden;
+		}
+
+		.p11_box img {
+			width: 100vw;
+			margin-top: -25vw;
+		}
+
+		.p11_text_box_bug {
+			font-size: 20px;
+		}
+
+		.p11_text_box {
+			margin: 4vw;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.p11_text div {
+			display: flex;
+			align-items: center;
+		}
+
+		.mui-scroll-wrapper .mui-scroll .mui-control-item_img {
+			position: relative;
+			width: 50vw;
+			height: 60vw;
+			padding-bottom: 100px;
+		}
+
+		.mui-scroll .mui-control-item_img img {
+			width: 100%;
+			height: 100%;
+			margin-bottom: -20px;
+		}
+
+		.mui-control-item_img_po {
+			text-align: center;
+			color: #748b76;
+			background-color: #748b76;
+			color: #fff;
+			width: 100%;
+			margin-top: 1vw;
+			padding-left: 7vw;
+			letter-spacing: 1.5vw;
+		}
+	</style>
+	<body>
+		<div id="p1" >
+			<header class="mui-bar mui-bar-nav">
+				<a class="mui-action-back mui-icon mui-icon-left-nav mui-pull-left"></a>
+				<h1 class="mui-title">商店</h1>
+				<span style="color: #fff;font-size: 14px;line-height: 44px;float: right;" id="chakn">查看订单</span>
+			</header>
+			<div class="mui-content">
+				<div class="p11_box">
+					<img src="./images/first/landscapepainting.png">
+					<div
+						style="background-color: #748b76;position: relative;top: -32vw;left: 0;width: 100%;height: 10vw;">
+						<img src="images/tree_img/sun.png" alt=""
+							style="width: 8vw;position: absolute;top:25vw;left: 3vw;" />
+						<p style="color: #fff;font-weight: bold;font-size: 3.5vw;position: absolute;top:1.5vw;left: 13vw;"
+							id="shumu">当前树木总成长值：1000</p>
+					</div>
+				</div>
+				<div class="p11_text">
+					<div class="p11_text_box" style="">
+						<div class="p11_text_box_bug" style="display: flex;justify-content: space-between;width: 100%;">
+							<div>
+								<img src="./images/first/tea.png" style="vertical-align: middle;">
+								<span style="color: #748b76;font-weight: 600;font-size: 17px;">兑换成品（累积成长值需1w）</span>
+							</div>
+							<div style="display: flex;align-items: center;">
+								<span style="color: #748b76;font-size: 15px;font-weight: 800;">更多</span>
+								<span class="mui-icon mui-icon-arrowright"
+									style="color: #748b76;font-weight: 800;font-size: 14px;"></span>
+							</div>
+						</div>
+					</div>
+					<div
+						class="mui-scroll-wrapper mui-slider-indicator mui-segmented-control mui-segmented-control-inverted">
+						<div class="mui-scroll">
+							<div class="mui-control-item mui-control-item_img mui-active">
+								<img src="./images/detailpage/20241201185450.jpg">
+								<div class="mui-control-item_img_po" style="">
+									6000匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img">
+								<img src="./images/detailpage/20241201185559.jpg">
+								<div class="mui-control-item_img_po">
+									5000匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img">
+								<img src="./images/detailpage/20241201185613.jpg">
+								<div class="mui-control-item_img_po">
+									5700匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img">
+								<img src="./images/detailpage/20241201185628.jpg">
+								<div class="mui-control-item_img_po">
+									5500匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img">
+								<img src="./images/detailpage/20241201185857.jpg">
+								<div class="mui-control-item_img_po">
+									4800匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img">
+								<img src="./images/detailpage/20241201185943.jpg">
+								<div class="mui-control-item_img_po">
+									5700匠心
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="p11_text">
+					<div class="p11_text_box">
+						<div class="p11_text_box_bug" style="display: flex;justify-content: space-between;width: 100%;">
+							<div>
+								<img src="./images/first/tea.png" style="vertical-align: middle;">
+								<span style="color: #748b76;font-weight: 600;font-size: 17px;">兑换工具（累积成长值需600）</span>
+							</div>
+							<div style="display: flex;align-items: center;">
+								<span style="color: #748b76;font-size: 15px;font-weight: 800;">更多</span>
+								<span class="mui-icon mui-icon-arrowright"
+									style="color: #748b76;font-weight: 800;font-size: 14px;"></span>
+							</div>
+						</div>
+					</div>
+					<div
+						class="mui-scroll-wrapper mui-slider-indicator mui-segmented-control mui-segmented-control-inverted">
+						<div class="mui-scroll">
+							<div class="mui-control-item mui-control-item_img mui-active" id="duihuan">
+								<img src="./images/detailpage/566a0c782ae98ad7e399fc52a5bd7e9b.jpg">
+								<div class="mui-control-item_img_po">
+									20匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img two_img">
+								<img src="./images/detailpage/9ce12236400d823b18e70bd175dac78d.jpg">
+								<div class="mui-control-item_img_po">
+									600匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img two_img">
+								<img src="./images/detailpage/dd4f3d4356b2800df9eb9ce580de6760.jpg">
+								<div class="mui-control-item_img_po">
+									1300匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img two_img">
+								<img src="./images/detailpage/641bff2ea5d46408807fba61d481ef2e.jpg">
+								<div class="mui-control-item_img_po">
+									1700匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img two_img">
+								<img src="./images/detailpage/d70f063b7869378de74cb9c7e28e6590.jpg">
+								<div class="mui-control-item_img_po">
+									700匠心
+								</div>
+							</div>
+							<div class="mui-control-item mui-control-item_img two_img">
+								<img src="./images/detailpage/fd3bf1444f169a78744d0625491e6a8c.jpg">
+								<div class="mui-control-item_img_po">
+									700匠心
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="p2" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<span class="mui-action-back mui-icon mui-icon-left-nav mui-pull-left" id="back1"></span>
+				<h1 class="mui-title">查看订单</h1>
+			</header>
+			<div class="mui-content">
+				<div style="padding: 4vw;">
+					<div style="width: 100%;display: flex;align-items: center;">
+						<img src="images/touxiang/touxiang8.jpg" alt="" style="width: 13vw;border-radius: 10vw;"/>
+						<div style="margin-left: 2vw;">
+							<p style="color: #748b76;font-size:4vw;font-weight: bold;">珐琅爱好者</p>
+							<p style="color: #748b76;font-size:4vw;">id:146581111</p>
+						</div>
+					</div>
+					<div style="width: 100%;background-color: #fff;padding:5vw;border-radius: 2vw;margin-top: 6vw;box-shadow: 0px 0px 11px #748b76;">
+						<div style="display: flex;width: 100%;justify-content: space-between;">
+							<p style="font-size: 17px;color: #748b76;font-weight: bold;">我的订单</p>
+							<div style="display: flex;align-items: center">
+								<p style="color: #748b76;margin-top: 0.5vw;font-weight: 550;">查看全部</p>
+							</div>
+						</div>
+						<div style="width: 100%;display: flex;justify-content: space-around;margin-top: 5vw;">
+							<div style="display: flex;flex-direction: column;align-items: center;position: relative;" id="shenhe">
+								<span class="mui-badge mui-badge-red" style="position: absolute;top: -2vw;left: 6vw;">1</span>
+								<span class="mui-icon mui-icon-search" style="color: #748b76;font-weight: 800;"></span>
+								<p style="margin-top:2vw;color:#748b76;font-size:3.4vw;font-weight:600;">待审核</p>
+							</div>
+							<div style="display: flex;flex-direction: column;align-items: center;">
+								<!-- <span class="mui-badge mui-badge-primary">12</span> -->
+								<span class="mui-icon mui-icon-paperplane" style="color: #748b76;font-weight: 800;"></span>
+								<p style="margin-top:2vw;color:#748b76;font-size:3.4vw;font-weight:600;">待发货</p>
+							</div>
+							<div style="display: flex;flex-direction: column;align-items: center;">
+								<!-- <span class="mui-badge mui-badge-primary">12</span> -->
+								<span class="mui-icon mui-icon-home" style="color: #748b76;font-weight: 800;"></span>
+								<p style="margin-top:2vw;color:#748b76;font-size:3.4vw;font-weight:600;">待收货</p>
+							</div>
+							<div style="display: flex;flex-direction: column;align-items: center;">
+								<!-- <span class="mui-badge mui-badge-primary">12</span> -->
+								<span class="mui-icon mui-icon-compose" style="color: #748b76;font-weight: 800;"></span>
+								<p style="margin-top:2vw;color:#748b76;font-size:3.4vw;font-weight:600;">待评价</p>
+							</div>
+						</div>
+					</div>
+					<div style="position: absolute;left: 0;top: 10vw;width: 100%;">
+						<img src="images/yan.png" alt="" style="width: 30vw;position: absolute;top: 50vw;left: -10vw;" />
+						<h4 style="position: absolute;top: 68vw;left: 5vw;color: #748b76;">更多奖品：</h4>
+					</div>
+					<div style="width: 100%;margin-top: 15vw; display:  flex;flex-wrap: wrap;justify-content: space-between;">
+						<div style="width: 47%;background-color: #748b76;border-radius: 2.5vw;margin-top: 5vw;">
+							<img src="./images/detailpage/566a0c782ae98ad7e399fc52a5bd7e9b.jpg" style="width: 100%;border-radius: 2.5vw;">
+							<div style="color: #fff;text-align: center;padding-bottom: 1vw;">
+								20匠心
+							</div>
+						</div>
+						<div style="width: 47%;background-color: #748b76;border-radius: 2.5vw;margin-top: 5vw;">
+							<img src="./images/detailpage/9ce12236400d823b18e70bd175dac78d.jpg" style="width: 100%;border-radius: 2.5vw;">
+							<div style="color: #fff;text-align: center;padding-bottom: 1vw;">
+								600匠心
+							</div>
+						</div>
+						<div style="width: 47%;background-color: #748b76;border-radius: 2.5vw;margin-top: 5vw;">
+							<img src="./images/detailpage/dd4f3d4356b2800df9eb9ce580de6760.jpg" style="width: 100%;border-radius: 2.5vw;">
+							<div style="color: #fff;text-align: center;padding-bottom: 1vw;">
+								1300匠心
+							</div>
+						</div>
+						<div style="width: 47%;background-color: #748b76;border-radius: 2.5vw;margin-top: 5vw;">
+							<img src="./images/detailpage/641bff2ea5d46408807fba61d481ef2e.jpg" style="width: 100%;border-radius: 2.5vw;">
+							<div style="color: #fff;text-align: center;padding-bottom: 1vw;">
+								1700匠心
+							</div>
+						</div>
+						<div style="width: 47%;background-color: #748b76;border-radius: 2.5vw;margin-top: 5vw;">
+							<img src="./images/detailpage/d70f063b7869378de74cb9c7e28e6590.jpg" style="width: 100%;border-radius: 2.5vw;">
+							<div style="color: #fff;text-align: center;padding-bottom: 1vw;">
+								700匠心
+							</div>
+						</div>
+						
+						
+					</div>
+				</div>
+				
+			</div>
+		</div>
+		<div id="p3" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<span class=" mui-icon mui-icon-left-nav mui-pull-left" id="back2"></span>
+				<h1 class="mui-title">审核</h1>
+			</header>
+			<div class="mui-content">
+				<div style="position: absolute;left: 0;top: -50vw;width: 100%;">
+					<img src="images/yan.png" alt="" style="width: 30vw;position: absolute;top: 50vw;left: -10vw;" />
+					<h4 style="position: absolute;top: 68vw;left: 5vw;color: #748b76;">更多奖品：</h4>
+				</div>
+				<div style="width: 100%;margin-top: 15vw; display:  flex;flex-wrap: wrap;justify-content: space-between;margin-left: 5vw;">
+					<div style="width: 47%;background-color: #748b76;border-radius: 2.5vw;margin-top: 5vw;">
+						<img src="./images/detailpage/566a0c782ae98ad7e399fc52a5bd7e9b.jpg" style="width: 100%;border-radius: 2.5vw;">
+						<div style="color: #fff;text-align: center;padding-bottom: 1vw;">
+							待审核
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<script src="./js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="./js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				const chengzhang = Number(localStorage.getItem('foward_feiliao')) + Number(localStorage.getItem('foward_water'))
+				const coin = Number(localStorage.getItem('coin'))
+				$('.p11_text:eq(0) .mui-control-item_img').on('tap', function() {
+					mui.toast('树木总成长值还未达成条件！')
+				})
+				$('.p11_text:eq(1) .two_img').on('tap', function() {
+					mui.toast('当前匠心不足')
+				})
+				$('.p11_text:eq(1) #duihuan').on('tap', function() {
+					mui.toast('兑换成功，匠心-20！')
+				})
+				$('#shumu').text('当前树木成长值：' + chengzhang)
+				$('#back1').on('tap',function(){
+					$('#p2').fadeOut(function(){
+						$('#p1').fadeIn()
+					})
+				})
+				$('#back2').on('tap',function(){
+					$('#p3').fadeOut(function(){
+						$('#p2').fadeIn()
+					})
+				})
+				$('#shenhe').on('tap',function(){
+					$('#p2').fadeOut(function(){
+						$('#p3').fadeIn()
+					})
+				})
+				$('#chakn').on('tap',function(){
+					$('#p1').fadeOut(function(){
+						$('#p2').fadeIn()
+					})
+				})
+			})
+		</script>
+	</body>
+</html>

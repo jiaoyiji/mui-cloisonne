@@ -1,0 +1,111 @@
+* {
+	margin: 0;
+	padding: 0;
+	font-family: '微软雅黑';
+}
+
+body {
+	background-color: #f7f8fc;
+	padding: 15px;
+}
+
+ul li {
+	list-style: none;
+}
+
+p {
+	margin-bottom: 0;
+}
+
+.mainBody {
+    width: 90%;
+    margin: 0 auto;
+    background-color: #fff;
+    box-shadow: 0px 0px 5px #f9620a9e;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: #3f3f3f;
+    font-size: 14px;
+    padding: 10px;
+    font-family: '微软雅黑';
+}
+
+.mainBody p {
+	color: #3f3f3f;
+	font-family: '微软雅黑';
+	font-size: 16px;
+}
+
+.sizeBox .ulStyle_sizeBox {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	background-color: #f7f8fc;
+	padding: 10px;
+	border-radius: 10px;
+	margin: 15px 0;
+}
+
+.footers {
+	position: fixed;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 90%;
+	background-color: #fff;
+	border-radius: 15px;
+	overflow: hidden;
+	padding: 10px;
+}
+
+
+
+.footers textarea::placeholder {
+	color: #b9b9b9;
+}
+
+.footers .forward_footer {
+	padding: 0px 15px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.footers span {
+	color: #9f9f9f;
+	font-size: 14px;
+}
+
+.footers .forward_footer button span {
+	font-size: 16px;
+	color: #fff;
+}
+
+.addFooterBorders {
+	border: 1px solid #f8cfb9;
+}
+
+.mineTalk {
+	/* width: 90%; */
+	/* height: 80px; */
+	color: #fff;
+	word-break: break-word;
+	padding: 10px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #FFD700, #ffc618);
+}
+
+#aniRadio {
+	 animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+	from {
+		transform: scale(0.8);
+	}
+
+	to {
+		transform: scale(1.2);
+	}
+}

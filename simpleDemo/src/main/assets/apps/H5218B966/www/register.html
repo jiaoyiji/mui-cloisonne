@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="css/allPage.css" />
+		<script src="js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+	</head>
+	<style type="text/css">
+		body,
+		html{
+			width: 100%;
+			height: 100%;
+			position: relative;
+			background-color: #fffbf2;
+			z-index: -1;
+		}
+		.deal_text{
+			font-size: 11px;
+			color: #BE9764;
+		}
+		.bgc{
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 100vh;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			z-index: -1;
+			background: url(images/denglubeijingtu.jpg) no-repeat center / 100% 100%;
+		}
+		.bgc_t{
+			width: 100vw;
+			height: 80vw;
+		}
+		.phonenub{
+			position: absolute;
+			top: 40vh;
+			width: 100vw;
+			text-align: center;
+			font-weight: 600;
+			font-size: 25px;
+			color: #BE9764;
+		}
+
+		.onekey{
+			position: absolute;
+			top: 50vh;
+			left: 15%;
+		}
+		.authlogin{
+			position: absolute;
+			top: 55%;
+			left: 15%;
+		}
+		.login:active{
+			transition: .15s all;
+			background-color: rgba(116,139,118,.7);
+		}
+		.deal_btn{
+			width: 1.1em;
+			height: 1.1em;
+			border-radius: 50%;
+			background-color: #fff;
+			border: 1px solid #aea695;
+			margin-right: 1vw;
+		}
+		.deal_btn_active{
+			background-color: #BE9764;
+		}
+		body .mui-bar{
+			margin-top: 2vw;
+			background-color: rgba(0,0,0,0);
+		}
+		.bgc_yan{
+			position: absolute;
+			top: 0;
+			left:100vw;
+			transform: translateX(-100%);
+			width: 55vw;
+			height: 40vh;
+			background: url(images/yan.png) no-repeat;
+		}
+		.tabfence{
+			width: 70vw;
+			margin-left: 15vw;
+			margin-top: 5vw;
+			font-size: 20px;
+			color: #fff;
+		}
+		.tabfence ul{
+			display: flex;
+			justify-content: space-between;
+		}
+		.tabfence_stickimg{
+			position: absolute;
+			left: 100px;
+			width: 110px;
+			height: 20px;
+			background: url(images/stick.png) no-repeat center / 100% 100%;
+		}
+		.gologin span{
+			color: #BE9764;
+		}
+		.authcode_ipt{
+			position: relative;
+		}
+		.authcode_btn{
+			position: absolute;
+			top: 50%;
+			right: 0px;
+			height: 40px;
+			text-align: center;
+			line-height: 40px;
+			border-radius: 20vw;
+			color: #fff;
+			transform: translate(-50%,-50%);
+			background-color: #BE9764;
+			    padding: 0px 4px;
+		}
+		.code{
+			transition: 1s all;
+		}
+		#q1,
+		#q2,
+		#q3{
+			transition: 1s all;
+		}
+		#q2{
+			/* opacity: 0; */
+		}
+		#q3{
+			/* opacity: 0; */
+		}
+		.deal_box{
+			position: fixed;
+			top: 0;
+			left: 0;
+		}
+		.deal_box_box{
+			position: relative;
+			top: 0;
+			left: 0;
+		}
+
+		.authcode{
+			margin-top: 20vw;
+		}
+		.authcode .authcode_iptstyle{
+			width: 80vw;
+			margin: 0;
+			margin-left: 10vw;
+			border: 0px;
+			border-radius: 20vw;
+			background-color: #fff;
+		}
+		.authcode_iptstyle::placeholder{
+			color: #bdb8ae;
+		}
+		.authcode_txtstyle {
+				font-size: 16px;
+				margin: 4vw;
+				margin-left: 10vw;
+				color: #BE9764;
+		}
+		.verify{
+			margin-top: 10vw;
+			width: 100vw;
+			display: flex;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+		.login{
+			width: 70vw;
+			padding: 3.5vw;
+			font-family: "楷体";
+			font-weight: 500;
+			font-size: 20px;
+			border-radius: 40vw;
+			text-align: center;
+			color: #fff;
+			background-color: #BE9764;
+		}
+		.goenroll{
+			position: fixed;
+			top: 63%;
+			width: 100%;
+			text-align: center;
+			font-size: 18px;
+			color: #BE9764;
+		}
+		.goenroll span{
+			color: #fff;
+		}
+		.else{
+			margin-top: 20vw;
+			width: 100vw;
+			text-align: center;
+		}
+		.else_text{
+			color: #BE9764;
+			margin-bottom: 4vw;
+			margin-top: 15vh;
+		}
+		.else_img{
+			display: flex;
+			justify-content: center;
+		}
+		.else_img_icon{
+			border-radius: 50%;
+			font-size: 35px;
+			padding:.8vw 1.1vw 1.2vw .9vw ;
+			margin: 2vw;
+			color: #fff;
+		}
+		.else_img_qq{
+			width: 10vw;
+			height: 10vw;
+			background: url('images/qq.png') no-repeat center / 100% 100%;
+		}
+		.else_img_weixin{
+			width: 10vw;
+			height: 10vw;
+			background: url('images/weixin.png') no-repeat center / 100% 100%;
+		}
+		.else_img_shouji{
+			width: 10vw;
+			height: 10vw;
+			background: url('images/shouji.png') no-repeat center / 100% 100%;
+		}
+		.yanzhengma{
+			top: 83vw;
+			left: 50vw;
+		}
+		.q1_box{
+			position: relative;
+			width: 100vw;
+			height: 100vh;
+			background: url(images/denglubeijingtu.jpg) no-repeat center / 100% 100%;
+		}
+		.deal{
+			margin-top: 5vw;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.deals{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.q1_box_box{
+			position: absolute;
+			top: 59%;
+		}
+		.bgc_b{
+			width: 100vw;
+			height: 140vw;
+			position: fixed;
+			bottom: 0;
+			z-index: -1;
+		}
+		.auth_box{
+			margin-top: 20vw;
+			width: 100vw;
+			display: flex;
+			justify-content: center;
+		}
+		.gologin{
+			margin-top: 20vw;
+			font-size: 18px;
+			color: #9B866A;
+		}
+		.auth_back{
+			width: 100vw;
+			display: flex;
+			justify-content: center;
+		}
+	</style>
+	<body>
+		<div id="q1" style="">
+			<div class="mui-content">
+				<div class="q1_box">
+					<div class="bgc">
+						<div class="bgc_t"></div>
+						<div class="bgc_b"></div>
+					</div>
+					<div class="phonenub">138****4678</div>
+					<div class="login onekey">本机号码一键登录</div>
+					<div class="q1_box_box">
+						<div class="deals">
+							<div class="deal_btn"></div>
+							<div class="deal_text">已同意《拾遗服务协议》并使用本机号码登录</div>
+						</div>
+						<div class="else">
+							<div class="else_text">其他登录方式</div>
+							<div class="else_img">
+								<div class="else_img_icon">
+									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+									<g id="组_301" data-name="组 301" transform="translate(-78 -711)">
+										<circle id="椭圆_17" data-name="椭圆 17" cx="24" cy="24" r="24" transform="translate(78 711)" fill="#be9764"/>
+										<image id="QQ" width="34" height="34" transform="translate(85 718)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAHqSURBVFiF7ZfbbdtAEEXPaCk7+QnIDpgOlAqsVBCrgsAVpAWrEicVOB1YHSQdiB0szR/FfE0+xMSyQHKXDwT58AUECODszMHd0WgIr/pPJVMO68HGGEKEkJJE3kbJTFwexdWG+vR4q0Vmtcj0xafM9vr0eKtqw6F5BzmiuV2xMPcosSNrQlF9HOKQN4gebMzSPDghRsIsfEEIzJ03BIASE5g733AvEC3sGlh7Qzxr3ZydBwQxn0dANAo+zQcyzo2jtL72CXM2q6oNKY0dDQIQVJFIlPaFuB0pWU2CACjcTe7/q5kiwTng3CC1O8kcOdwgxnh1vaOM83p7m7Vp1D1MdiUlqN73NWy/I4W5ngECICTvHwH9IMKEQXZeyXzpL9UhPdiYwOxnA4HeedLtyMVyhiY9U73sdLgbpPYbzYOk9brrUffVFJllnkY9VSrLd1Hbg1ZHmlUvREgQvk4uX+sWSIGwa41sv5pfjRNa3aDVt8kgi3oH1eZF7jMFrQffkJKzkctoB6Bllgzazk4lJBI0efLspmt19NpZj1uWeRgFUlcbuYy+u8K8/n1lGe1At8MpdOsD4Q1ydESuhoPIlebWa59xb2i5XSHmx3CI0yTVB7mIfk4CeYZp6faS5O/3P6+eLTH/9FX0VXPrN9LGtzICqUmFAAAAAElFTkSuQmCC"/>
+									</g>
+								</svg>
+								</div>
+								<div class="else_img_icon">
+									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+										<circle id="椭圆_29" data-name="椭圆 29" cx="24" cy="24" r="24" fill="#be9764"/>
+										<image id="路径_1" data-name="路径 1" width="30" height="24" transform="translate(9 12)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAYCAYAAADtaU2/AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAJhSURBVEiJtZbBVdtAEIa/WVnkcQiROlAqiKkgcgUhFWA6cCoIVEBSAVABpAIrFeAOEBXIVg5+sbSaHGRsy5KCBMn/ni472vlmd3Z2VmiRLpOAA/cTWoQUOkTEAzxUY4Q5mAjyH+L6UZuPXtJlEmieXmmWaqcvTx90tZj05UgFmi3OQb6+MOaI3J7JoR/3Ar8S+uQtJrOjLnADUG7VPlS+IYwRmp0UelGzKwGDwW2nIFUTT7M02cvddGPPkrCe21+XG/sqHdfsq3T8/IpXZgJ4naJ8kuj2f8e8a/D6bMpkvbqwwRZR6E8cOUUJ6jO5BkA5oSlwtcdy4M/awavFAyJ1x30l3CEmIs8eEcfDtXci/rwdnKVJY8SdpReoxBg+AmFld1RjjESovdm/aESzxT3IsDdPiFF7hjinKOMOMyp1bhBpzUMH6FVHKECI60x1mQQlOLMXvcFqz2Bwud1WmVHYz0C0F2F1XAlwnSmAkUM/3pzQboow7gfQbXqMXMsb/47Cfq/82TSuBLpKxwLlJYJ17hvLZl/GTCiKE3ZLUIixelMrvbZxdLa9q5fJ+rrTvx80YUyh568swbnZ+Dv0Ywb5iFqe/oNUt2AAEX+OrLdEiFGNG6aFmBdUQhUU7/XjJARnutvedJkEGIY4Tnknq32kwMM43bpQo+yoCl53FTk4un5uquZpnxreVSTuURXcR6qJR+7c0txgWiQzBvlIxK/muI9E/Lm4RyNUvwCtzWBHkbhvj58ax4tXvCvVxKNwT9FiiOoQxUOkfI2KidBighKQ2/dd32T/RKqJp78X5+XhLfUHmc52exxQUgUAAAAASUVORK5CYII="/>
+									</svg>
+								</div>
+								<div class="else_img_icon">
+									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+										<g id="组_302" data-name="组 302" transform="translate(-78 -711)">
+											<circle id="椭圆_17" data-name="椭圆 17" cx="24" cy="24" r="24" transform="translate(78 711)" fill="#be9764"/>
+											<image id="路径_1_1_" data-name="路径 1 (1)" width="21" height="25" transform="translate(92 723)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAZCAYAAADe1WXtAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAADySURBVEiJ7dXBTcNAFITh/62RUCSEnApoATpIOkgJUEGgAugAUUHoAEpIBwkV4A5sL1yShxkO5kTiCK3FCc9ppZE+zZ6eAWgTZwTdgp2TlgpjiTc3NhoXpm28xFgAIBVJpFkO5BgFWXOBvF7Jo+TlJHFlu8ff7uVRat7nyKO0rV/7gC1aTuRR+oiL0BfblwEd0AH9n+gRAGa5NvVdL8nsDH0/5VE9h/3AefzD73clhGs+/WW3yObALAWtLDt52FfISyA7hGrdcUVzeSyRqt3K8s4pFtbWnmeeDiz+fYwCb6bBjk+fEVft4uRUwBJvpjYaF1+nKWanYcZSUAAAAABJRU5ErkJggg=="/>
+										</g>
+									</svg>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="goenroll">
+					注册新账号
+				</div>
+			</div>
+		</div>
+		
+		<!-- <div id="q2" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<div class="mui-icon mui-icon-left-nav mui-pull-left"></div>
+			</header>
+			<div class="mui-content">
+				<div class="bgc">
+					<div class="bgc_t"></div>
+					<div class="bgc_b"></div>
+				</div>
+				<div class="tabfence">
+					<ul>
+						<li class="tabfence_yanz">验证码登录</li>
+						<li class="tabfence_pass">密码登录</li>
+					</ul>
+				</div>
+				<div class="authcode">
+					<div class="authcode_txtstyle">手机号</div>
+					<input type="text" class="authcode_iptstyle" placeholder="请输入"/>
+					<div class="authcode_txtstyle">验证码</div>
+					<div class="authcode_ipt">
+						<input type="text" class="authcode_iptstyle" placeholder="请输入"/>
+						<div class="authcode_btn">发送验证码</div>
+					</div>
+				</div>
+				<div class="verify">
+					<div class="login">登录</div>
+					<div class="deal">
+						<div class="deal_btn"></div>
+						<div class="deal_text">已同意《拾遗服务协议》并使用本机号码登录</div>
+					</div>
+					<div class="goenroll">
+						还没有注册？<span id="goenrolls">去注册</span>
+					</div>
+					<div class="else">
+						<div class="else_text">其他登录方式</div>
+						<div class="else_img">
+							<div class="else_img_icon else_img_qq"></div>
+							<div class="else_img_icon else_img_weixin"></div>
+						</div>
+					</div>
+				</div>
+				<div class="code" style="opacity: 0;display: none;">
+					<div class="authcode">
+						<div class="authcode_txtstyle">手机号</div>
+						<input type="text" class="authcode_iptstyle" placeholder="请输入"/>
+						<div class="authcode_txtstyle">密码</div>
+						<div class="authcode_ipt">
+							<input type="password" class="authcode_iptstyle" placeholder="请输入"/>
+						</div>
+					</div>
+					<div class="deal yanzhengma">
+						<div class="deal_btn"></div>
+						<div class="deal_text">已同意《拾遗服务协议》并使用本机号码登录</div>
+					</div>
+					<div class="login authlogin">登录</div>
+					<div class="goenroll">
+						还没有注册？<span id="goenrolls">去注册</span>
+					</div>
+					<div class="else">
+						<div class="else_text">其他登录方式</div>
+						<div class="else_img">
+							<div class="else_img_icon else_img_qq"></div>
+							<div class="else_img_icon else_img_weixin"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div> -->
+		<div id="q3" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<div class="mui-icon mui-icon-left-nav mui-pull-left"></div>
+			</header>
+			<div class="mui-content">
+				<div class="bgc">
+					<div class="bgc_t"></div>
+					<div class="bgc_b"></div>
+				</div>
+				<div class="auth" style="">
+					<div class="authcode">
+						<div class="authcode_txtstyle">手机号</div>
+						<input type="text" class="authcode_iptstyle" placeholder="请输入"/>
+						<div class="authcode_txtstyle">验证码</div>
+						<div class="authcode_ipt">
+							<input type="text" class="authcode_iptstyle" placeholder="请输入"/>
+							<div class="authcode_btn">发送验证码</div>
+						</div>
+						<div class="authcode_txtstyle">密码</div>
+						<input type="text" class="authcode_iptstyle" placeholder="请输入"/>
+					</div>
+					<div class="auth_box">
+						<div class="login logins">注册</div>
+					</div>
+					<div class="auth_back">
+						<div class="gologin">
+							有账号？<span>去登录</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				// 初始化匠心值数据
+				localStorage.setItem('coin',0)
+				if(localStorage.getItem('agreement_message') === '1'){
+					$('.deal_btn').addClass('deal_btn_active')
+				}else{
+					$('.deal_btn').removeClass('deal_btn_active')
+				}
+				let nub = 0
+				$('.mui-content').on('tap','.deal_btn',function(){
+					if(nub % 2 === 0){
+						$('.deal_btn').addClass('deal_btn_active')
+						localStorage.setItem('agreement_message','1')
+						nub++
+					}else{
+						$('.deal_btn').removeClass('deal_btn_active')
+						localStorage.setItem('agreement_message','0')
+						nub++
+					}
+				})
+
+				//跳转事件
+				// $('#q1').on('tap','.else_img_shouji',function(){
+				// 	console.log(111);
+				// 	$('#q1').hide()
+				// 	$('#q1').css('opacity','0')
+				// 	$('#q2').show()
+				// 	$('#q2').css('opacity','1')
+				// })
+				// $('#q2').on('tap','.mui-pull-left',function(){
+				// 	$('#q1').show()
+				// 	$('#q1').css('opacity','1')
+				// 	$('#q2').hide()
+				// 	$('#q2').css('opacity','0')
+				// })
+				$('#q1').on('tap','.goenroll',function(){
+					$('#q3').show()
+					$('#q3').css('opacity','1')
+					$('#q1').hide()
+					$('#q1').css('opacity','0')
+				})
+				$('#q3').on('tap','.mui-pull-left',function(){
+					$('#q1').show()
+					$('#q1').css('opacity','1')
+					$('#q3').hide()
+					$('#q3').css('opacity','0')
+				})
+				$('#q3').on('tap','.logins',function(){
+					mui.toast('注册成功')
+					let timer = setTimeout(function(){
+						$('#q1').show()
+						$('#q1').css('opacity','1')
+						$('#q3').hide()
+						$('#q3').css('opacity','0')
+					},500)
+				})
+				$('#q3').on('tap','.gologin span',function(){
+					$('#q1').show()
+					$('#q1').css('opacity','1')
+					$('#q3').hide()
+					$('#q3').css('opacity','0')
+				})
+				$('#q1').on('tap','.login',function(){
+					if(localStorage.getItem('agreement_message') === '1'){
+						mui.openWindow('index.html','index')
+					}else{
+						mui.toast('请同意协议')
+					}
+				})
+			})
+		</script>
+	</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="css/allPage.css" />
+		<script src="js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+	</head>
+	<style type="text/css">
+		body,html {
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			font-family: "Microsoft YaHei", sans-serif;
+			background-color: #f8f5f0;
+		}
+		.container {
+			width: 100%;
+			height: 100%;
+			position: relative;
+			overflow: hidden;
+		}
+		.p1,.p2,.p3 {
+			width: 100%;
+			height: 100%;
+			position: absolute;
+			top: 0;
+			left: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			background-color: #f8f5f0;
+			transition: transform 0.5s ease;
+			transform: translateX(0);
+		}
+		.p1 {
+			z-index: 10;
+		}
+		.p2 {
+			z-index: 8;
+			transform: translateX(100%);
+		}
+		.p3 {
+			z-index: 6;
+			transform: translateX(100%);
+		}
+		.number {
+			font-size: 32px;
+			color: #8b4513;
+			width: 60px;
+			height: 60px;
+			border: 2px solid #8b4513;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 40px;
+		}
+		.image {
+			width: 280px;
+			height: 320px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 40px;
+		}
+		.p3 .image {
+			width: 320px;
+			height: 360px;
+		}
+		.image img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+		.p3 .image img {
+			width: 320px;
+			height: 360px;
+		}
+		.text {
+			font-size: 20px;
+			color: #333;
+			text-align: center;
+			margin-bottom: 60px;
+		}
+		.dots {
+			position: fixed;
+			bottom: 30px;
+			left: 0;
+			right: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			z-index: 100;
+		}
+		.dot {
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			background-color: #ccc;
+			margin: 0 8px;
+			transition: all 0.3s ease;
+		}
+		.dot.active {
+			background-color: #8b4513;
+			transform: scale(1.2);
+		}
+	</style>
+	<body>
+		<div class="container">
+			<div class="p1">
+				<div class="number">壹</div>
+				<div class="image"><img src="images/load/load11.png" alt="" /></div>
+				<div class="text">点击探索传统工艺之美</div>
+			</div>
+			<div class="p2">
+				<div class="number">贰</div>
+				<div class="image"><img src="images/load/load22.png" alt="" /></div>
+				<div class="text">领略传统纹饰之美</div>
+			</div>
+			<div class="p3">
+				<div class="number">叁</div>
+				<div class="image"><img src="images/load/load33.png" alt="" /></div>
+				<div class="text">探索千年工艺传承</div>
+			</div>
+			<!-- 页码指示器固定在底部 -->
+			<div class="dots">
+				<span class="dot active"></span>
+				<span class="dot"></span>
+				<span class="dot"></span>
+			</div>
+		</div>
+		<script type="text/javascript">
+			$(document).ready(function() {
+				var i = 0;
+				var arr = ['.p1','.p2','.p3'];
+				var startX, endX;
+				var pageWidth = $(window).width();
+				
+				// 更新页码指示器
+				function updateDots(index) {
+					$('.dot').removeClass('active');
+					$('.dots .dot').eq(index).addClass('active');
+				}
+				
+				// 点击切换
+				$(document).on('tap', function() {
+					i++;
+					if(i < arr.length) {
+						// 向左滑动动画
+						$(arr[i-1]).css('transform', 'translateX(-100%)');
+						$(arr[i]).css('transform', 'translateX(0)');
+						updateDots(i);
+					} else {
+						// 跳转到登录页面
+						window.location.href = 'register.html';
+					}
+				});
+				
+				// 滑动切换
+				$(document).on('touchstart', function(e) {
+					startX = e.originalEvent.touches[0].clientX;
+				});
+				
+				$(document).on('touchend', function(e) {
+					endX = e.originalEvent.changedTouches[0].clientX;
+					var diffX = endX - startX;
+					
+					// 向右滑动（上一页）
+					if(diffX > 50 && i > 0) {
+						$(arr[i]).css('transform', 'translateX(100%)');
+						$(arr[i-1]).css('transform', 'translateX(0)');
+						i--;
+						updateDots(i);
+					}
+					// 向左滑动（下一页）
+					else if(diffX < -50 && i < arr.length - 1) {
+						$(arr[i]).css('transform', 'translateX(-100%)');
+						$(arr[i+1]).css('transform', 'translateX(0)');
+						i++;
+						updateDots(i);
+					}
+					// 最后一页向左滑动跳转到登录页面
+					else if(diffX < -50 && i == arr.length - 1) {
+						window.location.href = 'register.html';
+					}
+				});
+			});
+		</script>
+	</body>
+</html>

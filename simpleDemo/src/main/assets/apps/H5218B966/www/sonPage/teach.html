@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="../css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="../css/allPage.css" />
+	</head>
+	<style type="text/css">
+		body,
+		html {
+			background-color: #fffbf2;
+		}
+
+		.videos {
+			width: 100%;
+			height: 100%;
+		}
+
+		.game_one {
+			width: 25vw;
+			height: 25vw;
+			border-radius: 50%;
+			background-color: #bad5bc;
+			border: 2px #ffaa00 solid;
+		}
+
+		.game_two {
+			width: 25vw;
+			height: 25vw;
+			background-color: #bad5bc;
+			border: 2px #ffaa00 solid;
+		}
+
+		#scrolls .imgs {
+			display: inline-block;
+			width: 80vw;
+			height: 43vw;
+			border-radius: 2vw;
+			/* background-color: pink; */
+			margin-left: 2vw;
+
+
+		}
+
+		.videoes {
+			position: fixed;
+			width: 100%;
+			z-index: 999;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+		}
+		#slider img{
+			width: 100%;
+			height: 50vw;
+			object-fit: cover;
+		}
+	</style>
+	<body>
+		<div id="p1" style="">
+			<header class="mui-bar mui-bar-nav">
+				<a class="mui-action-back mui-icon mui-icon-left-nav mui-pull-left"></a>
+				<h1 class="mui-title">视频教程</h1>
+				<!-- <span style="float: right; line-height: 44px;color: #fff;" id="game">仿真游戏</span> -->
+			</header>
+			
+			<div class="mui-content" style="position: relative;top: 0;left: 0;width: 100%;height: 100%;margin-top: 0vw;">
+				<div id="slider" class="mui-slider">
+				  <div class="mui-slider-group mui-slider-loop">
+					<!-- 额外增加的一个节点(循环轮播：第一个节点是最后一张轮播) -->
+				<div class="mui-slider-item">
+				  <a href="#">
+					<img src="../images/teach/l3.jpeg">
+				  </a>
+				</div>
+					<!-- 第一张 -->
+					<div class="mui-slider-item">
+					  <a href="#">
+						<img src="../images/teach/l1.jpeg">
+					  </a>
+					</div>
+					<!-- 第二张 -->
+					<div class="mui-slider-item">
+					  <a href="#">
+						<img src="../images/teach/l2.jpeg">
+					  </a>
+					</div>
+					<!-- 第三张 -->
+					<div class="mui-slider-item">
+					  <a href="#">
+						<img src="../images/teach/l3.jpg">
+					  </a>
+					</div>
+					<!-- 额外增加的一个节点(循环轮播：最后一个节点是第一张轮播) -->
+					<div class="mui-slider-item">
+					  <a href="#">
+						<img src="../images/teach/l1.jpeg">
+					  </a>
+					</div>
+				  </div>
+				  <div class="mui-slider-indicator">
+					<div class="mui-indicator mui-active"></div>
+					<div class="mui-indicator"></div>
+					<div class="mui-indicator"></div>
+				  </div>
+				</div>
+				<!-- 调整这个div的定位和z-index，确保它在轮播图下方 -->
+				<div style="position: absolute;left: 0;top: 0vw;width: 100%;z-index: 5;">
+					<img src="../images/yan.png" alt="" style="width: 30vw;position: absolute;top: 50vw;left: -10vw;" />
+					<h4 style="position: absolute;top: 68vw;left: 5vw;color: #748b76;">视频教程（基础篇）：</h4>
+				</div>
+				<div class="mui-scroll-wrapper mui-slider-indicator mui-segmented-control mui-segmented-control-inverted"
+					style="height: 36vw; top: 18vw;">
+					<div class="mui-scroll">
+						<div class="mui-control-item " id="firstVideo"
+							style="height: 55vw;width: 65vw;position: relative;border-radius: 1vw;">
+							<img src="../images/teach/qiasi.jpeg" alt=""
+								style="width: 110%;height: 100%; border-radius: 1vw;" />
+							<p
+								style="position: absolute;bottom: 18vw;left: 10vw;color: #fffbf2;width: 63.5vw;height: 10vw;text-align: left;text-shadow: 0px 1px 2px #000000;font-weight: 600;letter-spacing: 2vw;">
+								如何掐丝？</p>
+						</div>
+						<div class="mui-control-item "
+							style="height: 55vw;width: 65vw;position: relative;border-radius: 1vw;" id="shangse">
+							<img src="../images/first/2.png" alt=""
+								style="width: 110%;height: 100%;border-radius: 1vw;" />
+							<p
+								style="position: absolute;bottom: 18vw;left: 10vw;color: #fffbf2;width: 63.5vw;height: 10vw;text-align: left;text-shadow: 0px 1px 2px #000000;font-weight: 600;letter-spacing: 2vw;">
+								如何上色？</p>
+						</div>
+						<div class="mui-control-item "
+							style="border-radius: 1vw;height: 55vw;width: 65vw;position: relative;">
+							<img src="../images/first/3.png" alt=""
+								style="border-radius: 1vw;width: 110%;height: 100%;" />
+							<p
+								style="position: absolute;bottom: 18vw;left: 10vw;color: #fffbf2;width: 63.5vw;height: 10vw;text-align: left;text-shadow: 0px 1px 2px #000000;font-weight: 600;letter-spacing: 2vw;">
+								如何点蓝？</p>
+						</div>
+						<div class="mui-control-item "
+							style="height: 55vw;width: 65vw;position: relative;border-radius: 1vw;">
+							<img src="../images/first/4.png" alt=""
+								style="width: 110%;height: 100%;border-radius: 1vw;" />
+							<p
+								style="position: absolute;bottom: 18vw;left: 10vw;color: #fffbf2;width: 63.5vw;height: 10vw;text-align: left;text-shadow: 0px 1px 2px #000000;font-weight: 600;letter-spacing: 2vw;">
+								扩展：镀金</p>
+						</div>
+					</div>
+				</div>
+				<!-- 同样调整第二个视频区域的z-index -->
+				<div style="position: absolute;left: 0;top: 55vw;width: 100%;z-index: 5;">
+					<img src="../images/yan.png" alt="" style="width: 30vw;position: absolute;top: 48vw;left: -10vw;" />
+					<h4 style="position: absolute;top: 66vw;left: 5vw;color: #748b76;">视频教程（困难篇）：</h4>
+				</div>
+				<div class="mui-scroll-wrapper mui-slider-indicator mui-segmented-control mui-segmented-control-inverted"
+					style="height: 36vw; top: 35vw;">
+					<div class="mui-scroll">
+						<div class="mui-control-item "
+							style="height: 55vw;width: 65vw;position: relative;border-radius: 1vw;" id="beidain">
+							<img src="../images/teach/beidian.jpg" alt=""
+								style="width: 110%;height: 100%; border-radius: 1vw;" />
+							<p
+								style="position: absolute;bottom: 18vw;left: 10vw;color: #fffbf2;width: 63.5vw;height: 10vw;text-align: left;text-shadow: 0px 1px 2px #000000;font-weight: 600;letter-spacing: 2vw;">
+								掐丝珐琅-杯垫</p>
+						</div>
+						<div class="mui-control-item "
+							style="height: 55vw;width: 65vw;position: relative;border-radius: 1vw;" id="huaduo">
+							<img src="../images/teach/huaduo.jpg" alt=""
+								style="width: 110%;height: 100%;border-radius: 1vw;" />
+							<p
+								style="position: absolute;bottom: 18vw;left: 10vw;color: #fffbf2;width: 63.5vw;height: 10vw;text-align: left;text-shadow: 0px 1px 2px #000000;font-weight: 600;letter-spacing: 2vw;">
+								掐丝珐琅-花朵</p>
+						</div>
+						<div class="mui-control-item "
+							style="border-radius: 1vw;height: 55vw;width: 65vw;position: relative;">
+							<img src="../images/teach/caixiang.jpg" alt=""
+								style="border-radius: 1vw;width: 110%;height: 100%;" />
+							<p
+								style="position: absolute;bottom: 18vw;left: 10vw;color: #fffbf2;width: 63.5vw;height: 10vw;text-align: left;text-shadow: 0px 1px 2px #000000;font-weight: 600;letter-spacing: 2vw;">
+								掐丝珐琅-彩相</p>
+						</div>
+						<div class="mui-control-item "
+							style="height: 55vw;width: 65vw;position: relative;border-radius: 1vw;">
+							<img src="../images/teach/hudie.jpeg" alt=""
+								style="width: 110%;height: 100%;border-radius: 1vw;" />
+							<p
+								style="position: absolute;bottom: 18vw;left: 10vw;color: #fffbf2;width: 63.5vw;height: 10vw;text-align: left;text-shadow: 0px 1px 2px #000000;font-weight: 600;letter-spacing: 2vw;">
+								掐丝珐琅-蝴蝶</p>
+						</div>
+					</div>
+				</div>
+				<div style="position: fixed;width: 100%;height: 100%;background-color: #000;opacity: .8;z-index: 998;top: 0;left: 0;display: none;"
+					id="mengs"></div>
+				<div id="videos" >
+					<video src="../images/teach/qiasi.mp4" class="videoes" style="display: none;" controls autoplay muted ></video>
+					<video src="../images/teach/shangse.mp4" class="videoes" style="display: none; height: 85%;width: 80%;" controls autoplay muted></video>
+					<video src="../images/teach/first.mp4" class="videoes" style="display: none; height: 85%;width: 80%;" controls autoplay muted></video>
+					<video src="../images/teach/four.mp4" class="videoes" style="display: none; height: 85%;width: 80%;" controls autoplay muted></video>
+				</div>
+			</div>
+		</div>
+		<div id="p2" style="display: none;">
+			<header class="mui-bar mui-bar-nav">
+				<a class=" mui-icon mui-icon-left-nav mui-pull-left" id="backs"></a>
+				<h1 class="mui-title">仿真游戏</h1>
+			</header>
+			<div class="mui-content">
+				<div>
+					<h4 style="color: #748b76;">简单</h4>
+					<div style="display: flex; justify-content: space-around;">
+						<div style="display: flex;flex-direction: column;align-items: center;">
+							<div class="game_one"></div>
+							<p>15匠心</p>
+						</div>
+						<div style="display: flex;flex-direction: column;align-items: center;">
+							<div class="game_two"></div>
+							<p>15匠心</p>
+						</div>
+					</div>
+				</div>
+				<div>
+					<h4 style="color: #748b76;">困难</h4>
+
+				</div>
+				<!-- <div class="game_one"></div> -->
+			</div>
+		</div>
+		<script src="../js/mui.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				$('#game').on('tap', function() {
+					$('#p1').fadeOut(600, function() {
+						$('#p2').fadeIn()
+					})
+				})
+				$('#backs').on('tap', function() {
+					$('#p2').fadeOut(600, function() {
+						$('#p1').fadeIn()
+					})
+				})
+				$('#mengs').on('tap', function() {
+					$('#mengs,#videos').hide()
+				})
+				$('#firstVideo').on('tap', function() {
+					$('#mengs,#videos').show()
+					$('.videoes:eq(0)').show().siblings().hide()
+					getJiang()
+				})
+				$('#shangse').on('tap',function(){
+					$('#mengs,#videos').show()
+					$('.videoes:eq(1)').show().siblings().hide()
+					getJiang()
+				})
+				$('#beidain').on('tap',function(){
+					$('#videos,#mengs').show()
+					$('.videoes:eq(2)').show().siblings().hide()
+					getJiang2()
+				})
+				$('#huaduo').on('tap',function(){
+					$('#mengs,#videos').show()
+					$('.videoes:eq(3)').show().siblings().hide()
+					getJiang2()
+				})
+				function getJiang(){
+					setTimeout(function(){
+						mui.toast('获得匠心5')
+						let math =  Number(localStorage.getItem('coin'))
+						localStorage.setItem('coin',math + 2)
+					},1500)
+				}
+				function getJiang2(){
+					setTimeout(function(){
+						mui.toast('获得匠心10')
+						let math =  Number(localStorage.getItem('coin'))
+						localStorage.setItem('coin',math + 2)
+					},1500)
+				}
+			})
+		</script>
+	</body>
+</html>

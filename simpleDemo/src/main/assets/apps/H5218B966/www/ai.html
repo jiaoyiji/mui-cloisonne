@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>掐丝珐琅AI工具箱</title>
+  <link rel="stylesheet" href="css/mui.min.css">
+  
+  <style>
+	/* 优化后的掐丝珐琅AI工具箱样式 */
+	
+	/* 基础样式重置 */
+	* {
+	  margin: 0;
+	  padding: 0;
+	  box-sizing: border-box;
+	}
+	:root {
+	  --primary: #B45309;
+	  --primary-light: #D97706;
+	  --primary-dark: #92400E;
+	  --secondary: #7C3AED;
+	  --secondary-light: #8B5CF6;
+	  --secondary-dark: #6D28D9;
+	  --neutral: #F8FAFC;
+	  --danger: #EF4444;
+	  --success: #10B981;
+	  --warning: #F59E0B;
+	  --info: #3B82F6;
+	  
+	  --gray-50: #F9FAFB;
+	  --gray-100: #F3F4F6;
+	  --gray-200: #E5E7EB;
+	  --gray-300: #D1D5DB;
+	  --gray-400: #9CA3AF;
+	  --gray-500: #6B7280;
+	  --gray-600: #4B5563;
+	  --gray-700: #374151;
+	  --gray-800: #1F2937;
+	  --gray-900: #111827;
+	  
+	  --white: #FFFFFF;
+	  --black: #000000;
+	  
+	  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+	  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+	  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+	  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+	  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+	  
+	  --radius-sm: 0.25rem;
+	  --radius: 0.5rem;
+	  --radius-md: 0.75rem;
+	  --radius-lg: 1rem;
+	  --radius-xl: 1.5rem;
+	  --radius-full: 9999px;
+	  
+	  --transition: all 0.2s ease-in-out;
+	  --transition-slow: all 0.3s ease-in-out;
+	}
+	
+	body {
+  font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--gray-100);
+  color: var(--gray-800);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+	
+	/* 工具类优化 */
+	.container {
+	  width: 100%;
+	  max-width: 1200px;
+	  margin: 0.5rem auto;
+	  padding: 0 1rem;
+	}
+	
+	.flex {
+	  display: flex;
+	}
+	
+	.flex-col {
+	  flex-direction: column;
+	}
+	
+	.flex-grow {
+	  flex-grow: 1;
+	}
+	
+	.flex-shrink-0 {
+	  flex-shrink: 0;
+	}
+	
+	.items-center {
+	  align-items: center;
+
+	}
+	
+	.items-start {
+	  align-items: flex-start;
+	}
+	
+	.justify-center {
+	  justify-content: center;
+	}
+	
+	.justify-between {
+	  justify-content: space-between;
+	}
+	
+	.justify-end {
+	  justify-content: flex-end;
+	}
+	
+	.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+	  margin-top: 0.5rem;
+	}
+	
+	.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+	  margin-top: 0.75rem;
+	}
+	
+		.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+	  margin-top: 1rem;
+	  margin-bottom: 50px;
+	}
+	
+	.space-y-6 > :not([hidden]) ~ :not([hidden]) {
+	  margin-top: 1.5rem;
+	}
+	
+	.space-x-2 > :not([hidden]) ~ :not([hidden]) {
+	  margin-left: 0.5rem;
+	}
+	
+	.space-x-3 > :not([hidden]) ~ :not([hidden]) {
+	  margin-left: 0.75rem;
+	}
+	
+	.space-x-4 > :not([hidden]) ~ :not([hidden]) {
+	  margin-left: 1rem;
+	}
+	
+	.hidden {
+	  display: none;
+	}
+	
+	.text-xs {
+	  font-size: 0.75rem;
+	  line-height: 1rem;
+	}
+	
+	.text-sm {
+	  font-size: 0.875rem;
+	  line-height: 1.25rem;
+	}
+	
+	.text-base {
+	  font-size: 1rem;
+	  line-height: 1.5rem;
+	}
+	
+	.text-lg {
+	  font-size: 1.125rem;
+	  line-height: 1.75rem;
+	}
+	
+	.text-xl {
+	  font-size: 1.25rem;
+	  line-height: 1.75rem;
+	}
+	
+	.text-2xl {
+	  font-size: 1.5rem;
+	  line-height: 2rem;
+	}
+	
+	.font-medium {
+	  font-weight: 500;
+	}
+	
+	.font-semibold {
+	  font-weight: 600;
+	}
+	
+	.font-bold {
+	  font-weight: 700;
+	}
+	
+	.rounded-sm {
+	  border-radius: var(--radius-sm);
+	}
+	
+	.rounded {
+	  border-radius: var(--radius);
+	}
+	
+	.rounded-md {
+	  border-radius: var(--radius-md);
+	}
+	
+	.rounded-lg {
+	  border-radius: var(--radius-lg);
+	}
+	
+	.rounded-xl {
+	  border-radius: var(--radius-xl);
+	}
+	
+	.rounded-full {
+	  border-radius: var(--radius-full);
+	}
+	
+	.p-1 {
+	  padding: 0.25rem;
+	}
+	
+	.p-2 {
+	  padding: 0.5rem;
+	}
+	
+	.p-3 {
+	  padding: 0.75rem;
+	}
+	
+	.p-4 {
+	  padding: 1rem;
+	}
+	
+	.p-5 {
+	  padding: 1.25rem;
+	}
+	
+	.p-6 {
+	  padding: 1.5rem;
+	}
+	
+	.px-2 {
+	  padding-left: 0.5rem;
+	  padding-right: 0.5rem;
+	}
+	
+	.px-3 {
+	  padding-left: 0.75rem;
+	  padding-right: 0.75rem;
+	}
+	
+	.px-4 {
+	  padding-left: 1rem;
+	  padding-right: 1rem;
+	}
+	
+	.px-6 {
+	  padding-left: 1.5rem;
+	  padding-right: 1.5rem;
+	}
+	
+	.py-1 {
+	  padding-top: 0.25rem;
+	  padding-bottom: 0.25rem;
+	}
+	
+	.py-2 {
+	  padding-top: 0.5rem;
+	  padding-bottom: 0.5rem;
+	}
+	
+	.py-3 {
+	  padding-top: 0.75rem;
+	  padding-bottom: 0.75rem;
+	}
+	
+	.py-4 {
+	  padding-top: 1rem;
+	  padding-bottom: 1rem;
+	}
+	
+	.m-2 {
+	  margin: 0.5rem;
+	}
+	
+	.m-3 {
+	  margin: 0.75rem;
+	}
+	
+	.m-4 {
+	  margin: 1rem;
+	}
+	
+	.my-4 {
+	  margin-top: 1rem;
+	  margin-bottom: 1rem;
+	}
+	
+	.my-6 {
+	  margin-top: 1.5rem;
+	  margin-bottom: 1.5rem;
+	}
+	
+	.my-8 {
+	  margin-top: 2rem;
+	  margin-bottom: 2rem;
+	}
+	
+	.mb-1 {
+	  margin-bottom: 0.25rem;
+	}
+	
+	.mb-2 {
+	  margin-bottom: 0.5rem;
+	}
+	
+	.mb-3 {
+	  margin-bottom: 0.75rem;
+	}
+	
+	.mb-4 {
+	  margin-bottom: 1rem;
+	}
+	
+	.mb-5 {
+	  margin-bottom: 1.25rem;
+	}
+	
+	.mb-6 {
+	  margin-bottom: 1.5rem;
+	}
+	
+	.mt-1 {
+	  margin-top: 0.25rem;
+	}
+	
+	.mt-2 {
+	  margin-top: 0.5rem;
+	}
+	
+	.mr-1 {
+	  margin-right: 0.25rem;
+	}
+	
+	.mr-2 {
+	  margin-right: 0.5rem;
+	}
+	
+	.mr-3 {
+	  margin-right: 0.75rem;
+	}
+	
+	.ml-3 {
+	  margin-left: 0.75rem;
+	}
+	
+	.w-2 {
+	  width: 0.5rem;
+	}
+	
+	.w-8 {
+	  width: 2rem;
+	}
+	
+	.w-12 {
+	  width: 3rem;
+	}
+	
+	.w-full {
+	  width: 100%;
+	}
+	
+	.h-2 {
+	  height: 0.5rem;
+	}
+	
+	.h-8 {
+	  height: 2rem;
+	}
+	
+	.h-12 {
+	  height: 3rem;
+	}
+	
+	.h-full {
+	  height: 100%;
+	}
+	
+	.max-w-\[85\%\] {
+	  max-width: 85%;
+	}
+	
+	.text-center {
+	  text-align: center;
+	}
+	
+	.text-left {
+	  text-align: left;
+	}
+	
+	.text-right {
+	  text-align: right;
+	}
+	
+	.overflow-hidden {
+	  overflow: hidden;
+	}
+	
+	.overflow-y-auto {
+	  overflow-y: auto;
+	}
+	
+	.relative {
+	  position: relative;
+	}
+	
+	.absolute {
+	  position: absolute;
+	}
+	
+	.top-2 {
+	  top: 0.5rem;
+	}
+	
+	.right-2 {
+	  right: 0.5rem;
+	}
+	
+	.z-10 {
+	  z-index: 10;
+	}
+	
+	.z-50 {
+	  z-index: 50;
+	}
+	
+	.fixed {
+	  position: fixed;
+	}
+	
+	.inset-0 {
+	  top: 0;
+	  right: 0;
+	  bottom: 0;
+	  left: 0;
+	}
+	
+	.grid {
+	  display: grid;
+	}
+	
+	.grid-cols-1 {
+	  grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+	
+	.grid-cols-2 {
+	  grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	
+	.gap-3 {
+	  gap: 0.75rem;
+	}
+	
+	.gap-4 {
+	  gap: 1rem;
+	}
+	
+	.gap-6 {
+	  gap: 1.5rem;
+	}
+	
+	.resize-none {
+	  resize: none;
+	}
+	
+	.outline-none {
+	  outline: 2px solid transparent;
+	  outline-offset: 2px;
+	}
+	
+	.placeholder-gray-400::placeholder {
+	  color: var(--gray-400);
+	}
+	
+	.cursor-pointer {
+	  cursor: pointer;
+	}
+	
+	.cursor-not-allowed {
+	  cursor: not-allowed;
+	}
+	
+	/* 自定义样式 */
+	.content-auto {
+	  content-visibility: auto;
+	}
+	
+	.enamel-shadow {
+	  box-shadow: var(--shadow-lg);
+	}
+	
+	.btn-bounce {
+	  transition: transform 0.2s ease;
+	}
+	
+	.btn-bounce:active {
+	  transform: scale(0.97);
+	}
+	
+	.image-container {
+	  /* 移除固定aspect-ratio，保持图片原始比例 */
+	  max-height: 400px;
+	}
+	
+	.rating-dot {
+	  width: 8px;
+	  height: 8px;
+	  border-radius: 50%;
+	  display: inline-block;
+	}
+	
+	.tab-active {
+	  border-bottom: 3px solid var(--primary);
+	  color: var(--primary);
+	  font-weight: 600;
+	}
+	
+	.chat-bubble-ai {
+	  border-top-left-radius: 0 !important;
+	}
+	
+	.chat-bubble-user {
+	  border-top-right-radius: 0 !important;
+	}
+	
+	.typing-cursor {
+	  animation: blink 1s infinite;
+	}
+	
+	@keyframes blink {
+	  0%, 100% { opacity: 0; }
+	  50% { opacity: 1; }
+	}
+	
+	.floating-input {
+	  position: fixed;
+	  bottom: 0;
+	  left: 0;
+	  right: 0;
+	  background: var(--white);
+	  padding: 16px;
+	  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+	  z-index: 10;
+	  backdrop-filter: blur(10px);
+	}
+	
+	/* 颜色类 */
+	.text-primary { color: var(--primary); }
+	.text-secondary { color: var(--secondary); }
+	.text-danger { color: var(--danger); }
+	.text-success { color: var(--success); }
+	.text-warning { color: var(--warning); }
+	.text-info { color: var(--info); }
+	.text-gray-400 { color: var(--gray-400); }
+	.text-gray-500 { color: var(--gray-500); }
+	.text-gray-600 { color: var(--gray-600); }
+	.text-gray-700 { color: var(--gray-700); }
+	.text-white { color: var(--white); }
+	
+	.bg-primary { background-color: var(--primary); }
+	.bg-secondary { background-color: var(--secondary); }
+	.bg-danger { background-color: var(--danger); }
+	.bg-success { background-color: var(--success); }
+	.bg-warning { background-color: var(--warning); }
+	.bg-info { background-color: var(--info); }
+	.bg-neutral { background-color: var(--neutral); }
+	.bg-white { background-color: var(--white); }
+	.bg-gray-50 { background-color: var(--gray-50); }
+	.bg-gray-100 { background-color: var(--gray-100); }
+	.bg-gray-200 { background-color: var(--gray-200); }
+	.bg-primary\/10 { background-color: rgba(124, 58, 237, 0.1); }
+	.bg-secondary\/10 { background-color: rgba(217, 119, 6, 0.1); }
+	
+	.border { border: 1px solid var(--gray-200); }
+	.border-b { border-bottom: 1px solid var(--gray-200); }
+	.border-t-transparent { border-top-color: transparent; }
+	.border-gray-200 { border-color: var(--gray-200); }
+	.border-gray-300 { border-color: var(--gray-300); }
+	.border-dashed { border-style: dashed; }
+	.border-2 { border-width: 2px; }
+	.border-4 { border-width: 4px; }
+	
+	/* 按钮样式优化 */
+	.btn {
+	  display: inline-flex;
+	  align-items: center;
+	  justify-content: center;
+	  border-radius: var(--radius);
+	  font-weight: 500;
+	  transition: var(--transition);
+	  cursor: pointer;
+	  border: none;
+	  outline: none;
+	  font-size: 0.875rem;
+	  padding: 0.625rem 1.25rem;
+	  position: relative;
+	  overflow: hidden;
+	}
+	
+	.btn:disabled {
+	  opacity: 0.5;
+	  cursor: not-allowed;
+	}
+	
+	.btn::after {
+	  content: '';
+	  position: absolute;
+	  top: 50%;
+	  left: 50%;
+	  width: 5px;
+	  height: 5px;
+	  background: rgba(255, 255, 255, 0.5);
+	  opacity: 0;
+	  border-radius: 100%;
+	  transform: scale(1, 1) translate(-50%);
+	  transform-origin: 50% 50%;
+	}
+	
+	.btn:focus:not(:active)::after {
+	  animation: ripple 1s ease-out;
+	}
+	
+	@keyframes ripple {
+	  0% {
+	    transform: scale(0, 0);
+	    opacity: 0.5;
+	  }
+	  100% {
+	    transform: scale(20, 20);
+	    opacity: 0;
+	  }
+	}
+	
+	.btn-primary {
+	  background-color: var(--primary);
+	  color: white;
+	  box-shadow: var(--shadow-sm);
+	}
+	
+	.btn-primary:hover:not(:disabled) {
+	  background-color: var(--primary-dark);
+	  box-shadow: var(--shadow);
+	}
+	
+	.btn-primary:focus {
+	  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.3);
+	}
+	
+	.btn-secondary {
+	  background-color: var(--secondary);
+	  color: white;
+	  box-shadow: var(--shadow-sm);
+	}
+	
+	.btn-secondary:hover:not(:disabled) {
+	  background-color: var(--secondary-dark);
+	  box-shadow: var(--shadow);
+	}
+	
+	.btn-secondary:focus {
+	  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.3);
+	}
+	
+	.btn-gray {
+	  background-color: var(--gray-100);
+	  color: var(--gray-700);
+	  box-shadow: var(--shadow-sm);
+	}
+	
+	.btn-gray:hover:not(:disabled) {
+	  background-color: var(--gray-200);
+	  box-shadow: var(--shadow);
+	}
+	
+	.btn-outline {
+	  background-color: transparent;
+	  color: var(--primary);
+	  border: 1px solid var(--primary);
+	}
+	
+	.btn-outline:hover:not(:disabled) {
+	  background-color: var(--primary);
+	  color: white;
+	}
+	
+	.btn-lg {
+	  padding: 0.875rem 1.5rem;
+	  font-size: 1rem;
+	}
+	
+	.btn-sm {
+	  padding: 0.5rem 1rem;
+	  font-size: 0.75rem;
+	}
+	
+	/* 卡片样式优化 */
+	.card {
+	  background-color: var(--white);
+	  border-radius: var(--radius-md);
+	  box-shadow: var(--shadow);
+	  transition: var(--transition);
+	  overflow: hidden;
+	}
+	
+	.card:hover {
+	  box-shadow: var(--shadow-md);
+	}
+	
+	.card-header {
+	  padding: 1.25rem 1.5rem;
+	  border-bottom: 1px solid var(--gray-200);
+	}
+	
+	.card-body {
+	  padding: 1.5rem;
+	}
+	
+	.card-footer {
+	  padding: 1.25rem 1.5rem;
+	  border-top: 1px solid var(--gray-200);
+	  background-color: var(--gray-50);
+	}
+	
+	/* 表单元素优化 */
+	textarea, input[type="text"], input[type="file"] {
+	  width: 100%;
+	  border-radius: var(--radius);
+	  border: 1px solid var(--gray-300);
+	  padding: 0.75rem;
+	  font-size: 0.875rem;
+	  line-height: 1.25rem;
+	  transition: var(--transition);
+	  background-color: var(--white);
+	}
+	
+	textarea:focus, input[type="text"]:focus {
+	  border-color: var(--primary);
+	  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.2);
+	  outline: none;
+	}
+	
+	/* 头部样式优化 */
+	header {
+	  background-color: var(--white);
+	  box-shadow: var(--shadow-sm);
+	  position: sticky;
+	  top: 0rem;
+	  z-index: 10;
+	}
+	
+	.header-top {
+	  display: flex;
+	  justify-content: space-between;
+	  align-items: center;
+	  padding: 1rem 1.5rem;
+	}
+	
+	.tabs {
+	  display: flex;
+	  justify-content: space-between;
+	  border-bottom: 1px solid var(--gray-200);
+	  padding: 0rem 1.5rem;
+	  overflow-x: auto;
+	  scrollbar-width: none;
+	  gap: 0.5rem;
+	}
+
+	.tabs::-webkit-scrollbar {
+	  display: none;
+	}
+
+	.tab {
+	  flex: 1;
+	  min-width: 0;
+	  padding: 0.75rem 1rem;
+	  font-size: clamp(0.8rem, 2vw, 0.9rem);
+	  font-weight: 500;
+	  color: var(--gray-500);
+	  cursor: pointer;
+	  transition: var(--transition);
+	  white-space: nowrap;
+	  text-overflow: ellipsis;
+	  overflow: hidden;
+	  border-bottom: 3px solid transparent;
+	  border-radius: var(--radius-md) var(--radius-md) 0 0;
+	  text-align: center;
+	}
+
+	.tab:hover {
+	  color: var(--primary);
+	  background-color: var(--primary)\/5;
+	}
+
+	.tab-active {
+	  border-bottom: 3px solid var(--primary);
+	  color: var(--primary);
+	  font-weight: 600;
+	  background-color: var(--primary)\/10;
+	}
+	
+	/* 主要内容区域优化 */
+	main {
+	  padding: 0rem 1rem 7rem; /* 将顶部内边距改为0 */
+	}
+	
+	/* 聊天区域优化 */
+	.chat-container {
+	  display: flex;
+	  flex-direction: column;
+	  height: calc(100vh - 200px);
+	  margin-bottom: 3rem;
+	}
+	
+	.chat-history {
+	  flex-grow: 1;
+	  overflow-y: auto;
+	  padding-bottom: 1rem;
+	}
+	
+	.message {
+    margin-top: 10px;
+	  display: flex;
+	  align-items: flex-start;
+	  animation: fadeIn 0.3s ease;
+	}
+	
+	.message.hidden {
+	  display: none;
+	}
+	
+	@keyframes fadeIn {
+	  from { opacity: 0; transform: translateY(10px); }
+	  to { opacity: 1; transform: translateY(0); }
+	}
+	
+	.message-user {
+	  justify-content: flex-end;
+	}
+	
+	.avatar {
+	  width: 2.5rem;
+	  height: 2.5rem;
+	  border-radius: var(--radius-full);
+	  display: flex;
+	  align-items: center;
+	  justify-content: center;
+	  flex-shrink: 0;
+	  margin-right: 0.75rem;
+	  font-size: 1rem;
+	  box-shadow: var(--shadow-sm);
+	}
+	
+	.avatar-ai {
+	  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+	  color: var(--white);
+	}
+	
+	.avatar-user {
+	  background-image: url('./images/touxiang/touxiang8.jpg');
+	  background-size: cover;
+	  background-position: center;
+	  color: var(--white);
+	  margin-left: 0.75rem;
+	  margin-right: 0;
+	}
+	
+	.bubble {
+  border-radius: var(--radius-md);
+  padding: 10px 5px;
+  max-width: 75%;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  animation: bubbleAppear 0.3s ease;
+}
+	
+	@keyframes bubbleAppear {
+	  0% { transform: scale(0.9); opacity: 0; }
+	  100% { transform: scale(1); opacity: 1; }
+	}
+	
+.bubble-ai { 
+     background-color: var(--white); 
+     border-radius: var(--radius-md); 
+     padding: 1rem; 
+ } 
+
+	.bubble-ai::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 8px 8px 0;
+  border-color: transparent var(--white) transparent transparent;
+}
+	
+.bubble-user { 
+     padding: 0.7rem 0.7rem 0.2rem 0.7rem; 
+     background-color: var(--primary-dark); 
+     color: var(--white); 
+ }
+
+	.bubble-user::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 8px;
+  border-color: transparent transparent transparent var(--primary-dark);
+	}
+	
+	/* 加载动画优化 */
+	.spinner {
+	  width: 4rem;
+	  height: 4rem;
+	  border: 5px solid rgba(180, 83, 9, 0.2);
+	  border-top-color: var(--primary);
+	  border-radius: 50%;
+	  animation: spin 1s linear infinite;
+	  margin: 0 auto;
+	}
+	
+	@keyframes spin {
+	  to {
+	    transform: rotate(360deg);
+	  }
+	}
+	
+	.bounce-dot {
+	  width: 0.5rem;
+	  height: 0.5rem;
+	  border-radius: 50%;
+	  background-color: var(--gray-400);
+	  display: inline-block;
+	  animation: bounce 1.5s infinite;
+	}
+	
+	.bounce-dot:nth-child(2) {
+	  animation-delay: 0.15s;
+	}
+	
+	.bounce-dot:nth-child(3) {
+	  animation-delay: 0.3s;
+	}
+	
+	@keyframes bounce {
+	  0%, 100% {
+	    transform: translateY(0);
+	  }
+	  50% {
+	    transform: translateY(-5px);
+	  }
+	}
+	
+	/* 进度条 */
+	.progress-bar {
+	  height: 4px;
+	  background-color: var(--gray-200);
+	  border-radius: var(--radius-full);
+	  overflow: hidden;
+	  margin: 1rem 0;
+	}
+	
+	.progress-fill {
+	  height: 100%;
+	  background: linear-gradient(90deg, var(--primary), var(--secondary));
+	  border-radius: var(--radius-full);
+	  transition: width 0.3s ease;
+	  animation: progressPulse 2s infinite;
+	}
+	
+	@keyframes progressPulse {
+	  0%, 100% { opacity: 1; }
+	  50% { opacity: 0.7; }
+	}
+	
+	/* 响应式设计优化 */
+	@media (min-width: 640px) {
+	  .container {
+	    padding: 0 1.5rem;
+	  }
+	  
+	  .header-top {
+	    padding: 1.25rem 1.5rem;
+	  }
+	  
+	  .tabs {
+	    padding: 0 1.5rem;
+	  }
+	  
+	  main {
+	    padding: 2rem 1.5rem 7rem;
+	  }
+	}
+	
+	@media (min-width: 768px) {
+	  .grid-cols-2 {
+	    grid-template-columns: repeat(2, minmax(0, 1fr));
+	  }
+	  
+	  .md\:grid-cols-3 {
+	    grid-template-columns: repeat(3, minmax(0, 1fr));
+	  }
+	  
+	  .chat-container {
+	    height: calc(100vh - 280px);
+	  }
+	}
+	
+	@media (min-width: 1024px) {
+	  .lg\:grid-cols-4 {
+	    grid-template-columns: repeat(4, minmax(0, 1fr));
+	  }
+	}
+	
+	/* 暗色主题支持 */
+	@media (prefers-color-scheme: dark) {
+	  :root {
+	    --gray-50: #111827;
+	    --gray-100: #1F2937;
+	    --gray-200: #374151;
+	    --gray-300: #4B5563;
+	    --gray-400: #6B7280;
+	    --gray-500: #9CA3AF;
+	    --gray-600: #D1D5DB;
+	    --gray-700: #E5E7EB;
+	    --gray-800: #F3F4F6;
+	    --gray-900: #F9FAFB;
+	    
+	    --white: #1F2937;
+	    --black: #F9FAFB;
+	    
+	    --neutral: #1F2937;
+	  }
+	  
+	  body {
+	    background-color: var(--gray-50);
+	    color: var(--gray-800);
+	  }
+	  
+	  .card {
+	    background-color: var(--gray-100);
+	  }
+	  
+	  .bubble-ai {
+	    background-color: var(--gray-200);
+	    color: var(--gray-800);
+	  }
+	  
+	  header {
+	    background-color: var(--gray-100);
+	  }
+	  
+	  .floating-input {
+	    background-color: var(--gray-100);
+	  }
+	  
+	  textarea, input[type="text"], input[type="file"] {
+	    background-color: var(--gray-200);
+	    border-color: var(--gray-300);
+	    color: var(--gray-800);
+	  }
+	  
+	  textarea:focus, input[type="text"]:focus {
+	    border-color: var(--primary);
+	  }
+	}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-top">
+      <div class="flex items-center">
+        <button id="backBtn" class="text-gray-500 hover:text-primary transition-colors mr-3 border-0 bg-transparent p-2" style="border: none !important;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h1 class="font-bold text-primary" style="font-size: 32px !important;">
+          <i class="fa fa-paint-brush mr-2"></i>珐琅AI工具箱
+        </h1>
+      </div>
+      <button id="helpBtn" class="text-gray-500 hover:text-primary transition-colors border-0 bg-transparent" style="border: none !important;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- 功能切换标签 -->
+    <div class="tabs">
+      <button id="tabChat" class="tab tab-active">AI知识问答</button>
+      <button id="tabGenerate" class="tab">图片生成器</button>
+      <button id="tabEvaluate" class="tab">AI评鉴助手</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- AI知识问答部分 -->
+    <section id="chatSection">
+      <!-- 聊天区域 -->
+      <div class="chat-container">
+        <!-- 聊天记录 -->
+        <div id="chatHistory" class="chat-history space-y-4">
+          <!-- 初始提示消息 -->
+          <div class="message mt-8">
+            <div class="avatar avatar-ai">
+              <i class="fa fa-robot"></i>
+            </div>
+            <div class="bubble bubble-ai max-w-[85%]">
+              <p class="text-gray-700 text-sm">您好！我是掐丝珐琅AI助手，专注于掐丝珐琅领域的解答。您可以问我关于掐丝珐琅的历史、工艺、纹样或鉴赏相关的问题哦～</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI思考中状态 -->
+        <div id="aiThinking" class="message hidden mb-4">
+          <div class="avatar avatar-ai">
+            <i class="fa fa-robot"></i>
+          </div>
+          <div class="bubble bubble-ai max-w-[85%] flex items-center space-x-2">
+            <div class="bounce-dot"></div>
+            <div class="bounce-dot"></div>
+            <div class="bounce-dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 全局错误提示 -->
+      <div id="globalErrorContainer" class="hidden mb-6 card p-4">
+        <div class="flex items-start">
+          <i class="fa fa-exclamation-circle text-danger mt-0.5 mr-2"></i>
+          <p id="globalErrorMessage" class="text-danger text-sm"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q版生成器部分 -->
+    <section id="generateSection" class="hidden">
+      <!-- 上传区域 -->
+      <div class="my-6">
+        <div id="uploadContainer" class="card enamel-shadow p-4">
+          <div id="imagePreview" class="image-container bg-neutral rounded-lg flex items-center justify-center overflow-hidden mb-4">
+            <div id="placeholder" class="text-center p-6">
+              <i class="fa fa-picture-o text-5xl text-gray-400 mb-2"></i>
+              <p class="text-gray-500">点击下方按钮选择图片或拍照</p>
+            </div>
+            <img id="previewImage" class="w-full h-full object-contain hidden" src="" alt="预览图">
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <label for="fileInput" class="btn btn-gray btn-bounce py-3 px-4 flex items-center justify-center cursor-pointer">
+              <i class="fa fa-image mr-2"></i>
+              <span>从相册选择</span>
+              <input id="fileInput" type="file" accept="image/*" class="hidden">
+            </label>
+            
+            <label for="cameraInput" class="btn btn-primary btn-bounce text-white py-3 px-4 flex items-center justify-center cursor-pointer">
+              <i class="fa fa-camera mr-2"></i>
+              <span>拍照</span>
+              <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden">
+            </label>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 生成按钮 -->
+      <div class="my-6">
+        <button id="generateBtn" class="btn btn-secondary btn-bounce w-full text-white py-4 px-6 rounded-xl text-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+          <i class="fa fa-magic mr-2"></i>
+          <span>生成掐丝珐琅</span>
+        </button>
+      </div>
+      
+
+      
+      <!-- 加载状态 -->
+      <div id="loading" class="my-8 hidden">
+        <div class="flex flex-col items-center justify-center">
+          <div class="spinner mb-4"></div>
+          <p class="text-gray-600">正在施展魔法...</p>
+        </div>
+      </div>
+      
+      <!-- 结果区域 -->
+      <div id="resultSection" class="my-8 hidden">
+        <h2 class="text-lg font-semibold mb-3 text-gray-700">生成结果</h2>
+        <div class="card enamel-shadow overflow-hidden">
+          <div class="image-container bg-neutral flex items-center justify-center">
+            <img id="resultImage" class="w-full h-full object-contain" src="" alt="生成结果">
+          </div>
+          <div class="p-4 flex justify-center mt-6" style="display:none;">
+            <button id="downloadBtn" class="btn btn-primary btn-bounce text-white py-2 px-6 rounded-lg flex items-center">
+              <i class="fa fa-download mr-2"></i>
+              <span>保存图片</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI评鉴助手部分 -->
+    <section id="evaluateSection" class="hidden">
+      <!-- 说明卡片 -->
+      <div class="card p-4 mb-6">
+        <p class="text-gray-600 text-sm">仅支持上传<strong>掐丝珐琅作品图片</strong>（含金属丝掐边、珐琅釉料填充特征），AI将先识别图片类型，再从多维度提供专业评价。</p>
+      </div>
+
+      <!-- 图片上传区域 -->
+        <div id="evalUploadContainer" class="mb-6">
+        <div class="w-full p-4">
+          <label for="evalImageUpload" class="block w-full text-center cursor-pointer">
+            <input type="file" id="evalImageUpload" accept="image/*" capture="environment" class="hidden">
+            <div style="border: 2px dashed #8B5CF6; border-radius: 0.5rem; padding: 4rem 2rem; display: flex; flex-direction: column; align-items: center; width: 100%;">
+              <i class="fa fa-camera text-5xl text-primary mb-4"></i>
+              <div>
+                <p class="text-gray-700 font-semibold text-lg mb-3">点击上传珐琅作品图片</p>
+                <p class="text-gray-400 text-sm">需包含金属掐丝、釉料填充特征</p>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 图片预览区域 -->
+      <div id="evalPreviewContainer" class="mb-6 hidden">
+        <div class="card relative overflow-hidden">
+          <img id="evalImagePreview" src="" alt="作品预览" class="w-full h-auto">
+          <button id="evalRemoveImage" class="absolute top-2 right-2 bg-white/80 rounded-full p-1.5 shadow-md text-gray-500 hover:text-danger transition-colors border-none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 分析按钮 -->
+      <button id="evalAnalyzeBtn" class="btn btn-primary w-full font-medium py-3 px-4 rounded-xl mb-6 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+        <i class="fa fa-magic mr-2"></i>开始AI分析
+      </button>
+
+      <!-- 加载状态 -->
+      <div id="evalLoadingContainer" class="hidden mb-6 text-center py-12">
+        <div class="spinner mb-3"></div>
+        <p id="evalLoadingText" class="text-gray-600">AI正在识别图片类型并分析...</p>
+        <p class="text-gray-400 text-xs mt-1">这可能需要几秒钟时间</p>
+      </div>
+
+      <!-- 错误信息 -->
+      <div id="evalErrorContainer" class="hidden mb-6 card p-4">
+        <div class="flex items-start">
+          <i class="fa fa-exclamation-circle text-danger mt-0.5 mr-2"></i>
+          <p id="evalErrorMessage" class="text-danger text-sm"></p>
+        </div>
+      </div>
+
+      <!-- 非珐琅图提示 -->
+      <div id="evalNonEnamelContainer" class="hidden mb-6 card p-4">
+        <div class="flex items-start">
+          <i class="fa fa-info-circle text-warning mt-0.5 mr-2"></i>
+          <div>
+            <p class="text-warning font-medium text-sm mb-1">未识别到掐丝珐琅特征</p>
+            <p class="text-warning text-xs">请上传含"金属丝掐边""珐琅釉料填充"特征的作品图（如传统景泰蓝、现代掐丝珐琅）。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 结果展示区域 -->
+      <div id="evalResultContainer" class="hidden mb-6">
+        <div class="card p-5 mb-4">
+          <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+            <i class="fa fa-star text-primary mr-2"></i>掐丝珐琅作品评价分析
+          </h2>
+          
+          <!-- 线条流畅度 -->
+          <div class="mb-5 pb-5 border-b">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-semibold text-gray-700 flex items-center">
+                <i class="fa fa-pencil text-primary mr-2"></i>金属丝线条流畅度
+              </h3>
+              <span id="lineSmoothnessLevel" class="text-xs font-medium px-2 py-1 rounded-full"></span>
+            </div>
+            <div id="lineSmoothnessComments" class="text-gray-600 text-sm space-y-1 pl-6"></div>
+          </div>
+          
+          <!-- 色彩搭配 -->
+          <div class="mb-5 pb-5 border-b">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-semibold text-gray-700 flex items-center">
+                <i class="fa fa-paint-brush text-primary mr-2"></i>珐琅釉料色彩搭配
+              </h3>
+              <span id="colorMatchingLevel" class="text-xs font-medium px-2 py-1 rounded-full"></span>
+            </div>
+            <div id="colorMatchingComments" class="text-gray-600 text-sm space-y-1 pl-6"></div>
+          </div>
+          
+          <!-- 工艺水平 -->
+          <div class="mb-5 pb-5 border-b">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-semibold text-gray-700 flex items-center">
+                <i class="fa fa-cogs text-primary mr-2"></i>掐丝与填充工艺
+              </h3>
+              <span id="craftsmanshipLevel" class="text-xs font-medium px-2 py-1 rounded-full"></span>
+            </div>
+            <div id="craftsmanshipComments" class="text-gray-600 text-sm space-y-1 pl-6"></div>
+          </div>
+          
+          <!-- 构图布局 -->
+          <div class="mb-5 pb-5 border-b">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-semibold text-gray-700 flex items-center">
+                <i class="fa fa-th text-primary mr-2"></i>作品构图布局
+              </h3>
+              <span id="compositionLevel" class="text-xs font-medium px-2 py-1 rounded-full"></span>
+            </div>
+            <div id="compositionComments" class="text-gray-600 text-sm space-y-1 pl-6"></div>
+          </div>
+          
+          <!-- 整体效果 -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-semibold text-gray-700 flex items-center">
+                <i class="fa fa-image text-primary mr-2"></i>整体艺术效果
+              </h3>
+              <span id="overallEffectLevel" class="text-xs font-medium px-2 py-1 rounded-full"></span>
+            </div>
+            <div id="overallEffectComments" class="text-gray-600 text-sm space-y-1 pl-6"></div>
+          </div>
+        </div>
+        
+
+        
+        <button id="evalNewAnalysisBtn" class="btn w-full border border-primary text-primary font-medium py-3 px-4 rounded-xl mt-4">
+          <i class="fa fa-refresh mr-2"></i>分析新作品
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 悬浮输入区域 - 仅在AI知识问答板块显示 -->
+  <div id="floatingInputContainer" class="floating-input">
+    <form id="chatForm" class="flex items-center space-x-2">
+      <textarea 
+        id="userInput" 
+        placeholder="请输入您的问题，例如：掐丝珐琅有哪些传统纹样？"
+        required
+      ></textarea>
+      <button 
+        type="submit" 
+        id="sendBtn" 
+        class="btn btn-primary p-3 rounded-lg flex items-center justify-center"
+        style="margin-bottom: 1rem;"
+      >
+        <i class="fa fa-paper-plane"></i>
+        发送
+      </button>
+    </form>
+    <p id="inputError" class="text-danger text-xs mt-1 px-3 hidden">请输入您的问题后再发送~</p>
+  </div>
+
+  <!-- 帮助弹窗 -->
+  <div id="helpModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="card w-full max-w-md max-h-[80vh] overflow-y-auto">
+      <div class="p-5 border-b flex justify-between items-center">
+        <h3 class="font-bold text-lg text-gray-800">使用帮助</h3>
+        <button id="closeHelpBtn" class="text-gray-400 hover:text-gray-600 border-0 bg-transparent" style="border: none !important;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-5">
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-gray-700 mb-1">AI知识问答</h4>
+            <p class="text-gray-600 text-sm">1. 可以咨询掐丝珐琅的历史文化、制作工艺、纹样寓意、作品鉴赏等问题</p>
+            <p class="text-gray-600 text-sm">2. AI助手会以专业视角为您解答相关问题</p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-700 mb-1">Q版生成器</h4>
+            <p class="text-gray-600 text-sm">1. 点击"从相册选择"上传图片，或点击"拍照"直接拍摄</p>
+            <p class="text-gray-600 text-sm">2. 点击"生成Q版掐丝珐琅"按钮等待AI处理</p>
+            <p class="text-gray-600 text-sm">3. 生成完成后可保存图片到相册</p>
+            <p class="text-gray-600 text-sm">提示：人像、动物或物体图片生成效果更佳</p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-700 mb-1">AI评鉴助手</h4>
+            <p class="text-gray-600 text-sm">1. 上传含"金属丝掐边"和"珐琅釉料填充"特征的作品图</p>
+            <p class="text-gray-600 text-sm">2. AI将从线条流畅度、色彩搭配等维度进行专业评价</p>
+            <p class="text-gray-600 text-sm">3. 在评价结果下方可与AI专家进一步交流讨论</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/mui.min.js"></script>
+  <script>
+    
+    // 功能切换
+    const tabChat = document.getElementById('tabChat');
+    const tabGenerate = document.getElementById('tabGenerate');
+    const tabEvaluate = document.getElementById('tabEvaluate');
+    const chatSection = document.getElementById('chatSection');
+    const generateSection = document.getElementById('generateSection');
+    const evaluateSection = document.getElementById('evaluateSection');
+    const floatingInputContainer = document.getElementById('floatingInputContainer');
+    const backBtn = document.getElementById('backBtn');
+
+    function switchTab(activeTab, activeSection) {
+      // 重置所有标签和区域
+      [tabChat, tabGenerate, tabEvaluate].forEach(tab => {
+        tab.classList.remove('tab-active');
+      });
+      
+      [chatSection, generateSection, evaluateSection].forEach(section => {
+        section.classList.add('hidden');
+      });
+      
+      // 隐藏悬浮输入框
+      floatingInputContainer.classList.add('hidden');
+      
+      // 激活当前标签和区域
+      activeTab.classList.add('tab-active');
+      activeSection.classList.remove('hidden');
+      
+      // 如果是AI知识问答板块，显示悬浮输入框
+      if (activeSection === chatSection) {
+        floatingInputContainer.classList.remove('hidden');
+      }
+    }
+
+    tabChat.addEventListener('click', () => {
+      switchTab(tabChat, chatSection);
+    });
+
+    tabGenerate.addEventListener('click', () => {
+      switchTab(tabGenerate, generateSection);
+    });
+
+    tabEvaluate.addEventListener('click', () => {
+      switchTab(tabEvaluate, evaluateSection);
+    });
+
+    // 返回按钮功能
+    backBtn.addEventListener('click', () => {
+      console.log('返回按钮点击');
+      // 这里可以添加返回上一页的逻辑
+      mui.openWindow({
+						id:'index.html',
+						url:'index.html',
+						styles: {
+							popGesture: 'none' // 禁用滑动手势关闭页面
+						},
+					})
+    });
+
+    // 帮助弹窗控制
+    const helpBtn = document.getElementById('helpBtn');
+    const helpModal = document.getElementById('helpModal');
+    const closeHelpBtn = document.getElementById('closeHelpBtn');
+
+    helpBtn.addEventListener('click', () => {
+      helpModal.classList.remove('hidden');
+    });
+
+    closeHelpBtn.addEventListener('click', () => {
+      helpModal.classList.add('hidden');
+    });
+
+    helpModal.addEventListener('click', (e) => {
+      if (e.target === helpModal) {
+        helpModal.classList.add('hidden');
+      }
+    });
+
+    // 服务器连接检测功能
+    const testServerBtn = document.getElementById('testServerBtn');
+    
+    // 添加服务器检测结果显示元素
+    const createServerTestResult = () => {
+      let resultElement = document.getElementById('serverTestResult');
+      if (!resultElement) {
+        resultElement = document.createElement('div');
+        resultElement.id = 'serverTestResult';
+        resultElement.className = 'my-4 p-4 rounded-lg text-center font-medium';
+        resultElement.style.display = 'none';
+        // 将结果元素插入到检测按钮下方
+        testServerBtn.parentNode.insertBefore(resultElement, testServerBtn.nextSibling);
+      }
+      return resultElement;
+    };
+    
+    // 显示服务器检测结果
+    const showServerTestResult = (message, isSuccess) => {
+      const resultElement = createServerTestResult();
+      resultElement.textContent = message;
+      resultElement.className = `my-4 p-4 rounded-lg text-center font-medium ${isSuccess ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`;
+      resultElement.style.display = 'block';
+      
+      // 3秒后自动隐藏结果
+      setTimeout(() => {
+        resultElement.style.display = 'none';
+      }, 3000);
+    };
+    
+    // 检测服务器连接
+    const testServerConnection = async () => {
+      testServerBtn.disabled = true;
+      testServerBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 检测中...';
+      
+      let serverUrl = '';
+      let testUrl = '';
+      
+      try {
+        serverUrl = await getServerUrl();
+        testUrl = `${serverUrl}/api/test`;
+        console.log('正在检测服务器连接:', testUrl);
+        
+        // 创建带超时功能的fetch包装函数
+        const fetchWithTimeout = (url, options, timeout = 5000) => {
+          const controller = new AbortController();
+          const id = setTimeout(() => controller.abort(), timeout);
+          
+          // 添加用户代理信息，帮助服务器识别请求来源
+          const fetchOptions = {
+            ...options,
+            signal: controller.signal,
+            headers: {
+              ...options?.headers,
+              'X-Requested-With': 'XMLHttpRequest',
+              'User-Agent': navigator.userAgent
+            }
+          };
+          
+          return fetch(url, fetchOptions)
+            .finally(() => clearTimeout(id));
+        };
+        
+        // 先检查网络连接状态
+        if (!navigator.onLine) {
+          throw new Error('当前网络未连接，请检查网络设置');
+        }
+        
+        // 发送测试请求
+        const response = await fetchWithTimeout(testUrl, {
+          method: 'GET',
+          mode: 'cors',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          cache: 'no-cache' // 禁用缓存，确保每次都是新请求
+        }, 5000); // 5秒超时
+        
+        if (response.ok) {
+          let data = null;
+          try {
+            data = await response.json();
+          } catch (e) {
+            // 如果返回的不是JSON，也视为成功
+            data = { message: '服务器响应成功' };
+          }
+          showServerTestResult(`服务器连接成功！服务器返回: ${JSON.stringify(data)}`, true);
+        } else {
+          showServerTestResult(`服务器连接失败，状态码: ${response.status} ${response.statusText}`, false);
+        }
+      } catch (error) {
+        console.error('服务器连接检测失败:', error);
+        console.error('错误详情:', error.stack);
+        console.error('错误名称:', error.name);
+        console.error('请求URL:', testUrl);
+        
+        let errorMessage = '服务器连接失败';
+        
+        // 根据错误类型提供更具体的信息
+        if (error.message.includes('Failed to fetch')) {
+          if (!navigator.onLine) {
+            errorMessage = '当前网络未连接，请检查网络设置';
+          } else if (testUrl.startsWith('https://') && location.protocol === 'http:') {
+            errorMessage = `请求协议不匹配：页面使用HTTP，而请求使用HTTPS。请确保服务器和页面使用相同的协议。`;
+          } else if (testUrl.startsWith('http://') && location.protocol === 'https:') {
+            errorMessage = `请求协议不匹配：页面使用HTTPS，而请求使用HTTP。请确保服务器和页面使用相同的协议。`;
+          } else {
+            errorMessage = `无法连接到服务器: ${testUrl || serverUrl}。\n请检查：\n1. 服务器是否正在运行\n2. 设备和服务器是否在同一网络下\n3. 服务器防火墙是否允许访问\n4. 服务器是否正确配置了CORS`;
+          }
+        } else if (error.name === 'AbortError') {
+          errorMessage = '服务器连接超时，请检查：\n1. 服务器是否响应缓慢\n2. 网络连接是否稳定\n3. 服务器是否正在处理大量请求';
+        } else if (error.name === 'TypeError') {
+          errorMessage = `网络请求错误: ${error.message}\n请求URL: ${testUrl || serverUrl}`;
+        } else {
+          errorMessage = `服务器连接失败: ${error.message}`;
+        }
+        
+        showServerTestResult(errorMessage, false);
+      } finally {
+        testServerBtn.disabled = false;
+        testServerBtn.innerHTML = '<i class="fa fa-wifi mr-2"></i><span>🧪 检测服务器连接</span>';
+      }
+    };
+    
+    // 添加服务器检测按钮点击事件
+    if (testServerBtn) {
+      testServerBtn.addEventListener('click', testServerConnection);
+    }
+
+    // AI知识问答功能
+    {
+      // API配置
+      const DOUBAO_API_KEY = "YOUR_ARK_API_KEY";
+      const DOUBAO_API_URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions";
+      const MODEL = "doubao-seed-1-6-251015";
+      
+      // DOM元素
+      const chatContainer = document.getElementById('chatContainer');
+      const chatHistory = document.getElementById('chatHistory');
+      // 移除对静态aiThinking元素的引用，改为动态创建
+      const chatForm = document.getElementById('chatForm');
+      const userInput = document.getElementById('userInput');
+      const inputError = document.getElementById('inputError');
+      const globalErrorContainer = document.getElementById('globalErrorContainer');
+      const globalErrorMessage = document.getElementById('globalErrorMessage');
+      
+      // 不再需要隐藏静态元素，我们将动态创建加载动画
+
+      // 表单提交处理
+      chatForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const userMessage = userInput?.value.trim();
+        
+        if (!userMessage) {
+          inputError?.classList.remove('hidden');
+          setTimeout(() => inputError?.classList.add('hidden'), 2000);
+          return;
+        }
+        
+        userInput.value = '';
+        addMessageToChat('user', userMessage);
+        
+        // 动态创建加载动画元素并添加到chatHistory中
+        const loadingElement = createLoadingElement();
+        chatHistory.appendChild(loadingElement);
+        scrollToChatBottom();
+        
+        try {
+          const aiResponse = await callDoubaoAPI(userMessage);
+          // 移除加载动画元素
+          if (loadingElement && loadingElement.parentNode) {
+            loadingElement.parentNode.removeChild(loadingElement);
+          }
+          await typeMessageToChat('ai', aiResponse);
+        } catch (error) {
+          // 移除加载动画元素
+          if (loadingElement && loadingElement.parentNode) {
+            loadingElement.parentNode.removeChild(loadingElement);
+          }
+          showGlobalError(error.message || 'AI回复失败，请稍后再试');
+          addMessageToChat('ai', '很抱歉，暂时无法为您提供解答，请检查网络或稍后再试~', true);
+        }
+      });
+
+      // 显示全局错误
+      function showGlobalError(message) {
+        if (globalErrorMessage && globalErrorContainer) {
+          globalErrorMessage.textContent = message;
+          globalErrorContainer.classList.remove('hidden');
+          setTimeout(() => globalErrorContainer.classList.add('hidden'), 5000);
+        }
+      }
+
+      // 添加消息到聊天记录
+      function addMessageToChat(role, content, isError = false) {
+        if (!chatHistory) return;
+        
+        // 过滤掉#号和*号
+        content = content.replace(/[#*]/g, '');
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${role === 'user' ? 'message-user' : ''}`;
+        
+        let avatar, bubbleClass, textColor;
+        
+        if (role === 'ai') {
+          avatar = `
+            <div class="avatar avatar-ai">
+              <i class="fa fa-robot"></i>
+            </div>
+          `;
+          bubbleClass = 'bubble bubble-ai';
+          textColor = isError ? 'text-danger' : 'text-gray-700';
+        } else {
+          avatar = `
+            <div class="avatar avatar-user">
+              <!-- 移除图标，使用背景图片 -->
+            </div>
+          `;
+          bubbleClass = 'bubble bubble-user';
+          textColor = 'text-white';
+        }
+        
+        messageDiv.innerHTML = `
+          ${role === 'ai' ? avatar : ''}
+          <div class="${bubbleClass} max-w-[85%]">
+            <p class="${textColor} text-sm">${content}</p>
+          </div>
+          ${role === 'user' ? avatar : ''}
+        `;
+        
+        chatHistory.appendChild(messageDiv);
+        scrollToChatBottom();
+      }
+
+      // 打字机效果显示消息
+      async function typeMessageToChat(role, content) {
+        if (!chatHistory) return;
+        
+        // 过滤掉#号和*号
+        content = content.replace(/[#*]/g, '');
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${role === 'user' ? 'message-user' : ''}`;
+        
+        let avatar, bubbleClass, textColor;
+        
+        if (role === 'ai') {
+          avatar = `
+            <div class="avatar avatar-ai">
+              <i class="fa fa-robot"></i>
+            </div>
+          `;
+          bubbleClass = 'bubble bubble-ai';
+          textColor = 'text-gray-700';
+        } else {
+          avatar = `
+            <div class="avatar avatar-user">
+              <i class="fa fa-user"></i>
+            </div>
+          `;
+          bubbleClass = 'bubble bubble-user';
+          textColor = 'text-white';
+        }
+        
+        messageDiv.innerHTML = `
+          ${role === 'ai' ? avatar : ''}
+          <div class="${bubbleClass} max-w-[85%]">
+            <p class="${textColor} text-sm" id="typingText"></p>
+          </div>
+          ${role === 'user' ? avatar : ''}
+        `;
+        
+        chatHistory.appendChild(messageDiv);
+        scrollToChatBottom();
+        
+        const typingText = messageDiv.querySelector('#typingText');
+        if (!typingText) return;
+        
+        // 打字机效果
+        let index = 0;
+        const delay = 20; // 打字速度
+        return new Promise(resolve => {
+          const typeInterval = setInterval(() => {
+            if (index < content.length) {
+              typingText.textContent += content.charAt(index);
+              index++;
+              scrollToChatBottom();
+            } else {
+              clearInterval(typeInterval);
+              resolve();
+            }
+          }, delay);
+        });
+      }
+
+      // 创建加载动画元素
+      function createLoadingElement() {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'message mb-4';
+        messageDiv.innerHTML = `
+          <div class="avatar avatar-ai">
+            <i class="fa fa-robot"></i>
+          </div>
+          <div class="bubble bubble-ai max-w-[85%] flex items-center space-x-2 relative" style="margin-left: 0;">
+            <div class="bounce-dot"></div>
+            <div class="bounce-dot"></div>
+            <div class="bounce-dot"></div>
+          </div>
+        `;
+        return messageDiv;
+      }
+      
+      // 滚动到聊天底部
+      function scrollToChatBottom() {
+        if (chatHistory) {
+          chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+      }
+
+
+
+      // 页面加载时检查API密钥
+      if (!DOUBAO_API_KEY || DOUBAO_API_KEY === "YOUR_ARK_API_KEY" || DOUBAO_API_KEY === "请替换为您的豆包API密钥") {
+        showGlobalError("请先在代码中配置您的豆包API密钥（DOUBAO_API_KEY）");
+      }
+    }
+
+    // Q版生成器功能
+    {
+      // DOM元素
+      const fileInput = document.getElementById('fileInput');
+      const cameraBtn = document.getElementById('cameraBtn');
+      const generateBtn = document.getElementById('generateBtn');
+      const previewImage = document.getElementById('previewImage');
+      const placeholder = document.getElementById('placeholder');
+      const resultImage = document.getElementById('resultImage');
+      const resultSection = document.getElementById('resultSection');
+      const loading = document.getElementById('loading');
+      const downloadBtn = document.getElementById('downloadBtn');
+      
+      // 存储用户上传的图片（压缩后的base64）
+      let userImage = null;
+      
+      // 从相册选择图片
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          handleImageFile(file);
+        }
+      });
+      
+      // 拍照功能 - 直接调用系统相机
+      const cameraInput = document.getElementById('cameraInput');
+      cameraInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          handleImageFile(file);
+        }
+      });
+      
+      // 处理图片文件（核心压缩逻辑）
+      function handleImageFile(file) {
+        const reader = new FileReader();
+        
+        reader.onload = (e) => {
+          const img = new Image();
+          img.src = e.target.result;
+          
+          img.onload = () => {
+            try {
+              // 创建canvas压缩图片
+              const canvas = document.createElement('canvas');
+              const ctx = canvas.getContext('2d');
+              
+              // 压缩参数（严格控制大小）
+              const maxWidth = 600; // 最大宽度600px
+              let width = img.width;
+              let height = img.height;
+              
+              // 按比例缩小
+              if (width > maxWidth) {
+                const ratio = maxWidth / width;
+                width = maxWidth;
+                height = height * ratio;
+              }
+              
+              canvas.width = width;
+              canvas.height = height;
+              
+              // 绘制并压缩（质量0.6）
+              ctx.drawImage(img, 0, 0, width, height);
+              const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.6);
+              
+              // 打印压缩后大小（调试用）
+              const byteLength = atob(compressedDataUrl.split(',')[1]).length;
+              const fileSizeKB = (byteLength / 1024).toFixed(2);
+              console.log('压缩后图片大小：', fileSizeKB, 'KB');
+              
+              // 更新预览
+              userImage = compressedDataUrl;
+              previewImage.src = userImage;
+              previewImage.classList.remove('hidden');
+              placeholder.classList.add('hidden');
+              generateBtn.removeAttribute('disabled');
+              resultSection.classList.add('hidden');
+            } catch (error) {
+              console.error('图片压缩失败:', error);
+              alert('图片处理失败，请尝试其他图片');
+            }
+          };
+          
+          img.onerror = () => {
+            console.error('图片加载失败');
+            alert('无法识别图片，请尝试其他图片');
+          };
+        };
+        
+        reader.onerror = () => {
+          console.error('文件读取失败');
+          alert('图片上传失败，请重试');
+        };
+        
+        reader.readAsDataURL(file);
+      }
+      
+
+      
+      // 生成图片（直接调用我们的后端API）
+      generateBtn.addEventListener('click', async () => {
+        if (!userImage) return;
+        
+        loading.classList.remove('hidden');
+        resultSection.classList.add('hidden');
+        
+        try {
+          // 调用API生成图片
+          console.log('正在调用后端API生成图片...');
+          const aiResponse = await generateEnamelImage(userImage);
+          
+          if (!aiResponse.ok) {
+            let errorMsg = `AI处理失败：${aiResponse.status}`;
+            try {
+              const errorData = await aiResponse.json();
+              if (errorData.message) {
+                errorMsg = errorData.message;
+              } else if (errorData.error) {
+                errorMsg = errorData.error;
+              }
+            } catch (parseError) {
+              // 如果无法解析错误信息，使用默认错误信息
+            }
+            throw new Error(errorMsg);
+          }
+          
+          const result = await aiResponse.json();
+          console.log('API响应:', JSON.stringify(result, null, 2));
+          
+          // 检查API返回是否有错误信息
+          if (result.error) {
+            throw new Error(result.message || result.error || '生成失败');
+          }
+          
+          // 检查数据格式，适配不同的返回结构
+          let imageUrl = null;
+          if (result.data && result.data[0] && result.data[0].url) {
+              imageUrl = result.data[0].url;
+          } else if (result.url) {
+              imageUrl = result.url;
+          } else if (result.image) {
+              imageUrl = result.image;
+          } else if (result.result && result.result.url) {
+              imageUrl = result.result.url;
+          } else {
+              throw new Error(`生成结果格式错误，返回数据：${JSON.stringify(result)}`);
+          }
+          
+          // 显示结果
+          loading.classList.add('hidden');
+          resultSection.classList.remove('hidden');
+          
+          // 确保清除错误图片容器
+          const errorImagesContainer = document.getElementById('errorImagesContainer');
+          const imageContainer = resultImage.parentElement;
+          
+          if (errorImagesContainer) {
+            // 如果存在错误图片容器，替换为原始的结果图片
+            imageContainer.innerHTML = '';
+            imageContainer.appendChild(resultImage);
+          }
+          
+          // 设置生成的图片URL
+          resultImage.src = imageUrl;
+          
+          // 显示下载按钮及其父容器
+          downloadBtn.parentElement.style.display = 'flex';
+          downloadBtn.style.display = 'flex';
+          
+        } catch (error) {
+          console.error("生成失败：", error);
+          
+          // 隐藏加载动画
+          loading.classList.add('hidden');
+          
+          // 所有错误都只显示alert，不显示结果区域
+          console.log('生成失败，不显示错误信息');
+          
+          // 显示统一的错误提示
+          alert('生成失败，请检查网络连接或稍后重试\n\n错误详情：' + error.message);
+        }
+      });
+      
+      // 下载图片
+      downloadBtn.addEventListener('click', async () => {
+        try {
+          // 创建一个临时的Image对象
+          const img = new Image();
+          // 设置crossOrigin以避免跨域问题
+          img.crossOrigin = 'anonymous';
+          img.onload = function() {
+            // 创建canvas来处理图片
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            
+            try {
+              // 使用canvas.toDataURL来获取图片数据
+              canvas.toBlob(function(blob) {
+                if (blob) {
+                  const url = URL.createObjectURL(blob);
+                  
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = 'q版掐丝珐琅_' + new Date().getTime() + '.jpg';
+                  document.body.appendChild(a);
+                  a.click();
+                  // 延迟移除以确保点击事件完成
+                  setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                  }, 100);
+                  alert('图片已保存');
+                } else {
+                  throw new Error('无法创建图片数据');
+                }
+              }, 'image/jpeg');
+            } catch (canvasError) {
+              console.error('Canvas处理失败:', canvasError);
+              // 如果canvas方式失败，尝试直接下载
+              fallbackDownload(resultImage.src);
+            }
+          };
+          
+          img.onerror = function() {
+            console.error('图片加载失败');
+            // 备用下载方法
+            fallbackDownload(resultImage.src);
+          };
+          
+          // 设置图片源
+          img.src = resultImage.src;
+          
+          // 备用下载方法
+          function fallbackDownload(imageUrl) {
+            const a = document.createElement('a');
+            // 直接使用图片URL作为下载链接
+            a.href = imageUrl;
+            a.download = 'q版掐丝珐琅_' + new Date().getTime() + '.jpg';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+              document.body.removeChild(a);
+            }, 100);
+            alert('尝试直接下载图片，请检查下载文件夹');
+          }
+        } catch (error) {
+          console.error('下载失败:', error);
+          alert('下载失败，请重试');
+        }
+      });
+    }
+
+    // AI评鉴助手功能
+    {
+      // API配置
+      const ARK_API_KEY = "YOUR_ARK_API_KEY";
+      const MODEL = "doubao-seed-1-6-251015";
+      const API_URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions";
+      
+      // DOM元素
+      const imageUpload = document.getElementById('evalImageUpload');
+      const imagePreview = document.getElementById('evalImagePreview');
+      const previewContainer = document.getElementById('evalPreviewContainer');
+      const uploadContainer = document.getElementById('evalUploadContainer');
+      const removeImage = document.getElementById('evalRemoveImage');
+      const analyzeBtn = document.getElementById('evalAnalyzeBtn');
+      const loadingContainer = document.getElementById('evalLoadingContainer');
+      const loadingText = document.getElementById('evalLoadingText');
+      const resultContainer = document.getElementById('evalResultContainer');
+      const errorContainer = document.getElementById('evalErrorContainer');
+      const errorMessage = document.getElementById('evalErrorMessage');
+      const nonEnamelContainer = document.getElementById('evalNonEnamelContainer');
+      const newAnalysisBtn = document.getElementById('evalNewAnalysisBtn');
+      
+      // 聊天相关元素
+      const chatHistory = document.getElementById('evalChatHistory');
+      const aiThinking = document.getElementById('evalAiThinking');
+      const chatForm = document.getElementById('evalChatForm');
+      const userInput = document.getElementById('evalUserInput');
+      const inputError = document.getElementById('evalInputError');
+      
+      // 评价维度映射
+      const dimensionMap = {
+        lineSmoothness: {
+          levelElement: document.getElementById('lineSmoothnessLevel'),
+          commentsElement: document.getElementById('lineSmoothnessComments')
+        },
+        colorMatching: {
+          levelElement: document.getElementById('colorMatchingLevel'),
+          commentsElement: document.getElementById('colorMatchingComments')
+        },
+        craftsmanship: {
+          levelElement: document.getElementById('craftsmanshipLevel'),
+          commentsElement: document.getElementById('craftsmanshipComments')
+        },
+        composition: {
+          levelElement: document.getElementById('compositionLevel'),
+          commentsElement: document.getElementById('compositionComments')
+        },
+        overallEffect: {
+          levelElement: document.getElementById('overallEffectLevel'),
+          commentsElement: document.getElementById('overallEffectComments')
+        }
+      };
+      
+      // 等级样式
+      const levelStyles = {
+        high: { class: "bg-success text-white", text: "优秀" },
+        medium: { class: "bg-warning text-white", text: "良好" },
+        low: { class: "bg-danger text-white", text: "需改进" }
+      };
+      
+      // 图片上传处理
+      imageUpload.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            imagePreview.src = event.target.result;
+            previewContainer.classList.remove('hidden');
+            uploadContainer.classList.add('hidden');
+            analyzeBtn.disabled = false;
+            errorContainer.classList.add('hidden');
+            nonEnamelContainer.classList.add('hidden');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+      
+      // 移除图片
+      removeImage.addEventListener('click', function() {
+        imagePreview.src = '';
+        previewContainer.classList.add('hidden');
+        uploadContainer.classList.remove('hidden');
+        analyzeBtn.disabled = true;
+        imageUpload.value = '';
+        resultContainer.classList.add('hidden');
+        errorContainer.classList.add('hidden');
+        nonEnamelContainer.classList.add('hidden');
+      });
+      
+      // 开始分析（支持自动重试）
+      analyzeBtn.addEventListener('click', function() {
+        if (!ARK_API_KEY || ARK_API_KEY === "YOUR_ARK_API_KEY") {
+          showError('请先配置API密钥');
+          return;
+        }
+        
+        // 初始化状态
+        resultContainer.classList.add('hidden');
+        errorContainer.classList.add('hidden');
+        nonEnamelContainer.classList.add('hidden');
+        loadingContainer.classList.remove('hidden');
+        analyzeBtn.disabled = true;
+        loadingText.textContent = 'AI正在识别图片类型并分析...';
+        
+        const base64Image = imagePreview.src.split(',')[1];
+        // 最多重试2次（避免无限循环）
+        analyzeWithRetry(base64Image, 2);
+      });
+      
+      // 带重试的分析函数（核心新增）
+      async function analyzeWithRetry(imageData, remainingRetries) {
+        try {
+          const result = await analyzeEnamelWork(imageData);
+          loadingContainer.classList.add('hidden');
+          displayResult(result);
+          resultContainer.classList.remove('hidden');
+          resultContainer.scrollIntoView({ behavior: 'smooth' });
+          analyzeBtn.disabled = false;
+        } catch (error) {
+          if (remainingRetries > 0 && error.message.includes('格式异常')) {
+            // 格式错误且有重试次数，自动重试
+            loadingText.textContent = `AI结果不完整，正在重试（剩余${remainingRetries}次）...`;
+            setTimeout(() => {
+              analyzeWithRetry(imageData, remainingRetries - 1);
+            }, 1000); // 延迟1秒重试，避免频繁请求
+          } else {
+            // 无重试次数或其他错误，显示提示
+            loadingContainer.classList.add('hidden');
+            if (error.message.includes('非掐丝珐琅')) {
+              nonEnamelContainer.classList.remove('hidden');
+            } else {
+              showError(error.message || '分析失败，请重试');
+            }
+            analyzeBtn.disabled = false;
+          }
+        }
+      }
+      
+      // 分析新作品
+      newAnalysisBtn.addEventListener('click', function() {
+        resultContainer.classList.add('hidden');
+        imagePreview.src = '';
+        previewContainer.classList.add('hidden');
+        uploadContainer.classList.remove('hidden');
+        analyzeBtn.disabled = true;
+        imageUpload.value = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      
+      // 显示错误
+      function showError(message) {
+        errorMessage.textContent = message;
+        errorContainer.classList.remove('hidden');
+        errorContainer.scrollIntoView({ behavior: 'smooth' });
+      }
+      
+      // 显示结果
+      function displayResult(comments) {
+        Object.keys(dimensionMap).forEach(key => {
+          const { levelElement, commentsElement } = dimensionMap[key];
+          const data = comments[key];
+          
+          let level, commentsList;
+          if (data.high?.length) {
+            level = 'high';
+            commentsList = data.high;
+          } else if (data.medium?.length) {
+            level = 'medium';
+            commentsList = data.medium;
+          } else {
+            level = 'low';
+            commentsList = data.low;
+          }
+          
+          levelElement.className = `text-xs font-medium px-2 py-1 rounded-full ${levelStyles[level].class}`;
+          levelElement.textContent = levelStyles[level].text;
+          
+          commentsElement.innerHTML = '';
+          commentsList.forEach(comment => {
+            const div = document.createElement('div');
+            div.className = 'flex items-center';
+            div.innerHTML = `<span class="rating-dot ${level === 'high' ? 'bg-success' : level === 'medium' ? 'bg-warning' : 'bg-danger'} mr-2"></span>${comment}`;
+            commentsElement.appendChild(div);
+          });
+        });
+      }
+
+      // JSON修复函数将在代码底部调用
+      
+      // API调用将在代码底部进行
+      
+
+    }
+    
+    // API请求函数 - AI知识问答
+    async function callDoubaoAPI(message) {
+      // API配置
+      const DOUBAO_API_KEY = "YOUR_ARK_API_KEY";
+      const DOUBAO_API_URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions";
+      const MODEL = "doubao-seed-1-6-251015";
+      
+      try {
+        const response = await fetch(DOUBAO_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${DOUBAO_API_KEY}`
+          },
+          body: JSON.stringify({
+            model: MODEL,
+            messages: [
+              {
+                role: "system",
+                content: "你是专注于掐丝珐琅领域的AI助手，需用专业、易懂的语言解答相关问题，包括历史、工艺、纹样、鉴赏等方面。"
+              },
+              {
+                role: "user",
+                content: message
+              }
+            ]
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`API请求失败: ${response.status}`);
+        }
+
+        const result = await response.json();
+        return result.choices?.[0]?.message?.content || "抱歉，我没有理解您的问题，请换一种方式提问。";
+      } catch (error) {
+        console.error("API调用错误:", error);
+        throw error;
+      }
+    }
+    
+    // 创建带超时功能的fetch包装函数
+    const fetchWithTimeout = (url, options, timeout = 5000) => {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeout);
+      
+      const fetchPromise = fetch(url, {
+        ...options,
+        signal: controller.signal
+      });
+      
+      return fetchPromise.finally(() => clearTimeout(id));
+    };
+    
+    // 获取当前设备的IP地址信息（增强版，更可靠的实现）
+    const getCurrentIp = () => {
+      return new Promise((resolve) => {
+        // 尝试多种方法获取IP地址
+        let ipFound = false;
+        
+        // 方法1: 使用RTCPeerConnection（主要方法，增强版）
+        const getIpFromRTCPeerConnection = () => {
+          try {
+            // 使用Google的STUN服务器提高可靠性
+            const pc = new RTCPeerConnection({
+              iceServers: [{
+                urls: 'stun:stun.l.google.com:19302'
+              }]
+            });
+            
+            // 创建一个数据通道
+            pc.createDataChannel('');
+            
+            // 创建SDP offer
+            pc.createOffer().then(offer => {
+              return pc.setLocalDescription(offer);
+            }).catch(() => {});
+            
+            // 监听ICE候选事件，从中提取本地IP
+            pc.onicecandidate = (event) => {
+              if (event.candidate && !ipFound) {
+                // 使用正则表达式提取IPv4地址
+                const ipRegex = /((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)/g;
+                const matches = event.candidate.candidate.match(ipRegex);
+                
+                if (matches && matches.length > 0) {
+                  for (const match of matches) {
+                    // 排除公网STUN服务器IP，只返回本地IP
+                    if (!match.startsWith('203.208.60.') && !match.startsWith('172.217.') && !match.startsWith('108.177.')) {
+                      ipFound = true;
+                      resolve(match);
+                      pc.close();
+                      return;
+                    }
+                  }
+                }
+              }
+            };
+            
+            // 监听ICE连接状态变化
+            pc.oniceconnectionstatechange = () => {
+              if (pc.iceConnectionState === 'disconnected' || pc.iceConnectionState === 'failed') {
+                if (!ipFound) {
+                  resolve(null);
+                }
+                pc.close();
+              }
+            };
+          } catch (e) {
+            console.log('RTCPeerConnection IP获取失败:', e);
+          }
+        };
+        
+        // 尝试方法1
+        getIpFromRTCPeerConnection();
+        
+        // 2秒后如果还没找到IP，返回null
+        setTimeout(() => {
+          if (!ipFound) {
+            resolve(null);
+          }
+        }, 2000);
+      });
+    };
+    
+    // 获取当前网络环境的服务器地址（优化版，支持更多网络环境）
+    const getServerUrl = async () => {
+      // 1. 先检查localStorage中是否有保存的服务器地址
+      const savedServerUrl = localStorage.getItem('enamelServerUrl');
+      if (savedServerUrl) {
+        try {
+          // 测试保存的地址是否可用，避免使用失效地址
+          await fetchWithTimeout(`${savedServerUrl}/api/test`, {
+            method: 'GET',
+            mode: 'cors',
+            headers: { 'Content-Type': 'application/json' }
+          }, 2000); // 快速测试，2秒超时
+          console.log('使用已保存的可用服务器地址:', savedServerUrl);
+          return savedServerUrl;
+        } catch (error) {
+          console.log('已保存的服务器地址不可用，正在重新获取:', error);
+          // 保存的地址不可用，清除它
+          localStorage.removeItem('enamelServerUrl');
+        }
+      }
+      
+      const currentHost = window.location.hostname;
+      const currentProtocol = window.location.protocol;
+      const currentIp = await getCurrentIp();
+      
+      console.log('当前设备IP:', currentIp);
+      console.log('当前主机地址:', currentHost);
+      console.log('当前协议:', currentProtocol);
+      
+      // 2. 处理本地开发环境或直接打开文件
+      if (currentProtocol === 'file:' || 
+          currentHost === 'localhost' || 
+          currentHost === '127.0.0.1' || 
+          currentHost === '[::1]' || 
+          currentHost.startsWith('127.') ||
+          currentHost.startsWith('10.') ||
+          currentHost.startsWith('172.16.') ||
+          currentHost.startsWith('172.31.') ||
+          currentHost.startsWith('192.168.')) {
+          
+        // 3. 尝试当前网络环境的实际服务器地址
+        const currentServers = [
+          'http://10.57.132.137:3000', // 当前实际服务器地址
+          'http://localhost:3000' // 本地地址
+        ];
+        
+        // 快速测试当前服务器地址
+        for (const serverUrl of currentServers) {
+          try {
+            await fetchWithTimeout(`${serverUrl}/api/test`, {
+              method: 'GET',
+              mode: 'cors',
+              headers: { 'Content-Type': 'application/json' }
+            }, 1000); // 快速测试，1秒超时
+            console.log('找到可用的服务器地址:', serverUrl);
+            return serverUrl;
+          } catch (error) {
+            // 忽略错误，继续尝试下一个地址
+            console.log('测试服务器地址不可用:', serverUrl);
+          }
+        }
+        
+        // 4. 根据当前设备IP自动推断服务器地址
+        if (currentIp) {
+          // 提取IP地址的前三个部分（网络段）
+          const ipParts = currentIp.split('.');
+          if (ipParts.length === 4) {
+            // 假设服务器在同一网络段，使用相同的前三个部分
+            const inferredServerIp = `${ipParts[0]}.${ipParts[1]}.${ipParts[2]}.101`;
+            const inferredServerUrl = `http://${inferredServerIp}:3000`;
+            console.log('自动推断的服务器地址:', inferredServerUrl);
+            return inferredServerUrl;
+          }
+        }
+        
+        // 5. 如果无法通过IP推断，尝试常见的本地服务器地址
+        const commonLocalServers = [
+          'http://192.168.1.111:3000',
+          'http://192.168.0.111:3000',
+          'http://192.168.0.101:3000',
+          'http://10.0.0.111:3000',
+          'http://10.1.1.111:3000'
+        ];
+        
+        // 快速测试常见服务器地址
+        for (const serverUrl of commonLocalServers) {
+          try {
+            await fetchWithTimeout(`${serverUrl}/api/test`, {
+              method: 'GET',
+              mode: 'cors',
+              headers: { 'Content-Type': 'application/json' }
+            }, 1000); // 快速测试，1秒超时
+            console.log('找到可用的常见服务器地址:', serverUrl);
+            return serverUrl;
+          } catch (error) {
+            // 忽略错误，继续尝试下一个地址
+            console.log('测试服务器地址不可用:', serverUrl);
+          }
+        }
+        
+        // 6. 如果所有尝试都失败，使用当前网络环境的实际服务器地址
+        console.log('所有自动检测方法失败，使用当前网络环境的实际服务器地址');
+        return 'http://192.168.0.101:3000';
+      }
+      
+      // 7. 非本地环境，使用当前页面的服务器地址
+      return window.location.origin;
+    };
+    
+    // API请求函数 - Q版生成器
+    async function generateEnamelImage(userImage) {
+      try {
+        const serverUrl = await getServerUrl();
+        
+        // 首先检查服务器是否可达
+        const pingResponse = await fetchWithTimeout(`${serverUrl}/api/test`, {
+          method: 'GET',
+          mode: 'cors',
+          headers: { 'Content-Type': 'application/json' }
+        }, 5000); // 5秒超时
+        
+        if (!pingResponse.ok) {
+          throw new Error(`服务器响应异常：${pingResponse.status}`);
+        }
+        
+        // 将有效的服务器地址保存到localStorage
+        localStorage.setItem('enamelServerUrl', serverUrl);
+        
+        // 服务器可达，再发送生成请求
+        const response = await fetchWithTimeout(`${serverUrl}/api/generate`, {
+          method: 'POST',
+          mode: 'cors',
+          headers: { 
+            'Content-Type': 'application/json' 
+          },
+          body: JSON.stringify({
+            image: userImage,
+            prompt: '将图片转换为精美的掐丝珐琅风格，保持原有内容，增强艺术感和传统工艺特色，色彩鲜艳，线条流畅'
+          })
+        }, 30000); // 30秒超时
+        
+        return response;
+      } catch (error) {
+        console.error('API请求失败详情：', error);
+        
+        // 提供更详细的错误信息
+        if (error.name === 'AbortError') {
+          throw new Error('网络请求超时，请检查网络连接或服务器状态。');
+        } else if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+          // 清除保存的服务器地址，下次尝试新的地址
+          localStorage.removeItem('enamelServerUrl');
+          throw new Error('无法连接到服务器，请确保服务器正在运行且与设备在同一网络下。');
+        } else if (error instanceof DOMException) {
+          throw new Error(`网络异常：${error.name}。请检查网络连接设置。`);
+        } else {
+          throw error;
+        }
+      }
+    }
+    
+    // API请求函数 - AI评鉴助手
+    async function analyzeEnamelWork(base64Image) {
+      // API配置
+      const ARK_API_KEY = "YOUR_ARK_API_KEY";
+      const MODEL = "doubao-seed-1-6-251015";
+      const API_URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions";
+      
+      try {
+        // 强化系统提示：强制完整输出
+        const messages = [
+          { 
+            role: "system", 
+            content: `你是掐丝珐琅专业评鉴专家，严格按以下规则输出：
+              1. 先判断是否为掐丝珐琅（必须含金属丝掐边+釉料填充）。
+              2. 非珐琅图：仅返回"错误：非掐丝珐琅作品，无金属丝掐边和釉料填充特征"。
+              3. 珐琅图：返回完整JSON（无额外文字），结构如下：
+              {
+              "lineSmoothness": { "high": [], "medium": [], "low": [] },
+              "colorMatching": { "high": [], "medium": [], "low": [] },
+              "craftsmanship": { "high": [], "medium": [], "low": [] },
+              "composition": { "high": [], "medium": [], "low": [] },
+              "overallEffect": { "high": [], "medium": [], "low": [] }
+              }
+              要求：
+              - 每个维度仅一个等级有1-2条评价（含"金属丝""釉料"等关键词）；
+              - JSON必须完整：所有引号、括号闭合，无截断，可直接被JSON.parse解析；
+              - 若输出不完整，将被视为无效结果。`
+          },
+          { 
+            role: "user", 
+            content: [
+              { type: "image_url", image_url: { url: `data:image/jpeg;base64,${base64Image}` } },
+              { type: "text", text: "请返回完整JSON结果，确保无截断。" }
+            ]
+          }
+        ];
+        
+        const payload = {
+          model: MODEL,
+          messages: messages,
+          reasoning_effort: "high",
+          max_completion_tokens: 3000, // 大幅提高token上限，避免截断
+          temperature: 0.2 // 降低随机性，提高稳定性
+        };
+
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${ARK_API_KEY}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error?.message || `API请求失败，状态码: ${response.status}`);
+        }
+
+        const result = await response.json();
+        let aiContent = result.choices[0].message.content.trim();
+        
+        // 处理非珐琅图错误
+        if (aiContent.startsWith('错误：非掐丝珐琅')) {
+          throw new Error(aiContent.replace('错误：', ''));
+        }
+        
+        // 修复JSON并解析
+        aiContent = fixIncompleteJSON(aiContent);
+        let parsedResult;
+        try {
+          parsedResult = JSON.parse(aiContent);
+        } catch (e) {
+          // 最终解析失败，标记为格式异常
+          throw new Error('AI分析结果格式异常，请重试');
+        }
+        
+        // 验证核心字段
+        const requiredKeys = ['lineSmoothness', 'colorMatching', 'craftsmanship', 'composition', 'overallEffect'];
+        if (!requiredKeys.every(key => parsedResult.hasOwnProperty(key))) {
+          throw new Error('AI分析结果格式异常，请重试');
+        }
+        
+        return parsedResult;
+      } catch (e) {
+        console.error("API调用失败：", e);
+        throw e;
+      }
+    }
+    
+    // JSON修复函数（用于AI评鉴助手）
+    function fixIncompleteJSON(jsonStr) {
+      if (!jsonStr) return '{}';
+      
+      // 1. 清理首尾无关字符
+      jsonStr = jsonStr.trim()
+        .replace(/^[^\{]*/, '') // 移除开头非{的字符
+        .replace(/[^}]*$/, ''); // 移除结尾非}的字符
+      
+      // 2. 追踪引号状态（判断是否在字符串内）
+      let inQuotes = false;
+      let lastQuoteIndex = -1;
+      for (let i = 0; i < jsonStr.length; i++) {
+        if (jsonStr[i] === '"' && (i === 0 || jsonStr[i-1] !== '\\')) {
+          inQuotes = !inQuotes;
+          lastQuoteIndex = i;
+        }
+      }
+      // 补全未闭合的引号
+      if (inQuotes && lastQuoteIndex !== -1) {
+        jsonStr = jsonStr.substring(0, lastQuoteIndex + 1) + '"' + jsonStr.substring(lastQuoteIndex + 1);
+        inQuotes = false;
+      }
+      
+      // 3. 补全未闭合的对象/数组
+      const stack = [];
+      for (let i = 0; i < jsonStr.length; i++) {
+        const char = jsonStr[i];
+        if (inQuotes) {
+          if (char === '"' && jsonStr[i-1] !== '\\') inQuotes = false;
+          continue;
+        }
+        if (char === '{' || char === '[') {
+          stack.push(char);
+        } else if (char === '}' && stack[stack.length-1] === '{') {
+          stack.pop();
+        } else if (char === ']' && stack[stack.length-1] === '[') {
+          stack.pop();
+        } else if (char === '"') {
+          inQuotes = true;
+        }
+      }
+      // 反向补全栈中剩余的括号
+      const closingMap = { '{': '}', '[': ']' };
+      while (stack.length > 0) {
+        jsonStr += closingMap[stack.pop()];
+      }
+      
+      // 4. 确保最终是完整的对象
+      if (!jsonStr.startsWith('{')) jsonStr = '{' + jsonStr;
+      if (!jsonStr.endsWith('}')) jsonStr = jsonStr + '}';
+      
+      return jsonStr;
+    }
+  </script>
+</body>
+</html>

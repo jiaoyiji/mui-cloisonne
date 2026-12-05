@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title>历史记忆 - 掐丝珐琅</title>
+		<link rel="stylesheet" type="text/css" href="../css/mui.min.css" />
+		<link rel="stylesheet" type="text/css" href="../css/allPage.css" />
+		<style type="text/css">
+			html,
+			body{
+				position: relative;
+				background-color: #fffbf2;
+				z-index: -1;
+			}
+			.mui-icon-back{
+				color: #fff;
+			}
+			body .mui-bar_bgc{
+				width: 10vw;
+				height: 10vw;
+				background: url(../images/first/yan.png) no-repeat center / 100% 100%;
+			}
+			.p2_list{
+				position: relative;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+			.p2_list_bgc{
+				width: 35vw;
+				height: 50vw;
+				position: absolute;
+				top: 60%;
+				left: -6vw;
+				background: url(../images/first/bamboo.png) no-repeat center / 100% 100%;
+			}
+			.p2_list_video{
+				margin: 5vw 0;
+				width: 80vw;
+				height: 40vw;
+				background-color: #0062CC;
+			}
+			.p2_list_video video{
+				width: 80vw;
+				height: 40vw;
+			}
+			.list_text{
+				width: 80vw;
+			}
+			.list_text_h2{
+				line-height: 40px;
+				font-size: 18px;
+				font-weight: 700;
+				margin-bottom: 40px;
+			}
+			.list_text_h2 div{
+				line-height: 25px;
+				text-indent: 2em;
+				padding: 0 -1em;
+				font-size: 14px;
+				font-weight: 500;
+				color: rgba(94, 82, 56, 1);
+			}
+		</style>
+	</head>
+	<body>
+		<header class="mui-bar mui-bar-nav">
+			<div class="mui-icon mui-icon-back" onclick="goBack()"></div>
+			<h1 class="mui-title">历史记忆</h1>
+			<div class="mui-bar_bgc"></div>
+		</header>
+		<div class="mui-content">
+			<div class="p2_list">
+				<div class="p2_list_video">
+					<video src="../images/ship.mp4" autoplay controls muted></video>
+				</div>
+				<img src="../images/first/fyylc.png" >
+				<div class="list_text">
+					<div class="list_text_h2">
+						起源:
+						<div class="">
+							掐丝珐琅工艺起源于西亚，大约在13世纪末，由阿拉伯国家传入中国。当时，元代忽必烈西征入侵西亚，俘虏了大批有专业技能的工匠，这些工匠为蒙古贵族生产豪华日用品，其中包括了流行的"铜胎珐琅器皿"。这些器皿随着工匠们的到来被带入中国，并逐渐融入了中华民族的艺术风格。
+						</div>
+					</div>
+					<div class="list_text_h2">
+						工艺特点：
+						<div class="">
+							掐丝珐琅工艺起源于西亚，大约在13世纪末，由阿拉伯国家传入中国。当时，元代忽必烈西征入侵西亚，俘虏了大批有专业技能的工匠，这些工匠为蒙古贵族生产豪华日用品，其中包括了流行的"铜胎珐琅器皿"。这些器皿随着工匠们的到来被带入中国，并逐渐融入了中华民族的艺术风格。
+						</div>
+					</div>
+					<div class="list_text_h2">
+						现代传承：
+						<div class="">
+							新中国成立后，原清造办处的"珐琅作"被改造为国营"北京市珐琅厂"，融入了现代化的制作工艺和企业化管理以及当代艺术设计理念，使得"景泰蓝"这个概念逐渐推向百姓生活，让更多人能够了解和欣赏这项传统工艺。
+						</div>
+						<div class="">
+							掐丝珐琅不仅是中国工艺美术的重要组成部分，也是中华民族文化的重要遗产，至今仍然被珍视和传承。
+						</div>
+					</div>
+				</div>
+				<div class="p2_list_bgc"></div>
+			</div>
+		</div>
+		<script src="../js/mui.min.js"></script>
+		<script src="../js/jquery.min.js"></script>
+		<script>
+			// 返回按钮功能
+			function goBack() {
+				// 判断是否在MUI App环境中
+				if (window.plus) {
+					// App环境下返回上一页
+					plus.webview.currentWebview().close();
+				} else {
+					// 浏览器环境下返回上一页
+					window.history.back();
+				}
+			}
+			
+			// 确保在所有环境中都能正确初始化
+			if (window.plus) {
+				// App环境
+				mui.plusReady(function() {
+					// App环境下的初始化操作
+				});
+			} else {
+				// 浏览器环境
+				$(document).ready(function() {
+					// 浏览器环境下的初始化操作
+				});
+			}
+		</script>
+	</body>
+</html>
